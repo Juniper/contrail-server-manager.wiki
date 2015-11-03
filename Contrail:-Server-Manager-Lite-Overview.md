@@ -1,12 +1,12 @@
-Overview
+# Server Manager Lite Overview
 Server Manager Lite is a new interface to Server Manager. Except for reimage, rest of the functionality is the same as Server Manager.  
 
 SM-lite is developed with the intent of replacing fab provisioning
 SM-lite use cases are -
-Faster deployment of contrail provisioning for POC
-CI Sanity using SM provisioning
-Contrail package daily build sanity
-Developers to do faster implementation of contrail provisioning in local environment
+1. Faster deployment of contrail provisioning for POC
+1. CI Sanity using SM provisioning
+1. Contrail package daily build sanity
+1. Developers to do faster implementation of contrail provisioning in local environment
 
 
 User can choose any server/node to install SM Lite. There are multiple options to run SM Lite as given below.
