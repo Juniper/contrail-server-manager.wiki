@@ -25,13 +25,9 @@ Help:
 /opt/contrail/contrail_server_manager/provision.sh -h
 
         -h --help
-
         -c|--contrail-package <pkg>
-
         -t|--testbed <testbed.py>
-
         -cid|--cluster-id <cluster-id>
-
         -ni|--no-install-sm-lite
 
 _-ni option is used in case of reprovision of existing cluster, or create a new cluser, or upgrade an existing cluster with different version._
@@ -47,6 +43,7 @@ provision.sh tool tasks are -
 ## Server Manager client
 Server Manager client includes an additional wrapper tool to privision via testbed.py
 /opt/contrail/server_manager/client/provision.sh -h
+
         -h --help
         -c|--contrail-package <pkg>
         -t|--testbed <testbed.py>
