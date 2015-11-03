@@ -31,9 +31,9 @@ Help:
 
 _-ni option is used in case of reprovision of existing cluster, or create a new cluser, or upgrade an existing cluster with different version._
 
-**/opt/contrail/contrail_server_manager/provision.sh  -t _<testbed.py>_ –c _<contrail-install-packages_2.22~juno_all.deb>_ –cid _<mycluster>_**
+**`/opt/contrail/contrail_server_manager/provision.sh  -t <testbed.py> –c <contrail-install-packages_2.22~juno_all.deb> –cid <mycluster>`**
 
-provision.sh tool tasks are -
+provision.sh tool tasks are -  
 1. Install sm-lite (includes sm client, sm webui, sm monitoring/inventory)  
 2. Prepare testbed.py specified cluster for contrail provision  
 3. Convert testbed.py details into server manager objects  
