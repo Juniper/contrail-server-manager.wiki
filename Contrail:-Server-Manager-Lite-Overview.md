@@ -22,12 +22,12 @@ Example package is contrail-server-manager-installer_2.22~juno_all.deb
 
 ### SM-Lite install/provision
 Help:
-/opt/contrail/contrail_server_manager/provision.sh -h
-        -h --help
-        -c|--contrail-package <pkg>
-        -t|--testbed <testbed.py>
-        -cid|--cluster-id <cluster-id>
-        -ni|--no-install-sm-lite
+`/opt/contrail/contrail_server_manager/provision.sh -h`
+        `-h --help`
+        `-c|--contrail-package <pkg>`
+        `-t|--testbed <testbed.py>`
+        `-cid|--cluster-id <cluster-id>`
+        `-ni|--no-install-sm-lite`
 
 _-ni option is used in case of reprovision of existing cluster, or create a new cluser, or upgrade an existing cluster with different version._
 
@@ -40,12 +40,12 @@ provision.sh tool tasks are -
 4. Issue contrail provision using server-manager client cli
 
 ## Server Manager client
-Server Manager client includes an additional wrapper tool to privision via testbed.py
+Server Manager client includes an additional wrapper tool to privision via testbed.py.
 
-/opt/contrail/server_manager/client/provision.sh -h
-        -h --help
-        -c|--contrail-package <pkg>
-        -t|--testbed <testbed.py>
-        -cid|--cluster-id <cluster-id>
+`/opt/contrail/server_manager/client/provision.sh -h`
+        `-h --help`
+        `-c|--contrail-package <pkg>`
+        `-t|--testbed <testbed.py>`
+        `-cid|--cluster-id <cluster-id>`
 
 Server Manager client also supports in .tgz, where user untar the client utility and use provision.sh tool to provision testbed.py specified cluster.
