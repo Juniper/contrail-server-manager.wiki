@@ -52,8 +52,13 @@ Server Manager client includes an additional wrapper tool to privision via testb
 
 Server Manager client also supports in .tgz, where user untar the client utility and use provision.sh tool to provision testbed.py specified cluster.
 
+## Puppet logs
+Contrail provisioning puppet logs can be accessed at  
+`http:<sm_lite_ip>:9001/logs`
+
 ## Server Manager WebUI
 Webui can be accessed at 5901 of SM Lite installed node. Default port for server manager webui is '5901'. User can change it and restart supervisor-webui-sm  
 SM Webui port can be changed at /etc/contrail/config.global.sm.js and restart supervisor-webui-sm service  
 
 User can carry rest of the functions using server manager webui for further tasks.
+
