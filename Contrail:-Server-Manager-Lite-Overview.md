@@ -18,12 +18,11 @@ User might have -
 Use regular contrail-server-manager-installer debian package. 
 Example package is contrail-server-manager-installer_2.22~juno_all.deb
 
-**dpkg –i <contrail-server-manager-installer_2.22~juno_all.deb>**
+**dpkg –i _<contrail-server-manager-installer_2.22~juno_all.deb>_**
 
-SM-Lite install/provision
+### SM-Lite install/provision
 Help:
 /opt/contrail/contrail_server_manager/provision.sh -h
-
         -h --help
         -c|--contrail-package <pkg>
         -t|--testbed <testbed.py>
@@ -42,8 +41,8 @@ provision.sh tool tasks are -
 
 ## Server Manager client
 Server Manager client includes an additional wrapper tool to privision via testbed.py
-/opt/contrail/server_manager/client/provision.sh -h
 
+/opt/contrail/server_manager/client/provision.sh -h
         -h --help
         -c|--contrail-package <pkg>
         -t|--testbed <testbed.py>
