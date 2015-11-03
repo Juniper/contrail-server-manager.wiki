@@ -18,7 +18,7 @@ User might have -
 Use regular contrail-server-manager-installer debian package. 
 Example package is contrail-server-manager-installer_2.22~juno_all.deb
 
-**dpkg –i _<contrail-server-manager-installer_2.22~juno_all.deb>_**
+**`dpkg –i _<contrail-server-manager-installer_2.22~juno_all.deb>_`**
 
 ### SM-Lite install/provision
 Help:
