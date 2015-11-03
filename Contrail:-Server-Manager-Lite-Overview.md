@@ -1,21 +1,20 @@
-# Server Manager Lite Overview
+## Server Manager Lite Overview
 Server Manager Lite is a new interface to Server Manager. Except for reimage, rest of the functionality is the same as Server Manager.  
 
 SM-lite is developed with the intent of replacing fab provisioning
 SM-lite use cases are -
-1. Faster deployment of contrail provisioning for POC
-1. CI Sanity using SM provisioning
-1. Contrail package daily build sanity
-1. Developers to do faster implementation of contrail provisioning in local environment
-
+* Faster deployment of contrail provisioning for POC
+* CI Sanity using SM provisioning
+* Contrail package daily build sanity
+* Developers to do faster implementation of contrail provisioning in local environment
 
 User can choose any server/node to install SM Lite. There are multiple options to run SM Lite as given below.
 User might have - 
-a single node (or VM) to provision contrail, then user installs the SM Lite on the same node and perform contrail provisioning.
-a seperate node (or VM) to install SM Lite, and provision contrail with the rest of nodes.
-choose a node (or VM) which might have contrail roles to install SM Lite (typically config node)
+* a single node (or VM) to provision contrail, then user installs the SM Lite on the same node and perform contrail provisioning.
+* a seperate node (or VM) to install SM Lite, and provision contrail with the rest of nodes.
+* choose a node (or VM) which might have contrail roles to install SM Lite (typically config node)
 
-SM installer
+## SM installer
 Use regular contrail-server-manager-installer debian package. Example package is contrail-server-manager-installer_2.22~juno_all.deb
 dpkg –i <contrail-server-manager-installer_2.22~juno_all.deb>
 
@@ -28,16 +27,16 @@ Help:
         -cid|--cluster-id <cluster-id>
         -ni|--no-install-sm-lite
 
--ni option is used in case of reprovision of existing cluster, or create a new cluser, or upgrade an existing cluster with different version.
+**-ni option is used in case of reprovision of existing cluster, or create a new cluser, or upgrade an existing cluster with different version.**
 
 /opt/contrail/contrail_server_manager/provision.sh  -t <testbed.py> –c <contrail-install-packages_2.22~juno_all.deb> –cid <mycluster>
 provision.sh tool tasks are -
-Install sm-lite (includes sm client, sm webui, sm monitoring/inventory)
-Prepare testbed.py specified cluster for contrail provision
-Convert testbed.py details into server manager objects
-Issue contrail provision using server-manager client cli
+1. Install sm-lite (includes sm client, sm webui, sm monitoring/inventory)
+2. Prepare testbed.py specified cluster for contrail provision
+3. Convert testbed.py details into server manager objects
+4. Issue contrail provision using server-manager client cli
 
-Server Manager client
+## Server Manager client
 Server Manager client includes an additional wrapper tool to privision via testbed.py
 /opt/contrail/server_manager/client/provision.sh -h
         -h --help
