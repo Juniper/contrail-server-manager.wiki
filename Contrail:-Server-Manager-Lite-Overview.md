@@ -1,7 +1,7 @@
 ## Server Manager Lite Overview
 Server Manager Lite is a new interface to Server Manager. Except for reimage, rest of the functionality is the same as Server Manager.  
 
-SM-lite is developed with the intent of replacing fab provisioning
+SM-lite is developed with the intent of replacing fab provisioning.
 SM-lite use cases are -
 * Faster deployment of contrail provisioning for POC
 * CI Sanity using SM provisioning
@@ -16,7 +16,7 @@ User might have -
 
 ## SM installer
 Use regular contrail-server-manager-installer debian package. Example package is contrail-server-manager-installer_2.22~juno_all.deb
-dpkg –i <contrail-server-manager-installer_2.22~juno_all.deb>
+**dpkg –i <contrail-server-manager-installer_2.22~juno_all.deb>**
 
 SM-Lite install/provision
 Help:
@@ -27,9 +27,10 @@ Help:
         -cid|--cluster-id <cluster-id>
         -ni|--no-install-sm-lite
 
-**-ni option is used in case of reprovision of existing cluster, or create a new cluser, or upgrade an existing cluster with different version.**
+_-ni option is used in case of reprovision of existing cluster, or create a new cluser, or upgrade an existing cluster with different version._
 
-/opt/contrail/contrail_server_manager/provision.sh  -t <testbed.py> –c <contrail-install-packages_2.22~juno_all.deb> –cid <mycluster>
+**/opt/contrail/contrail_server_manager/provision.sh  -t _<testbed.py>_ –c _<contrail-install-packages_2.22~juno_all.deb>_ –cid _<mycluster>_**
+
 provision.sh tool tasks are -
 1. Install sm-lite (includes sm client, sm webui, sm monitoring/inventory)
 2. Prepare testbed.py specified cluster for contrail provision
