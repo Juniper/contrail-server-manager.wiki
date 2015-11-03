@@ -23,9 +23,9 @@ Example package is contrail-server-manager-installer_2.22~juno_all.deb
 ### SM-Lite install/provision
 Help:
 `/opt/contrail/contrail_server_manager/provision.sh -h`
-        `-h --help`
-        `-c|--contrail-package <pkg>`
-        `-t|--testbed <testbed.py>`
+`-h --help`
+`-c|--contrail-package <pkg>`
+`-t|--testbed <testbed.py>`
         `-cid|--cluster-id <cluster-id>`
         `-ni|--no-install-sm-lite`
 
