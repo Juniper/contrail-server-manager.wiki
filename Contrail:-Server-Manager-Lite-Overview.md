@@ -1,18 +1,20 @@
 ## Server Manager Lite Overview
-Server Manager Lite is a new interface to Server Manager. Except for reimage, rest of the functionality is the same as Server Manager.  
+Server Manager Lite is a new interface to Server Manager. Except for reimage, rest of the functionality is same as Server Manager.  
 
 SM-lite is developed with the intent of replacing fab provisioning.
 SM-lite use cases are -
 * Faster deployment of contrail provisioning for POC
 * CI Sanity using SM provisioning
-* Contrail package daily build sanity
+* Contrail provisioning for daily builds to perform sanity
 * Developers to do faster implementation of contrail provisioning in local environment
 
-User can choose any server/node to install SM Lite. There are multiple options to run SM Lite as given below.
-User might have - 
-* a single node (or VM) to provision contrail, then user installs the SM Lite on the same node and perform contrail provisioning.
+User can choose any server/node to install SM Lite. There are multiple options to run SM Lite as given below.  
+
+* a single node (or VM) to provision contrail, then user might install SM Lite on the same node and perform contrail provisioning.
 * a seperate node (or VM) to install SM Lite, and provision contrail with the rest of nodes.
-* choose a node (or VM) which might have contrail roles to install SM Lite (typically config node)
+* choose a node (or VM) which might have contrail roles to install SM Lite (typically config node)  
+
+testbed.py will be used to specify servers and associated contrail roles.
 
 ## SM installer
 Use regular contrail-server-manager-installer debian package. 
@@ -49,3 +51,9 @@ Server Manager client includes an additional wrapper tool to privision via testb
 `-cid|--cluster-id <cluster-id>`
 
 Server Manager client also supports in .tgz, where user untar the client utility and use provision.sh tool to provision testbed.py specified cluster.
+
+## Server Manager WebUI
+Webui can be accessed at 5901 of SM Lite installed node. Default port for server manager webui is '5901'. User can change it and restart supervisor-webui-sm  
+SM Webui port can be changed at /etc/contrail/config.global.sm.js and restart supervisor-webui-sm service  
+
+User can carry rest of the functions using server manager webui for further tasks.
