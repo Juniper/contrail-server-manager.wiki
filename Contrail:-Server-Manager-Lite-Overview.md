@@ -42,6 +42,8 @@ provision.sh tool tasks are -
 4. Issue contrail provision using server-manager client cli
 
 ## Server Manager client
+Server Manager client can be installed in couple of ways, a) via .deb b) via .tgz
+Installation brings in default sm-client-config.ini file, which has server manager ip address to communicate. 
 Server Manager client includes an additional wrapper tool to privision via testbed.py.
 
 `/opt/contrail/server_manager/client/provision.sh -h`  
