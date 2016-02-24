@@ -59,8 +59,8 @@ Contrail provisioning puppet logs can be accessed at
 `http:<sm_lite_ip>:9001/logs`
 
 ## Server Manager WebUI
-Webui can be accessed at 9003 of SM Lite installed node. Default port for server manager webui is '9003'. User can change it and restart supervisor-webui-sm  
-SM Webui port can be changed at /etc/contrail/config.global.sm.js and restart supervisor-webui-sm service  
+Both SM or SMLite WebUI would use 9080 (http_port) and 9143(https_port). If user issues http:<ip>:9080, it will be redirected to 9143. It is the same behavior as contrail WebUI, except the ports are changed.
+SM Webui port/s can be changed at /etc/contrail/config.global.sm.js and restart supervisor-webui-sm service to take it effect. 
 
 User can carry rest of the functions using server manager webui for further tasks.
 
