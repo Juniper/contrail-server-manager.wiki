@@ -57,6 +57,7 @@ Server Manager client also supports in .tgz, where user untar the client utility
 ## Puppet logs
 Contrail provisioning puppet logs can be accessed at  
 `http:<sm_lite_ip>:9001/logs`
+or target server's /var/log/syslog would give puppet logs.
 
 ## Server Manager WebUI
 Both SM or SMLite WebUI would use 9080 (http_port) and 9143(https_port). If user issues http:<ip>:9080, it will be redirected to 9143. It is the same behavior as contrail WebUI, except the ports are changed.
