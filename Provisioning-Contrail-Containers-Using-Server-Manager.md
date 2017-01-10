@@ -17,7 +17,7 @@ After this latest contrail-ansible code from that commit [contrail-ansible/playb
 
 Now you can start server manager process
 
-***`service contrail-server-manager start`*
+***`service contrail-server-manager start`**
 
 For further details about installing Server Manager please refer to the Server Manager Install documentation here:
 http://www.juniper.net/techpubs/en_US/contrail3.0/topics/task/installation/install-server-manager-vnc.html#jd0e93
@@ -29,13 +29,16 @@ Add Openstack Cluster from JSON
 Please note the keystone admin password if generated.
 
 Add Docker Cluster from JSON 
+
 **`server-manager add cluster -f docker_cluster.json`**
 Please plugin the previously noted keystone admin password in the indicated locations in the sample
 
 Add Ubuntu Image from JSON 
+
 **`server-manager add image –f image.json-ubuntu-14.04.04`**
 
 Add Contrail Debian Image from JSON 
+
 **`server-manager add image –f contrail_image.json`**
 This should be same version as containers
 
