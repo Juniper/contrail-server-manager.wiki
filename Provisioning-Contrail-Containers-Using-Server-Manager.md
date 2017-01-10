@@ -11,9 +11,32 @@ Now go to the install directory that has been created and modify the install scr
 This will install server manager and all its dependent packages including docker-engine and cobbler.
 After the install completes, modify the dhcp template located at /etc/cobbler/dhcp.template to have the details of the subnet you are trying to reimage/provision including DNS details. Please note: the container hosts are expected to have internet connectivity to launch the containers as of now.
 
+The variable sm set contrailctl_external_configured=true need to be changed to contrailctl_config_mode=copy in /opt/contrail/server_manager/sm-config.ini ( https://review.opencontrail.org/#/c/27777/ )
 
+After this latest contrail-ansible code from that commit [contrail-ansible/playbooks directory] needs to be copied to /opt/contrail/server_manager/ansible/playbooks/contrail-ansible ( https://github.com/Juniper/contrail-ansible/pull/213 )
+
+Now you can start server manager process
+
+***`service contrail-server-manager start`*
 
 For further details about installing Server Manager please refer to the Server Manager Install documentation here:
 http://www.juniper.net/techpubs/en_US/contrail3.0/topics/task/installation/install-server-manager-vnc.html#jd0e93
+
 # Part 2: Configuring Openstack and Container Clusters
+
+Add Openstack Cluster from JSON 
+**`server-manager add cluster -f openstack_cluster.json`**
+Please note the keystone admin password if generated.
+
+Add Docker Cluster from JSON 
+**`server-manager add cluster -f docker_cluster.json`**
+Please plugin the previously noted keystone admin password in the indicated locations in the sample
+
+Add Ubuntu Image from JSON 
+**`server-manager add image –f image.json-ubuntu-14.04.04`**
+
+Add Contrail Debian Image from JSON 
+**`server-manager add image –f contrail_image.json`**
+This should be same version as containers
+
 # Part 3: Provisioning Configured Clusters
