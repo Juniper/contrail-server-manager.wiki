@@ -1,7 +1,8 @@
 # Part 1: Installing Server Manager
 
 First install the Server Manager installer wrapper package which is of the form contrail-server-manager-installer_<version~sku>.deb
-*dpkg -i contrail-server-manager-installer_<version~sku>.deb*
+
+**dpkg -i contrail-server-manager-installer_<version~sku>.deb**
 
 
 
