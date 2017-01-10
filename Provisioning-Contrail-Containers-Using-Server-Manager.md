@@ -17,7 +17,7 @@ After this latest contrail-ansible code from that commit [contrail-ansible/playb
 
 Now you can start server manager process
 
-***`service contrail-server-manager start`**
+**`service contrail-server-manager start`**
 
 For further details about installing Server Manager please refer to the Server Manager Install documentation here:
 http://www.juniper.net/techpubs/en_US/contrail3.0/topics/task/installation/install-server-manager-vnc.html#jd0e93
@@ -31,6 +31,7 @@ Please note the keystone admin password if generated.
 Add Docker Cluster from JSON 
 
 **`server-manager add cluster -f docker_cluster.json`**
+
 Please plugin the previously noted keystone admin password in the indicated locations in the sample
 
 Add Ubuntu Image from JSON 
@@ -40,6 +41,23 @@ Add Ubuntu Image from JSON
 Add Contrail Debian Image from JSON 
 
 **`server-manager add image –f contrail_image.json`**
+
 This should be same version as containers
+
+Add Contrail Containers from JSON 
+
+**`server-manager add image –f contrail_containers.json`**
+
+This should be same version as contrail debian package
+
+Add server JSONS 
+
+**`server-manager add server –f server.json`**
+
+make sure role distribution is valid
+
+Neutron server on Openstack cluster check-in to be patched: https://review.opencontrail.org/#/c/27286/4 (not in 3023 build, will be in next)
+
+Change quantum_port to 9696 in init.pp: https://github.com/Juniper/contrail-puppet/blob/master/contrail/environment/modules/contrail/manifests/init.pp#L642 (due to ha proxy not running on the openstack node - check-in pending)
 
 # Part 3: Provisioning Configured Clusters
