@@ -122,7 +122,7 @@ Copied /usr/bin/vrouter-port-control from the agent container to the compete hos
 
 Add cgroup_device_acl in the /etc/libvirt/qemu.conf  and restarted the libvirt-bin service, following are the contents
 
-`cgroup_device_acl = [
+    cgroup_device_acl = [
 
     "/dev/null", "/dev/full", "/dev/zero",
 
@@ -132,6 +132,6 @@ Add cgroup_device_acl in the /etc/libvirt/qemu.conf  and restarted the libvirt-b
 
     "/dev/rtc", "/dev/hpet","/dev/net/tun",
 
-]`
+    ]
 
 Provisioning is now complete. You can confirm this by creating VN and spawning VMs from the openstack node.
