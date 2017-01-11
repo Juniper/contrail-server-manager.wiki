@@ -72,3 +72,47 @@ After Openstack cluster finishes provision, provision the docker cluster
 
 After provision completes on openstack cluster and docker cluster: on docker cluster fix https://github.com/Juniper/contrail-ansible/issues/214 (FIX:  **edit roles/contrail/common/vars/main.yml in controller, agent, analytics, analyticdb container and execute /entrypoint.sh**) and https://github.com/Juniper/contrail-ansible/issues/216 (FIx: **populate sm.list with entries pointing to contrail-install-package repo on SM and do apt-get update, apt-get install python-memcache**)
 After python-memcache is installed and entrypoint.sh is run on controller container **restart contrail-api service**
+
+Now, nova-compute needs to be provisioned on the agent host. One the agent host:
+**populate sm.list with entries pointing to contrail-install-package repo on SM and do apt-get update, apt-get install  nova-compute contrail-setup**
+
+**Chkconfig changes:  ln -sf /bin/true /sbin/chkconfig**
+
+CTRL-DETAILS missing: mkdir -p /etc/contrail, vi /etc/contrail/ctrl-details/ add the following content:
+export SERVICE_TOKEN=<service token from openstack cluster>
+export AUTH_PROTOCOL=http
+export QUANTUM_PROTOCOL=http
+export ADMIN_TOKEN=<keystone admin password from openstack cluster>
+export CONTROLLER=<Openstack IP Address>
+export AMQP_SERVER=<Openstack IP Address>
+export HYPERVISOR=libvirt
+export NOVA_PASSWORD=<keystone admin password from openstack cluster>
+export NEUTRON_PASSWORD=<keystone admin password from openstack cluster>
+export SERVICE_TENANT_NAME=services
+export KEYSTONE_VERSION=v2.0
+export REGION_NAME=<Region name>
+export QUANTUM=<Openstack IP Address>
+export QUANTUM_PORT=9696
+export COMPUTE=<Compute Agent IP Address>
+export SELF_MGMT_IP=<Management IP Address of agent host>
+export CONTROLLER_MGMT=<Openstack IP Address>
+
+source /etc/contrail/ctrl-details
+execute /opt/contrail/bin/compute-server-setup.sh
+
+Copied /usr/bin/vrouter-port-control from the agent container to the compete host at /usr/bin/. Because vrouter-port-control is used by python-nova package https://github.com/openstack/nova/blob/master/nova/virt/libvirt/vif.py#L776, however the script is packaged as part of contrail-grouter-agent. Comment out lines 18 and 19, which is unnecessary (import of vnc_api)
+
+Add cgroup_device_acl in the /etc/libvirt/qemu.conf  and restarted the libvirt-bin service, following are the contents
+cgroup_device_acl = [
+
+    "/dev/null", "/dev/full", "/dev/zero",
+
+    "/dev/random", "/dev/urandom",
+
+    "/dev/ptmx", "/dev/kvm", "/dev/kqemu",
+
+    "/dev/rtc", "/dev/hpet","/dev/net/tun",
+
+]
+
+Provisioning is now complete. You can confirm this by creating VN and spawning VMs from the openstack node.
