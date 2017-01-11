@@ -80,42 +80,43 @@ Now, nova-compute needs to be provisioned on the agent host. One the agent host:
 
 CTRL-DETAILS missing: mkdir -p /etc/contrail, vi /etc/contrail/ctrl-details/ add the following content:
 
-export SERVICE_TOKEN=<service token from openstack cluster>
+export SERVICE_TOKEN=[service token from openstack cluster]
 
 export AUTH_PROTOCOL=http
 
 export QUANTUM_PROTOCOL=http
 
-export ADMIN_TOKEN=<keystone admin password from openstack cluster>
+export ADMIN_TOKEN=[keystone admin password from openstack cluster]
 
-export CONTROLLER=<Openstack IP Address>
+export CONTROLLER=[Openstack IP Address]
 
-export AMQP_SERVER=<Openstack IP Address>
+export AMQP_SERVER=[Openstack IP Address]
 
 export HYPERVISOR=libvirt
 
-export NOVA_PASSWORD=<keystone admin password from openstack cluster>
+export NOVA_PASSWORD=[keystone admin password from openstack cluster]
 
-export NEUTRON_PASSWORD=<keystone admin password from openstack cluster>
+export NEUTRON_PASSWORD=[keystone admin password from openstack cluster]
 
 export SERVICE_TENANT_NAME=services
 
 export KEYSTONE_VERSION=v2.0
 
-export REGION_NAME=<Region name>
+export REGION_NAME=[Region name]
 
-export QUANTUM=<Openstack IP Address>
+export QUANTUM=[Openstack IP Address]
 
 export QUANTUM_PORT=9696
 
-export COMPUTE=<Compute Agent IP Address>
+export COMPUTE=[Compute Agent IP Address]
 
-export SELF_MGMT_IP=<Management IP Address of agent host>
+export SELF_MGMT_IP=[Management IP Address of agent host]
 
-export CONTROLLER_MGMT=<Openstack IP Address>
+export CONTROLLER_MGMT=[Openstack IP Address]
 
-source /etc/contrail/ctrl-details
-execute /opt/contrail/bin/compute-server-setup.sh
+**`source /etc/contrail/ctrl-details`**
+
+**`execute /opt/contrail/bin/compute-server-setup.sh`**
 
 Copied /usr/bin/vrouter-port-control from the agent container to the compete host at /usr/bin/. Because vrouter-port-control is used by python-nova package https://github.com/openstack/nova/blob/master/nova/virt/libvirt/vif.py#L776, however the script is packaged as part of contrail-grouter-agent. Comment out lines 18 and 19, which is unnecessary (import of vnc_api)
 
