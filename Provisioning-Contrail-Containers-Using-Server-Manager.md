@@ -22,7 +22,7 @@ Now you can start server manager process
 **`service contrail-server-manager start`**
 
 For further details about installing Server Manager please refer to the Server Manager Install documentation here:
-http://www.juniper.net/techpubs/en_US/contrail3.0/topics/task/installation/install-server-manager-vnc.html#jd0e93
+[Server Manager Install] (http://www.juniper.net/techpubs/en_US/contrail3.0/topics/task/installation/install-server-manager-vnc.html#jd0e93)
 
 # Part 2: Configuring Openstack and Container Clusters
 
