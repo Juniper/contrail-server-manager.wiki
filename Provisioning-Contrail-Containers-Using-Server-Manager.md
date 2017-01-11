@@ -74,7 +74,13 @@ Provision the openstack cluster
 
 **`server-manager provision —cluster_id openstack_cluster contrail_image_mainline_3023`**
 
-After Openstack cluster finishes provision, provision the docker cluster
+After Openstack cluster finishes provision:
+
+**`openstack-config --set /etc/nova/nova.conf neutron url [Openstack IP]`**
+
+**`service nova-api restart`**
+
+Provision the docker cluster
 
 **`server-manager provision —cluster_id docker_cluster mainline-3023`**
 
@@ -136,6 +142,16 @@ export CONTROLLER_MGMT=[Openstack IP Address]
 **`source /etc/contrail/ctrl-details`**
 
 **`execute /opt/contrail/bin/compute-server-setup.sh`**
+
+**`openstack-config --set /etc/nova/nova.conf neutron project_name services`**
+
+**`openstack-config --set /etc/nova/nova.conf neutron admin_tenant_name services`**
+
+**`openstack-config --set /etc/nova/nova.conf oslo_messaging_rabbit rabbit_hosts [Rabbit Host IP]:5672`**
+
+Note: Rabbit Host is usually the controller container host IP
+
+**`service nova-compute restart`**
 
 **Copy /usr/bin/vrouter-port-control from the agent container to the compete host at /usr/bin/**. Because vrouter-port-control is used by python-nova package https://github.com/openstack/nova/blob/master/nova/virt/libvirt/vif.py#L776, however the script is packaged as part of contrail-grouter-agent. Comment out lines 18 and 19, which is unnecessary (import of vnc_api)
 
