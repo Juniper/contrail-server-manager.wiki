@@ -103,41 +103,28 @@ Now, nova-compute needs to be provisioned on the agent host. One the agent host:
 
 **Chkconfig changes:  ln -sf /bin/true /sbin/chkconfig**
 
-CTRL-DETAILS missing: mkdir -p /etc/contrail, vi /etc/contrail/ctrl-details/ add the following content:
+CTRL-DETAILS missing: 
+        mkdir -p /etc/contrail, vi /etc/contrail/ctrl-details/ 
 
-export SERVICE_TOKEN=[service token from openstack cluster]
+add the following content:
 
-export AUTH_PROTOCOL=http
-
-export QUANTUM_PROTOCOL=http
-
-export ADMIN_TOKEN=[keystone admin password from openstack cluster]
-
-export CONTROLLER=[Openstack IP Address]
-
-export AMQP_SERVER=[Openstack IP Address]
-
-export HYPERVISOR=libvirt
-
-export NOVA_PASSWORD=[keystone admin password from openstack cluster]
-
-export NEUTRON_PASSWORD=[keystone admin password from openstack cluster]
-
-export SERVICE_TENANT_NAME=services
-
-export KEYSTONE_VERSION=v2.0
-
-export REGION_NAME=[Region name]
-
-export QUANTUM=[Openstack IP Address]
-
-export QUANTUM_PORT=9696
-
-export COMPUTE=[Compute Agent IP Address]
-
-export SELF_MGMT_IP=[Management IP Address of agent host]
-
-export CONTROLLER_MGMT=[Openstack IP Address]
+        export SERVICE_TOKEN=[service token from openstack cluster]
+        export AUTH_PROTOCOL=http
+        export QUANTUM_PROTOCOL=http
+        export ADMIN_TOKEN=[keystone admin password from openstack cluster]
+        export CONTROLLER=[Openstack IP Address]
+        export AMQP_SERVER=[Openstack IP Address]
+        export HYPERVISOR=libvirt
+        export NOVA_PASSWORD=[keystone admin password from openstack cluster]
+        export NEUTRON_PASSWORD=[keystone admin password from openstack cluster]
+        export SERVICE_TENANT_NAME=services
+        export KEYSTONE_VERSION=v2.0
+        export REGION_NAME=[Region name]
+        export QUANTUM=[Openstack IP Address]
+        export QUANTUM_PORT=9696
+        export COMPUTE=[Compute Agent IP Address]
+        export SELF_MGMT_IP=[Management IP Address of agent host]
+        export CONTROLLER_MGMT=[Openstack IP Address]
 
 **`source /etc/contrail/ctrl-details`**
 
