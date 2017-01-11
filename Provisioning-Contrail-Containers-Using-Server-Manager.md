@@ -64,6 +64,12 @@ Change quantum_port to 9696 in init.pp: https://github.com/Juniper/contrail-pupp
 
 # Part 3: Provisioning Configured Clusters
 
+If the servers need to be reimaged, this can be done using server manager using the command below:
+
+**`server-manager reimage --server_id server1 ubuntu_image`**
+
+After reimage, manually login to the nodes using SSH if the SSH keys need to be cleared up.
+
 Provision the openstack cluster
 
 **`server-manager provision —cluster_id openstack_cluster contrail_image_mainline_3023`**
