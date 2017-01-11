@@ -101,9 +101,12 @@ Pls note: In single node please do not run lb container, remove it from roles
 Now, nova-compute needs to be provisioned on the agent host. One the agent host:
 **populate sm.list with entries pointing to contrail-install-package repo on SM and do apt-get update, apt-get install  nova-compute contrail-setup**
 
-**Chkconfig changes:  ln -sf /bin/true /sbin/chkconfig**
+Chkconfig changes:  
 
-CTRL-DETAILS missing: 
+**`ln -sf /bin/true /sbin/chkconfig`**
+
+CTRL-DETAILS missing:
+
         mkdir -p /etc/contrail, vi /etc/contrail/ctrl-details/ 
 
 add the following content:
@@ -142,7 +145,7 @@ Note: Rabbit Host is usually the controller container host IP
 
 **Copy /usr/bin/vrouter-port-control from the agent container to the compete host at /usr/bin/**. Because vrouter-port-control is used by python-nova package https://github.com/openstack/nova/blob/master/nova/virt/libvirt/vif.py#L776, however the script is packaged as part of contrail-grouter-agent. Comment out lines 18 and 19, which is unnecessary (import of vnc_api)
 
-**Add cgroup_device_acl in the /etc/libvirt/qemu.conf**  and **restart the libvirt-bin service**, following are the contents
+**Add cgroup_device_acl in the /etc/libvirt/qemu.conf** following are the contents:
 
     cgroup_device_acl = [
 
@@ -155,5 +158,7 @@ Note: Rabbit Host is usually the controller container host IP
     "/dev/rtc", "/dev/hpet","/dev/net/tun",
 
     ]
+
+**`service libvirt-bin restart`**
 
 Provisioning is now complete. You can confirm this by creating VN and spawning VMs from the openstack node.
