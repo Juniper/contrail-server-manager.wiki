@@ -82,7 +82,7 @@ For the two bugs in contrail-ansible ( https://github.com/Juniper/contrail-ansib
 
 1. manually edit authn_url in /etc/contrail/vnc_api_lib.ini to add / before v2.0
 
-2. populate sm.list with entries pointing to contrail-install-package repo on SM and do apt-get update, apt-get install python-memcache
+2. In controller container: populate sm.list with entries pointing to contrail-install-package repo on SM and do apt-get update, apt-get install python-memcache
 
 3. edit contrail-ansible/playbooks/roles/contrail/common/vars/main.yml in all containers
 
