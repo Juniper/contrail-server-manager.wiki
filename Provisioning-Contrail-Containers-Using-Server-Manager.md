@@ -78,8 +78,19 @@ After Openstack cluster finishes provision, provision the docker cluster
 
 **`server-manager provision —cluster_id docker_cluster mainline-3023`**
 
-After provision completes on openstack cluster and docker cluster: on docker cluster fix https://github.com/Juniper/contrail-ansible/issues/214 (FIX:  **edit roles/contrail/common/vars/main.yml in controller, agent, analytics, analyticdb container and execute /entrypoint.sh**) and https://github.com/Juniper/contrail-ansible/issues/216 (FIx: **populate sm.list with entries pointing to contrail-install-package repo on SM and do apt-get update, apt-get install python-memcache**)
-After python-memcache is installed and entrypoint.sh is run on controller container **restart contrail-api service**
+For the two bugs in contrail-ansible ( https://github.com/Juniper/contrail-ansible/issues/214 and https://github.com/Juniper/contrail-ansible/issues/216 ) please follow the below steps:
+
+1. manually edit authn_url in /etc/contrail/vnc_api_lib.ini to add / before v2.0
+
+2. populate sm.list with entries pointing to contrail-install-package repo on SM and do apt-get update, apt-get install python-memcache
+
+3. edit contrail-ansible/playbooks/roles/contrail/common/vars/main.yml in all containers
+
+4. restart contrail-api service in controller container
+
+5. run entrypoint.sh in all containers
+
+Pls note: In single node please do not run lb container, remove it from roles
 
 Now, nova-compute needs to be provisioned on the agent host. One the agent host:
 **populate sm.list with entries pointing to contrail-install-package repo on SM and do apt-get update, apt-get install  nova-compute contrail-setup**
