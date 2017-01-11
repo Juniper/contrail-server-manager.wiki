@@ -61,3 +61,14 @@ Neutron server on Openstack cluster check-in to be patched: https://review.openc
 Change quantum_port to 9696 in init.pp: https://github.com/Juniper/contrail-puppet/blob/master/contrail/environment/modules/contrail/manifests/init.pp#L642 (due to ha proxy not running on the openstack node - check-in pending)
 
 # Part 3: Provisioning Configured Clusters
+
+Provision the openstack cluster
+
+**`server-manager provision —cluster_id openstack_cluster contrail_image_mainline_3023`**
+
+After Openstack cluster finishes provision, provision the docker cluster
+
+**`server-manager provision —cluster_id docker_cluster mainline-3023`**
+
+After provision completes on openstack cluster and docker cluster: on docker cluster fix https://github.com/Juniper/contrail-ansible/issues/214 (FIX:  **edit roles/contrail/common/vars/main.yml in controller, agent, analytics, analyticdb container and execute /entrypoint.sh**) and https://github.com/Juniper/contrail-ansible/issues/216 (FIx: **populate sm.list with entries pointing to contrail-install-package repo on SM and do apt-get update, apt-get install python-memcache**)
+After python-memcache is installed and entrypoint.sh is run on controller container **restart contrail-api service**
