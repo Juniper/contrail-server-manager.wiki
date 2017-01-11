@@ -118,9 +118,9 @@ export CONTROLLER_MGMT=[Openstack IP Address]
 
 **`execute /opt/contrail/bin/compute-server-setup.sh`**
 
-Copied /usr/bin/vrouter-port-control from the agent container to the compete host at /usr/bin/. Because vrouter-port-control is used by python-nova package https://github.com/openstack/nova/blob/master/nova/virt/libvirt/vif.py#L776, however the script is packaged as part of contrail-grouter-agent. Comment out lines 18 and 19, which is unnecessary (import of vnc_api)
+**Copy /usr/bin/vrouter-port-control from the agent container to the compete host at /usr/bin/**. Because vrouter-port-control is used by python-nova package https://github.com/openstack/nova/blob/master/nova/virt/libvirt/vif.py#L776, however the script is packaged as part of contrail-grouter-agent. Comment out lines 18 and 19, which is unnecessary (import of vnc_api)
 
-Add cgroup_device_acl in the /etc/libvirt/qemu.conf  and restarted the libvirt-bin service, following are the contents
+**Add cgroup_device_acl in the /etc/libvirt/qemu.conf**  and **restart the libvirt-bin service**, following are the contents
 
     cgroup_device_acl = [
 
