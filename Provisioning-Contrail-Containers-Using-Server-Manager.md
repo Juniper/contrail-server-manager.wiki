@@ -12,6 +12,7 @@ This will install server manager and all its dependent packages including docker
 After the install completes, modify the dhcp template located at /etc/cobbler/dhcp.template to have the details of the subnet you are trying to reimage/provision including DNS details. Please note: the container hosts are expected to have internet connectivity to launch the containers as of now.
 
 The variable sm set contrailctl_external_configured=true need to be changed to contrailctl_config_mode=copy in /opt/contrail/server_manager/sm-config.ini ( https://review.opencontrail.org/#/c/27777/ )
+
 In the same file port 5100 has to be changed to 5000
 
 After this latest contrail-ansible code from that commit [contrail-ansible/playbooks directory] needs to be copied to /opt/contrail/server_manager/ansible/playbooks/contrail-ansible ( https://github.com/Juniper/contrail-ansible/pull/213 )
