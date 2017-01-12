@@ -149,6 +149,9 @@ Note: Rabbit Host is usually the controller container host IP
 
 **Copy /usr/bin/vrouter-port-control from the agent container to the compete host at /usr/bin/**. Because vrouter-port-control is used by python-nova package https://github.com/openstack/nova/blob/master/nova/virt/libvirt/vif.py#L776, however the script is packaged as part of contrail-grouter-agent. Comment out lines 18 and 19, which is unnecessary (import of vnc_api)
 
+docker cp agent:/usr/bin/vrouter-port-control /usr/bin/vrouter-port-control
+# Delete lines 18 and 19
+
 **Add cgroup_device_acl in the /etc/libvirt/qemu.conf** following are the contents:
 
     cgroup_device_acl = [
