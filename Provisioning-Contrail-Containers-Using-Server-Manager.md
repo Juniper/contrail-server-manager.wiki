@@ -78,7 +78,7 @@ Provision the openstack cluster
 
 After Openstack cluster finishes provision:
 
-**`openstack-config --set /etc/nova/nova.conf neutron url [Openstack IP]`**
+**`openstack-config --set /etc/nova/nova.conf neutron url http://[Openstack IP]:9696`**
 
 **`service nova-api restart`**
 
