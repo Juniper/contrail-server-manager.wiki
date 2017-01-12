@@ -82,6 +82,8 @@ After Openstack cluster finishes provision:
 
 **`service nova-api restart`**
 
+Bug filed: https://bugs.launchpad.net/juniperopenstack/+bug/1655789
+
 Provision the docker cluster
 
 **`server-manager provision —cluster_id docker_cluster mainline-3023`**
