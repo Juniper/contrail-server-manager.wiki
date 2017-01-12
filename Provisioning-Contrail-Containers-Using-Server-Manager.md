@@ -111,7 +111,7 @@ Chkconfig changes:
 
 CTRL-DETAILS missing:
 
-        mkdir -p /etc/contrail, vi /etc/contrail/ctrl-details/ 
+        mkdir -p /etc/contrail, vi /etc/contrail/ctrl-details
 
 add the following content:
 
