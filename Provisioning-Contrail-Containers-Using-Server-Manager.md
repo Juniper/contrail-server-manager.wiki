@@ -27,7 +27,9 @@ For further details about installing Server Manager please refer to the Server M
 # Part 2: Configuring Openstack and Container Clusters
 
 Add Openstack Cluster from JSON 
+
 **`server-manager add cluster -f openstack_cluster.json`**
+
 Please note the keystone admin password if generated.
 
 Add Docker Cluster from JSON 
