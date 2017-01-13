@@ -11,25 +11,29 @@ This documents describes step by step instructions to provision contrail docker 
 
 # Part 1: Installing Server Manager
 
-Installing contrail server manager can be accomplished using standard SM installation process on a server running Ubuntu distribution of linux. First install the Server Manager installer wrapper package which is of the form contrail-server-manager-installer_[version~sku].deb
+Installing contrail server manager can be accomplished using standard SM installation process on a server running Ubuntu distribution of linux. There are couple additional manual steps (steps 2 and 5 below) needed to work around a bug with docker port number as described below.
 
+1. First install the Server Manager installer wrapper package which is of the form contrail-server-manager-installer_[version~sku].deb
 **`dpkg -i contrail-server-manager-installer_[version~sku].deb`**
 
-Now go to the install directory that has been created and modify the install script to **change the docker port from 5100 to 5000** before initiating install command
+2. Now go to the install directory, /opt/contrail/contrail_server_manager, that has been created and modify the install script, setup.sh, to **change the docker port from 5100 to 5000** before initiating install command
 
+3. Install server manager using the following command:
 **`cd /opt/contrail/contrail_server_manager/; ./setup.sh --all --hostip=[IP Address of SM]`**
 
 This will install server manager and all its dependent packages including docker-engine and cobbler.
-After the install completes, modify the dhcp template located at /etc/cobbler/dhcp.template to have the details of the subnet you are trying to reimage/provision including DNS details. Please note: the container hosts are expected to have internet connectivity to launch the containers as of now.
 
-In the file /opt/contrail/server_manager/sm-config.ini port 5100 has to be changed to 5000
+4. After the install completes, modify the dhcp template located at /etc/cobbler/dhcp.template to have the details of the subnet you are trying to reimage/provision including DNS details. Please note: the container hosts are expected to have internet connectivity to launch the containers as of now.
 
-Now you can start server manager process
+5. In the file /opt/contrail/server_manager/sm-config.ini port 5100 has to be changed to 5000
 
+6. Now you can start server manager process
 **`service contrail-server-manager start`**
 
 For further details about installing Server Manager please refer to the Server Manager Install documentation here:
 [Server Manager Install] (http://www.juniper.net/techpubs/en_US/contrail3.0/topics/task/installation/install-server-manager-vnc.html#jd0e93)
+
+This will complete the server manager installation and we are ready to start using server-manager commands to proceed with container provisioning.
 
 # Part 2: Configuring Openstack and Container Clusters
 
