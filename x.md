@@ -148,17 +148,12 @@ Delete lines 18 and 19 in /usr/bin/vrouter-port-control
 
 **Add cgroup_device_acl in the /etc/libvirt/qemu.conf** following are the contents:
 
-    cgroup_device_acl = [
-
-    "/dev/null", "/dev/full", "/dev/zero",
-
-    "/dev/random", "/dev/urandom",
-
-    "/dev/ptmx", "/dev/kvm", "/dev/kqemu",
-
-    "/dev/rtc", "/dev/hpet","/dev/net/tun",
-
-    ]
+        cgroup_device_acl = [
+            "/dev/null", "/dev/full", "/dev/zero",
+            "/dev/random", "/dev/urandom",
+            "/dev/ptmx", "/dev/kvm", "/dev/kqemu",
+            "/dev/rtc", "/dev/hpet","/dev/net/tun",
+        ]
 
 **`service libvirt-bin restart`**
 
