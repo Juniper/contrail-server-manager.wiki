@@ -71,11 +71,12 @@ Once server manager is installed, create objects in SM database using following 
 
 3. Configure container cluster and server
 
-**`server-manager add cluster -f contrail_cluster.json`**
+        **`server-manager add cluster -f contrail_cluster.json`**
 
-Please plugin the previously noted keystone admin password in the indicated locations in the sample contrail_cluster.json.
+        Please plugin the previously noted keystone admin password in the indicated locations in the sample
+        contrail_cluster.json.
 
-**`server-manager add server -f contrail_server.json`**
+        **`server-manager add server -f contrail_server.json`**
 
 # Part 3: Provisioning Configured Clusters
 
