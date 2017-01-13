@@ -48,10 +48,7 @@ Once server manager is installed, create objects in SM database using following 
 
         **`server-manager add image –f contrail_image.json`**
 
-        Change quantum_port to 9696 in init.pp: https://github.com/Juniper/contrail-puppet/blob/master/contrail/
-        environment/modules/contrail/manifests/init.pp#L642 (due to ha proxy not running on the openstack node -
-        This bug has been fixed and merged, but fix is not available in 3027 yet - should be available in next build.
-        Once we have build with fix, this manual step is not needed).
+        Change quantum_port to 9696 in [init.pp] (https://github.com/Juniper/contrail-puppet/blob/master/contrail/environment/modules/contrail/manifests/init.pp#L642) (due to ha proxy not running on the openstack node - This bug has been fixed and merged, but fix is not available in 3027 yet - should be available in next build. Once we have build with fix, this manual step is not needed).
 
         This should be same version as containers (Used for provisioning the contrail containers cluster)
 
@@ -73,8 +70,7 @@ Once server manager is installed, create objects in SM database using following 
 
         **`server-manager add cluster -f contrail_cluster.json`**
 
-        Please plugin the previously noted keystone admin password in the indicated locations in the sample
-        contrail_cluster.json.
+        Please plugin the previously noted keystone admin password in the indicated locations in the sample contrail_cluster.json.
 
         **`server-manager add server -f contrail_server.json`**
 
