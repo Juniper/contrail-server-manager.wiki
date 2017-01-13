@@ -2,7 +2,7 @@
 
 This documents describes step by step instructions to provision contrail docker containers using server manager. For details on contrail docker container implementation, please refer to <document-link>. The following steps are covered as part of the end-to-end deployment process. Some of the steps are needed to be done only once, some other steps would need to be repeated for every new provisioning and there are certain manual steps described below, which are primarily to work around issues present, which would be addressed either as part of bug fixes available in later builds or changes to the deployment process itself.
 
-1. Installing contrail server Manager
+1. Installing Server Manager
 2. Creating objects - clusters, servers, images, containers - in server manager database, using SM rest api calls.
 3. Preparing target systems for provisioning
 4. Bringing up Openstack cluster
@@ -34,43 +34,46 @@ For further details about installing Server Manager please refer to the Server M
 
 This will complete the server manager installation and we are ready to start using server-manager commands to proceed with container provisioning.
 
-# Part 2: Configuring Openstack and Container Clusters
+# Part 2: Creating objects
 
-Add Openstack Cluster from JSON
+Once server manager is installed, create objects in SM database using following steps. For example purpose, we will use 2 node target system, where on one node we install openstack components (configured as a separate cluster with openstack role only) and on the other node (configured as container cluster with controller, analytics, analyticsDB container roles), we install all contrail containers and contrail compute (contrail vrouter agent and vrouter kernel module). 
 
-**`server-manager add cluster -f openstack_cluster.json`**
+1. Configure different images needed for reimaging and provisioning purpose as follows:
 
-Please note the keystone admin password if generated.
-
-Add Docker Cluster from JSON
-
-**`server-manager add cluster -f docker_cluster.json`**
-
-Please plugin the previously noted keystone admin password in the indicated locations in the sample
-
-Add Ubuntu Image from JSON
+i. Add Ubuntu Image from JSON (Used for reimaging).
 
 **`server-manager add image –f image.json-ubuntu-14.04.04`**
 
-Add Contrail Debian Image from JSON
+ii. Add Contrail Debian Image from JSON (Used for provisioning the openstack cluster)
 
 **`server-manager add image –f contrail_image.json`**
 
-This should be same version as containers
+Change quantum_port to 9696 in init.pp: https://github.com/Juniper/contrail-puppet/blob/master/contrail/environment/modules/contrail/manifests/init.pp#L642 (due to ha proxy not running on the openstack node - This bug has been fixed and merged, but fix is not available in 3027 yet - should be available in next build. Once we have build with fix, this manual step is not needed).
 
-Add Contrail Containers from JSON
+
+This should be same version as containers (Used for provisioning the contrail containers cluster)
+
+Add Contrail Containers from JSON (Used for provisioning the contrail containers cluster)
 
 **`server-manager add image –f contrail_containers.json`**
 
 This should be same version as contrail debian package
 
-Add server JSONS
+2. Configure Openstack cluster and server
 
-**`server-manager add server –f server.json`**
+**`server-manager add cluster -f openstack_cluster.json`**
 
-make sure role distribution is valid
+Please note the keystone admin password if generated.
 
-Change quantum_port to 9696 in init.pp: https://github.com/Juniper/contrail-puppet/blob/master/contrail/environment/modules/contrail/manifests/init.pp#L642 (due to ha proxy not running on the openstack node - check-in pending)
+**`server-manager add server -f openstack_server.json`**
+
+3. Configure container cluster and server
+
+**`server-manager add cluster -f contrail_cluster.json`**
+
+Please plugin the previously noted keystone admin password in the indicated locations in the sample contrail_cluster.json.
+
+**`server-manager add server -f contrail_server.json`**
 
 # Part 3: Provisioning Configured Clusters
 
