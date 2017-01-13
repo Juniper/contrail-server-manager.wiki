@@ -11,7 +11,7 @@ This documents describes step by step instructions to provision contrail docker 
 
 # Part 1: Installing Server Manager
 
-First install the Server Manager installer wrapper package which is of the form contrail-server-manager-installer_[version~sku].deb
+Installing contrail server manager can be accomplished using standard SM installation process on a server running Ubuntu distribution of linux. First install the Server Manager installer wrapper package which is of the form contrail-server-manager-installer_[version~sku].deb
 
 **`dpkg -i contrail-server-manager-installer_[version~sku].deb`**
 
