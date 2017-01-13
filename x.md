@@ -40,24 +40,26 @@ Once server manager is installed, create objects in SM database using following 
 
 1. Configure different images needed for reimaging and provisioning purpose as follows:
 
-i. Add Ubuntu Image from JSON (Used for reimaging).
+        i. Add Ubuntu Image from JSON (Used for reimaging).
 
-**`server-manager add image –f image.json-ubuntu-14.04.04`**
+        **`server-manager add image –f image.json-ubuntu-14.04.04`**
 
-ii. Add Contrail Debian Image from JSON (Used for provisioning the openstack cluster)
+        ii. Add Contrail Debian Image from JSON (Used for provisioning the openstack cluster)
 
-**`server-manager add image –f contrail_image.json`**
+        **`server-manager add image –f contrail_image.json`**
 
-Change quantum_port to 9696 in init.pp: https://github.com/Juniper/contrail-puppet/blob/master/contrail/environment/modules/contrail/manifests/init.pp#L642 (due to ha proxy not running on the openstack node - This bug has been fixed and merged, but fix is not available in 3027 yet - should be available in next build. Once we have build with fix, this manual step is not needed).
+        Change quantum_port to 9696 in init.pp: https://github.com/Juniper/contrail-puppet/blob/master/contrail/
+        environment/modules/contrail/manifests/init.pp#L642 (due to ha proxy not running on the openstack node -
+        This bug has been fixed and merged, but fix is not available in 3027 yet - should be available in next build.
+        Once we have build with fix, this manual step is not needed).
 
+        This should be same version as containers (Used for provisioning the contrail containers cluster)
 
-This should be same version as containers (Used for provisioning the contrail containers cluster)
+        iii. Add Contrail Containers from JSON (Used for provisioning the contrail containers cluster)
 
-Add Contrail Containers from JSON (Used for provisioning the contrail containers cluster)
+        **`server-manager add image –f contrail_containers.json`**
 
-**`server-manager add image –f contrail_containers.json`**
-
-This should be same version as contrail debian package
+        This should be same version as contrail debian package
 
 2. Configure Openstack cluster and server
 
