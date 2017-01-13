@@ -22,7 +22,7 @@ Now go to the install directory that has been created and modify the install scr
 This will install server manager and all its dependent packages including docker-engine and cobbler.
 After the install completes, modify the dhcp template located at /etc/cobbler/dhcp.template to have the details of the subnet you are trying to reimage/provision including DNS details. Please note: the container hosts are expected to have internet connectivity to launch the containers as of now.
 
-In the same file port 5100 has to be changed to 5000
+In the file /opt/contrail/server_manager/sm-config.ini port 5100 has to be changed to 5000
 
 Now you can start server manager process
 
@@ -104,9 +104,9 @@ Chkconfig changes:
 
 CTRL-DETAILS missing:
 
-        mkdir -p /etc/contrail, vi /etc/contrail/ctrl-details
+        mkdir -p /etc/contrail
 
-add the following content:
+add the following content to new file /etc/contrail/ctrl-details:
 
         export SERVICE_TOKEN=[service token from openstack cluster]
         export AUTH_PROTOCOL=http
