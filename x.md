@@ -64,9 +64,7 @@ Once server manager is installed, create objects in SM database using following 
 2. Configure Openstack cluster and server
 
 **`server-manager add cluster -f openstack_cluster.json`**
-
 Please note the keystone admin password if generated.
-
 **`server-manager add server -f openstack_server.json`**
 
 3. Configure container cluster and server
