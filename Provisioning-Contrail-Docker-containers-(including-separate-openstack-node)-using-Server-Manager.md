@@ -37,6 +37,8 @@ This will complete the server manager installation and we are ready to start usi
 
 Once server manager is installed, create objects in SM database using following steps. For example purpose, we will use 2 node target system, where on one node we install openstack components (configured as a separate cluster with openstack role only) and on the other node (configured as container cluster with controller, analytics, analyticsDB, and agent container roles), we install all contrail containers. 
 
+Sample JSONs for all the below objects can be found here: [Sample JSONs](https://github.com/Juniper/contrail-server-manager/wiki/Sample-JSONS-for-Contrail-Container-Provisioning-using-SM)
+
 1. Configure different images needed for reimaging and provisioning purpose as follows:
 
         i. Add Ubuntu Image from JSON (Used for reimaging).
