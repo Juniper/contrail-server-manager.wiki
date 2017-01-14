@@ -1,6 +1,6 @@
 # Introduction
 
-This documents describes step by step instructions to provision contrail docker containers using server manager. For details on contrail docker container implementation, please refer to <document-link>. The following steps are covered as part of the end-to-end deployment process. Some of the steps are needed to be done only once, some other steps would need to be repeated for every new provisioning and there are certain manual steps described below, which are primarily to work around issues present, which would be addressed either as part of bug fixes available in later builds or changes to the deployment process itself.
+This documents describes step by step instructions to provision contrail docker containers using server manager. The following steps are covered as part of the end-to-end deployment process. Some of the steps are needed to be done only once, some other steps would need to be repeated for every new provisioning and there are certain manual steps described below, which are primarily to work around issues present, which would be addressed either as part of bug fixes available in later builds or changes to the deployment process itself.
 
 1. Installing Server Manager
 2. Creating objects - clusters, servers, images, containers - in server manager database, using SM rest api calls.
