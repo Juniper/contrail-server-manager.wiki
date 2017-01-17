@@ -8,9 +8,6 @@
                     "provision": {
                         "contrail": {
                             "kernel_upgrade": true,
-                            "database": {
-                                "minimum_diskGB": 32
-                            },
                             "config" : {
                                 "manage_neutron" : false,
                                 "config_ip_list" : [List of Controller host IPs]
