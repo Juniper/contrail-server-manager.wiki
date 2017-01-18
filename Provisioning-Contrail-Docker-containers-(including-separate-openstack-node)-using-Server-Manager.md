@@ -89,10 +89,6 @@ This would involve reimaging the target systems (both openstack server and contr
 
         i. server-manager provision —cluster_id openstack_cluster contrail_image_mainline_3023
 
-        ii. After Openstack cluster finishes provision, following steps are needed to workaround [bug 1655789] (https://bugs.launchpad.net/juniperopenstack/+bug/1655789):
-
-        openstack-config --set /etc/nova/nova.conf neutron url http://[Openstack IP]:9696
-
         service nova-api restart
 
 # Part 5: Provisioning contrail docker containers cluster
@@ -146,8 +142,6 @@ This would involve reimaging the target systems (both openstack server and contr
                 Copy /usr/bin/vrouter-port-control from the agent container to the compete host at /usr/bin/. Because vrouter-port-control is used by python-nova package https://github.com/openstack/nova/blob/master/nova/virt/libvirt/vif.py#L776, however the script is packaged as part of contrail-grouter-agent. Comment out lines 18 and 19, which is unnecessary (import of vnc_api)
 
                 docker cp agent:/usr/bin/vrouter-port-control /usr/bin/vrouter-port-control
-
-                Delete lines 18 and 19 in /usr/bin/vrouter-port-control
 
                 Add cgroup_device_acl in the /etc/libvirt/qemu.conf following are the contents:
 
