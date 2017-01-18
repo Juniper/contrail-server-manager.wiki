@@ -67,7 +67,7 @@ Sample JSONs for all the below objects can be found here: [Sample JSONs](https:/
 
 3. Configure container cluster and server
 
-        **`server-manager add cluster -f contrail_cluster.json`**
+        server-manager add cluster -f contrail_cluster.json
 
         Please plugin the previously noted keystone admin password in the indicated locations in the sample contrail_cluster.json.
 
