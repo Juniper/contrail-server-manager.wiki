@@ -2,4 +2,4 @@ Welcome to the contrail-server-manager wiki!
 
 * [Server Manager Lite Overview](https://github.com/Juniper/contrail-server-manager/wiki/Contrail:-Server-Manager-Lite-Overview)
 
-* [Provisioning Contrail Containers using Server Manager](https://github.com/Juniper/contrail-server-manager/wiki/x)
+* [Provisioning Contrail Containers using Server Manager](https://github.com/Juniper/contrail-server-manager/wiki/Provisioning-Contrail-Docker-containers-(including-separate-openstack-node)-using-Server-Manager)
