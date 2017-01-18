@@ -43,29 +43,27 @@ Sample JSONs for all the below objects can be found here: [Sample JSONs](https:/
 
         i. Add Ubuntu Image from JSON (Used for reimaging).
 
-        **`server-manager add image –f image.json-ubuntu-14.04.04`**
+        server-manager add image –f image.json-ubuntu-14.04.04
 
         ii. Add Contrail Debian Image from JSON (Used for provisioning the openstack cluster)
 
-        **`server-manager add image –f contrail_image.json`**
-
-        Change quantum_port to 9696 in init.pp (https://github.com/Juniper/contrail-puppet/blob/master/contrail/environment/modules/contrail/manifests/init.pp#L642) (due to ha proxy not running on the openstack node - This bug has been fixed and merged, but fix is not available in 3027 yet - should be available in next build. Once we have build with fix, this manual step is not needed).
+        server-manager add image –f contrail_image.json
 
         This should be same version as containers (Used for provisioning the contrail containers cluster)
 
         iii. Add Contrail Containers from JSON (Used for provisioning the contrail containers cluster)
 
-        **`server-manager add image –f contrail_containers.json`**
+        server-manager add image –f contrail_containers.json
 
         This should be same version as contrail debian package
 
 2. Configure Openstack cluster and server
 
-        **`server-manager add cluster -f openstack_cluster.json`**
+        server-manager add cluster -f openstack_cluster.json
 
         Please note the keystone admin password if generated.
 
-        **`server-manager add server -f openstack_server.json`**
+        server-manager add server -f openstack_server.json
 
 3. Configure container cluster and server
 
@@ -73,15 +71,15 @@ Sample JSONs for all the below objects can be found here: [Sample JSONs](https:/
 
         Please plugin the previously noted keystone admin password in the indicated locations in the sample contrail_cluster.json.
 
-        **`server-manager add server -f contrail_server.json`**
+        server-manager add server -f contrail_server.json
 
 # Part 3: Preparing target systems for provisioning
 
 This would involve reimaging the target systems (both openstack server and contrail server) with base Ubuntu OS. Please use following steps to accomplish this.
 
-        i. **`server-manager reimage --server_id openstack_server ubuntu_image`**
+        i. server-manager reimage --server_id openstack_server ubuntu_image
 
-        ii. **`server-manager reimage --server_id contrail_server ubuntu_image`**
+        ii. server-manager reimage --server_id contrail_server ubuntu_image
 
         iii. Manually login to the nodes using SSH if the SSH keys need to be cleared up.
 
@@ -89,25 +87,25 @@ This would involve reimaging the target systems (both openstack server and contr
 
         Use following command to provision openstack server/cluster.
 
-        i. **`server-manager provision —cluster_id openstack_cluster contrail_image_mainline_3023`**
+        i. server-manager provision —cluster_id openstack_cluster contrail_image_mainline_3023
 
         ii. After Openstack cluster finishes provision, following steps are needed to workaround [bug 1655789] (https://bugs.launchpad.net/juniperopenstack/+bug/1655789):
 
-        **`openstack-config --set /etc/nova/nova.conf neutron url http://[Openstack IP]:9696`**
+        openstack-config --set /etc/nova/nova.conf neutron url http://[Openstack IP]:9696
 
-        **`service nova-api restart`**
+        service nova-api restart
 
 # Part 5: Provisioning contrail docker containers cluster
 
         Use following command to provision contrail docker containers server/cluster.
 
-        i. **`server-manager provision —cluster_id docker_cluster mainline-3023`**
+        i. server-manager provision —cluster_id docker_cluster mainline-3023
 
         ii. After both openstack and contrail docker container clusters are provisioned, the following steps are needed to configure nova-compute, on the agent host.
 
-                **populate sm.list with entries pointing to contrail-install-package repo on SM and do apt-get update, apt-get install  nova-compute contrail-setup**
+                populate sm.list with entries pointing to contrail-install-package repo on SM and do apt-get update, apt-get install  nova-compute contrail-setup
 
-                **`ln -sf /bin/true /sbin/chkconfig`**
+                ln -sf /bin/true /sbin/chkconfig
 
                 mkdir -p /etc/contrail
 
@@ -131,27 +129,27 @@ This would involve reimaging the target systems (both openstack server and contr
                 export SELF_MGMT_IP=[Management IP Address of agent host]
                 export CONTROLLER_MGMT=[Openstack IP Address]
 
-                **`source /etc/contrail/ctrl-details`**
+                source /etc/contrail/ctrl-details
 
-                **`execute /opt/contrail/bin/compute-server-setup.sh`**
+                execute /opt/contrail/bin/compute-server-setup.sh
 
-                **`openstack-config --set /etc/nova/nova.conf neutron project_name services`**
+                openstack-config --set /etc/nova/nova.conf neutron project_name services
 
-                **`openstack-config --set /etc/nova/nova.conf neutron admin_tenant_name services`**
+                openstack-config --set /etc/nova/nova.conf neutron admin_tenant_name services
 
-                **`openstack-config --set /etc/nova/nova.conf oslo_messaging_rabbit rabbit_hosts [Rabbit Host IP]:5672`**
+                openstack-config --set /etc/nova/nova.conf oslo_messaging_rabbit rabbit_hosts [Rabbit Host IP]:5672
 
                 Note: Rabbit Host is usually the controller container host IP
 
-                **`service nova-compute restart`**
+                service nova-compute restart
 
-                **Copy /usr/bin/vrouter-port-control from the agent container to the compete host at /usr/bin/**. Because vrouter-port-control is used by python-nova package https://github.com/openstack/nova/blob/master/nova/virt/libvirt/vif.py#L776, however the script is packaged as part of contrail-grouter-agent. Comment out lines 18 and 19, which is unnecessary (import of vnc_api)
+                Copy /usr/bin/vrouter-port-control from the agent container to the compete host at /usr/bin/. Because vrouter-port-control is used by python-nova package https://github.com/openstack/nova/blob/master/nova/virt/libvirt/vif.py#L776, however the script is packaged as part of contrail-grouter-agent. Comment out lines 18 and 19, which is unnecessary (import of vnc_api)
 
                 docker cp agent:/usr/bin/vrouter-port-control /usr/bin/vrouter-port-control
 
                 Delete lines 18 and 19 in /usr/bin/vrouter-port-control
 
-                **Add cgroup_device_acl in the /etc/libvirt/qemu.conf** following are the contents:
+                Add cgroup_device_acl in the /etc/libvirt/qemu.conf following are the contents:
 
                 cgroup_device_acl = [
                         "/dev/null", "/dev/full", "/dev/zero",
@@ -160,6 +158,6 @@ This would involve reimaging the target systems (both openstack server and contr
                         "/dev/rtc", "/dev/hpet","/dev/net/tun",
                 ]
 
-                **`service libvirt-bin restart`**
+                service libvirt-bin restart
 
 Provisioning is now complete. You can confirm this by creating VN and spawning VMs from the openstack node.
