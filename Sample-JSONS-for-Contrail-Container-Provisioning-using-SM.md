@@ -124,12 +124,6 @@
                                 }
                             }
                         },
-                        "contrail": {
-                            "kernel_upgrade": true,
-                            "database": {
-                                "minimum_diskGB": 32
-                            }
-                        },
                         "openstack": {
                             "external_openstack_ip": {Openstack Host IP/VIP}
                         }
