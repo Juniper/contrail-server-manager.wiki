@@ -89,7 +89,6 @@ This would involve reimaging the target systems (both openstack server and contr
 
         i. server-manager provision —cluster_id openstack_cluster contrail_image_mainline_3023
 
-        service nova-api restart
 
 # Part 5: Provisioning contrail docker containers cluster
 
