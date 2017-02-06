@@ -90,7 +90,7 @@ This would involve reimaging the target systems (both openstack server and contr
 
         Use following command to provision contrail docker containers server/cluster.
 
-        i. server-manager provision —cluster_id docker_cluster mainline-3023
+        i. server-manager provision —cluster_id docker_cluster --contrail_image_id contrail_image_mainline_3023 mainline-3023
 
         ii. After both openstack and contrail docker container clusters are provisioned, the following steps are needed to configure nova-compute, on the agent host.
 
