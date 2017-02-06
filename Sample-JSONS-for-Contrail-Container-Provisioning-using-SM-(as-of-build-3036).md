@@ -1,3 +1,5 @@
+The following JSON definitions are tested on build 3036
+
 # Openstack Cluster JSON
 
     {
@@ -37,7 +39,7 @@
                 "parameters": {
                     "provision": {
                         "containers": {
-                        "agent": {
+                        "contrail-agent": {
                             "GLOBAL": {
                                 "cloud_orchestrator": "openstack",
                                 "controller_ip" : {Controller Host IP/VIP}
@@ -51,7 +53,7 @@
                                 "log_level" : "SYS_NOTICE"
                             }
                         },
-                        "control": {
+                        "contrail-controller": {
                             "DEFAULT" : {
                             },
                             "GLOBAL" : {
@@ -81,7 +83,7 @@
                             "SVC_MONITOR": {
                             }
                         },
-                        "analytics": {
+                        "contrail-analytics": {
                             "DEFAULT" : {
                             },
                             "GLOBAL": {
@@ -107,7 +109,7 @@
                             "TOPOLOGY": {
                             }
                         },
-                        "analyticsdb": {
+                        "contrail-analyticsdb": {
                             "DEFAULT": {
                             },
                             "GLOBAL": {
@@ -165,7 +167,7 @@
         ]
     }
 
-# Contrail Contrainer Image JSON
+# Contrail Container Image JSON
 
     {
         "image": [
@@ -225,7 +227,7 @@
                 },
                 "password": {Password},
                 "roles": [
-                    "control", "analytics", "analyticsdb", "agent"
+                    "contrail-controller", "contrail-analytics", "contrail-analyticsdb", "contrail-agent"
                 ],
                 "parameters": {
                     "provision": {
