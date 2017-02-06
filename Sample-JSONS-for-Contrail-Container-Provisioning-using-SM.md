@@ -37,90 +37,43 @@
                 "parameters": {
                     "provision": {
                         "containers": {
-                            "agent": {
-                                "GLOBAL": {
-                                    "cloud_orchestrator": "openstack",
-                                    "controller_ip" : {Controller Host IP/VIP}
-                                },
-                                "KEYSTONE" : {
-                                    "ip": {Openstack Host IP/VIP},
-                                    "admin_password": {Admin Password from Openstack Cluster}
-
-                                },
-                                "DEFAULT" : {
-                                    "log_level" : "SYS_NOTICE"
-                                }
-                            },
-                            "control": {
-                                "DEFAULT" : {
-                                },
-                                "GLOBAL" : {
-                                    "cloud_orchestrator": "openstack",
-                                    "controller_list": "[List of controller host IPs]",
-                                    "controller_ip": {Controller Host IP/VIP},
-                                    "analytics_ip" : {Analytics Host IP/VIP}
-                                },
-                                "KEYSTONE" : {
-                                    "ip": {Openstack Host IP/VIP},
-                                    "admin_password": {Admin Password from Openstack Cluster}
-                                },
-                                "CONTROL" : {
-                                },
-                                "DNS" : {
-                                },
-                                "CONFIGDB" : {
-                                },
-                                "API" : {
-                                },
-                                "SCHEMA" : {
-                                },
-                                "DISCOVERY": {
-                                },
-                                "DEVICE_MANAGER": {
-                                },
-                                "SVC_MONITOR": {
-                                }
-                            },
-                            "analytics": {
-                                "DEFAULT" : {
-                                },
-                                "GLOBAL": {
-                                    "cloud_orchestrator": "openstack",
-                                    "controller_list":   "[List of controller host IPs]",
-                                    "analyticsdb_list" : "[List of analyticsDB host IPs]",
-                                    "controller_ip" : {Controller Host IP/VIP}
-                                },
-                                "KEYSTONE" : {
-                                    "ip": {Openstack Host IP/VIP},
-                                    "admin_password": {Admin Password from Openstack Cluster}
-                                },
-                                "ALARM_GEN": {
-                                },
-                                "ANALYTICS_API": {
-                                },
-                                "ANALYTICS_COLLECTOR": {
-                                },
-                                "QUERY_ENGINE": {
-                                },
-                                "SNMP_COLLECTOR": {
-                                },
-                                "TOPOLOGY": {
-                                }
-                            },
-                            "analyticsdb": {
-                                "DEFAULT": {
-                                },
-                                "GLOBAL": {
-                                    "cloud_orchestrator": "openstack",
-                                    "controller_ip": {Controller Host IP/VIP},
-                                    "controller_list":   "[List of controller host IPs]",
-                                    "analyticsdb_list" : "[List of analyticsDB host IPs]"
-                                },
-                                "KEYSTONE" : {
-                                    "ip": {Openstack Host IP/VIP},
-                                    "admin_password": {Admin Password from Openstack Cluster}
-                                },
-                                "CASSANDRA": {
+                            "inventory": {
+                            "[contrail-controllers]": [
+                                "6.1.1.12",
+                                "6.1.1.13",
+                                "6.1.1.14"
+                            ],
+                            "[contrail-analytics]": [
+                                "6.1.1.12",
+                                "6.1.1.13",
+                                "6.1.1.14"
+                            ],
+                            "[contrail-analyticsdb]": [
+                                "6.1.1.12",
+                                "6.1.1.13",
+                                "6.1.1.14"
+                            ],
+                            "[contrail-lb]": [
+                                "6.1.1.15"
+                            ],
+                            "[contrail-compute]": [
+                                "6.1.1.16"
+                            ],
+                            "[contrail-lb]": [
+                                "6.1.1.15"
+                            ],
+                            "[all:children]": [
+                                "contrail-controllers",
+                                "contrail-analytics",
+                                "contrail-analyticsdb",
+                                "contrail-lb",
+                                "contrail-compute"
+                            ],
+                            "[all:vars]": {
+                                "docker_registry": "6.1.1.203:5100",
+                                "keystone_config": {
+                                    "ip": "10.84.32.8",
+                                    "admin_password": "contrail123"
                                 }
                             }
                         },
