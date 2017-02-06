@@ -180,23 +180,23 @@ The following JSON definitions are tested on build 3036
                 "parameters": {
                    "containers": [
                        {
-                           "role": "control",
+                           "role": "contrail-controller",
                            "container_path": {Path to contrail-controller tar.gz}
                        },
                        {
-                           "role": "agent",
+                           "role": "contrail-agent",
                            "container_path": {Path to contrail-agent tar.gz}
                        },
                        {
-                           "role": "lb",
+                           "role": "contrail-lb",
                            "container_path": {Path to contrail-lb tar.gz}
                        },
                        {
-                           "role": "analytics",
+                           "role": "contrail-analytics",
                            "container_path": {Path to contrail-analytics tar.gz}
                        },
                        {
-                           "role": "analyticsdb",
+                           "role": "contrail-analyticsdb",
                            "container_path": {Path to contrail-analyticsdb tar.gz}
                        }
                    ]
