@@ -2,7 +2,7 @@ The following JSON definitions are tested on a private build based off
 
 # Contrail (Container) Cluster JSON
 
-{
+    {
     "cluster": [
         {
             "id": "single_node",
@@ -62,7 +62,7 @@ The following JSON definitions are tested on a private build based off
             }
         }
     ]
-}
+    }
 
 
 # Ubuntu 14.04 Image JSON
