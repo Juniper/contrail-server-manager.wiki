@@ -5,29 +5,22 @@ The following JSON definitions are tested on a private build based off
     {
         "cluster": [
             {
-                "id": "single_node",
+                "id": "all_in_one_cluster",
                 "parameters": {
                     "provision": {
-                        "openstack_manage_amqp": true,
-                        "openstack" : {
-                            "keystone": {
-                                "admin_token": "c0ntrail123",
-                                "admin_password": "c0ntrail123"
-                            }
-                        },
                         "containers": {
                             "inventory": {
                                 "[contrail-controllers]": [
-                                    "6.1.1.14"
+                                   "10.84.51.12"
                                 ],
                                 "[contrail-analytics]": [
-                                    "6.1.1.14"
+                                    "10.84.51.12"
                                 ],
                                 "[contrail-analyticsdb]": [
-                                    "6.1.1.14"
+                                    "10.84.51.12"
                                 ],
                                 "[contrail-compute]": [
-                                    "6.1.1.14 vrouter_physical_interface=eth1"
+                                    "10.84.51.12 vrouter_physical_interface=em1"
                                 ],
                                 "[all:children]": [
                                     "contrail-controllers",
@@ -36,29 +29,38 @@ The following JSON definitions are tested on a private build based off
                                     "contrail-compute"
                                 ],
                                 "[all:vars]": {
-                                    "docker_registry": "6.1.1.203:5100",
-                                    "ansible_ssh_private_key_file": "~/.ssh/id_rsa",
-                                    "contrail_compute_mode": "bare_metal",
                                     "keystone_config": {
-                                        "ip": "6.1.1.14",
-                                        "admin_password": "c0ntrail123"
+                                        "ip": "5.5.5.12",
+                                        "admin_password": "contrail123",
+                                        "admin_token": "contrail123",
+                                        "admin_tenant": "admin"
                                     },
                                     "global_config": {
-                                        "external_rabbitmq_servers": "['6.1.1.14']"
-                                    }
+                                        "service_tenant_name": "services",
+                                        "external_rabbitmq_servers": "['5.5.5.12']"
+                                    },
+                                    "contrail_compute_mode": "bare_metal"
                                 }
                             }
                         },
                         "contrail": {
-                            "kernel_upgrade": false,
+                            "kernel_upgrade": true,
                             "database": {
                                 "minimum_diskGB": 32
+                            },
+                            "config" : {
+                                "config_ip_list": ["5.5.5.12"],
+                                "manage_neutron" : false
                             }
+                        },
+                        "openstack": {
+                            "openstack_manage_amqp": true,
+                            "keystone": {
+                                "admin_token": "contrail123",
+                                "admin_password": "contrail123"
+                             }
                         }
-                    },
-                    "storage_fsid": "a2856086-f806-4224-bf88-b275f54dfda6",
-                    "storage_virsh_uuid": "a4980e44-478c-40dd-b9e2-de38763db533",
-                    "uuid": "f7b4c7b2-0a7a-4358-9771-989999b2461e"
+                    } 
                 }
             }
         ]
@@ -83,98 +85,84 @@ The following JSON definitions are tested on a private build based off
         ]
     }
 
-# Contrail Debian Image JSON
+# Consolidated Contrail Debian Image/Containers JSON
 
     {
         "image": [
             {
                 "category": "package",
-                "id": {Image Name},
-                "path": {Path to contrail-install-packages Debian file},
+                "id": "test_combined_image_mainline_3039",
+                "path": "/root/nitishk/docker/contrail-install-packages_4.0.0.0-3039~ubuntu-14-04mitaka_all.deb",
                 "type": "contrail-ubuntu-package",
-                "version": {version}
-            }
-        ]
-    }
-
-# Contrail Container Image JSON
-
-    {
-        "image": [
-            {
-                "category": "container",
-                "id": {Container Image ID},
-                "path": "",
-                "type": "contrail-container-ubuntu",
                 "version": "mainline",
-                "parameters": {
-                   "containers": [
-                       {
+                "parameters": { 
+                   "containers": [  
+                       {        
                            "role": "contrail-controller",
-                           "container_path": {Path to contrail-controller tar.gz}
-                       },
-                       {
+                           "container_path": "/root/nitishk/docker/containers/contrail-controller-u14.04-4.0.0.0-3039.tar.gz"
+                       },       
+                       {        
                            "role": "contrail-agent",
-                           "container_path": {Path to contrail-agent tar.gz}
-                       },
-                       {
+                           "container_path": "/root/nitishk/docker/containers/contrail-agent-u14.04-4.0.0.0-3039.tar.gz"    
+                       },       
+                       {            
                            "role": "contrail-lb",
-                           "container_path": {Path to contrail-lb tar.gz}
-                       },
-                       {
+                           "container_path": "/root/nitishk/docker/containers/contrail-lb-u14.04-4.0.0.0-3039.tar.gz"
+                       },           
+                       {        
                            "role": "contrail-analytics",
-                           "container_path": {Path to contrail-analytics tar.gz}
-                       },
-                       {
+                           "container_path": "/root/nitishk/docker/containers/contrail-analytics-u14.04-4.0.0.0-3039.tar.gz"
+                       },               
+                       {                
                            "role": "contrail-analyticsdb",
-                           "container_path": {Path to contrail-analyticsdb tar.gz}
+                           "container_path": "/root/nitishk/docker/containers/contrail-analyticsdb-u14.04-4.0.0.0-3039.tar.gz"
                        }
-                   ]
-                }
+                   ]                
+                }                       
             }
         ]
     }
+
 
 # Server JSON
 
     {
         "server": [
             {
-                "cluster_id": "single_node",
-                "password": "c0ntrail123",
-                "domain": "demo.juniper.net",
-                "id": "ram-n014",
-                "contrail": {
-                    "control_data_interface": "eth1"
-                },
-                "network": {
+                "cluster_id": "all_in_one_cluster",
+                "domain": "contrail.juniper.net",
+                "id": "server12",
+                "ipmi_address": "10.84.6.62",
+                "ipmi_username": "ADMIN",
+                "ipmi_password": "ADMIN",
+                "contrail": {       
+                    "control_data_interface": "em1"
+                },              
+                "network": {        
                     "interfaces": [
-                        {
-                            "ip_address": "6.1.1.14/24",
-                            "default_gateway": "192.168.122.1",
-                            "mac_address": "52:54:de:ad:aa:a4",
-                            "name": "eth0"
-                        },
-                        {
-                            "mac_address": "52:54:de:ad:aa:b4",
-                            "name": "eth1",
-                            "ip_address": "192.168.122.251/24",
-                            "default_gateway": "192.168.122.1"
-                        }
-                    ],
-                    "management_interface": "eth0",
+                        {       
+                            "default_gateway": "10.84.51.254",
+                            "ip_address": "10.84.51.12/24",
+                            "mac_address": "00:25:90:a9:1b:6c",
+                            "dhcp": true,
+                            "name": "p4p1"
+                        },      
+                        {           
+                            "default_gateway": "5.5.5.254",
+                            "ip_address": "5.5.5.12/24",
+                            "mac_address": "00:25:90:a9:1b:6d",
+                            "name": "em1"
+                        }       
+                    ],              
+                    "management_interface": "p4p1",
                     "provisioning": "kickstart"
                 },
-                "roles": [
-                    "contrail-controller", "contrail-analytics", "contrail-analyticsdb", "contrail-compute", "openstack"
-                ],
-                "parameters": {
-                    "partition": "/dev/vda",
-                    "provision": {
-                        "containers": {
-                        }
-                    }
-                }
-            }
+                "password": "c0ntrail123",
+                "roles": [          
+                    "openstack", "contrail-controller", "contrail-analytics", "contrail-analyticsdb", "contrail-compute"
+                ],                      
+                "parameters": {         
+                }                   
+            }                       
         ]
     }
