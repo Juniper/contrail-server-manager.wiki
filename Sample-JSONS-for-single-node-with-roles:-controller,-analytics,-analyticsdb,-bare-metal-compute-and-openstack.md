@@ -176,4 +176,4 @@ Key-value pairs under the "[all:vars]" section are passed directly to the contra
                 }                   
             }                       
         ]
-      }
+        }
