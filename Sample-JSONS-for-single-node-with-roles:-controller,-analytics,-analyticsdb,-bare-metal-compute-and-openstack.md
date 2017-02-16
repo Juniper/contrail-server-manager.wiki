@@ -29,6 +29,7 @@ The following JSON definitions are tested on a private build based off
                                     "contrail-compute"
                                 ],
                                 "[all:vars]": {
+                                    ""ansible_ssh_private_key_file": "~/.ssh/id_rsa",
                                     "keystone_config": {
                                         "ip": "5.5.5.12",
                                         "admin_password": "contrail123",
