@@ -1,4 +1,8 @@
-The following JSON definitions are tested on a private build based off
+The following JSON definitions are tested on build 3040. Replace the IP Addresses and password strings below according to your topology.
+
+The contents under the "inventory" section follows the JSON representation of [the contrail-ansible inventory here](https://github.com/Juniper/contrail-ansible/blob/master/playbooks/inventory/examples/multinode_inventory)
+
+Key-value pairs under the "[all:vars]" section are passed directly to the contrail-ansible playbook used to provision the containers and compute. The compute can be a container or a bare-metal compute based on the value of the "contrail_compute_mode" flag. 
 
 # Contrail (Container) Cluster JSON
 
@@ -29,7 +33,6 @@ The following JSON definitions are tested on a private build based off
                                     "contrail-compute"
                                 ],
                                 "[all:vars]": {
-                                    ""ansible_ssh_private_key_file": "~/.ssh/id_rsa",
                                     "keystone_config": {
                                         "ip": "5.5.5.12",
                                         "admin_password": "contrail123",
@@ -40,6 +43,7 @@ The following JSON definitions are tested on a private build based off
                                         "service_tenant_name": "services",
                                         "external_rabbitmq_servers": "['5.5.5.12']"
                                     },
+                                    "ansible_ssh_private_key_file": "~/.ssh/id_rsa",
                                     "contrail_compute_mode": "bare_metal"
                                 }
                             }
