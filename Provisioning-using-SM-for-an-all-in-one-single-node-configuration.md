@@ -83,4 +83,4 @@ openstack node.
 2. SM Re-provision on a node that has bare-metal compute provisioned might trigger an uninstall_compute - [Bug #1665162](https://bugs.launchpad.net/juniperopenstack/+bug/1665162)
    Workaround: Always re-image before a provision
 
-3. If the target host has multiple interfaces, there is a possibility of cassandra not starting causing API services to be down. - [[Bug #1664416]](https://bugs.launchpad.net/juniperopenstack/+bug/1664416)
+3. If the target host has multiple interfaces, there is a possibility of cassandra not starting causing API services to be down. - [Bug #1664416](https://bugs.launchpad.net/juniperopenstack/+bug/1664416)
