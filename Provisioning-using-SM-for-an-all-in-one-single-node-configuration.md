@@ -60,8 +60,6 @@ This would involve reimaging the target systems (both openstack server and contr
 
         i. server-manager reimage --server_id openstack_server ubuntu_image
 
-        ii. Manually login to the nodes using SSH if the SSH keys need to be cleared up. 
-
 # Part 4: Start provisioning
 
         Use following command to start the provisioning.
