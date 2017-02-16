@@ -39,19 +39,19 @@ Sample JSONs for all the below objects can be found here: [Sample JSONs](https:/
 
         i. Add Ubuntu Image from JSON (Used for reimaging).
 
-        server-manager add image –f image.json-ubuntu-14.04.04
+        **server-manager add image –f image.json-ubuntu-14.04.04**
 
         ii. Add Contrail Debian Image from JSON (Used for provisioning the openstack cluster)
 
-        server-manager add image –f contrail_image.json
+        **server-manager add image –f contrail_image.json**
 
 2. Configure cluster and server
 
-        server-manager add cluster -f all_in_one_cluster.json
+        **server-manager add cluster -f all_in_one_cluster.json**
 
         Please note the keystone admin password if generated.
 
-        server-manager add server -f contrail_server.json
+        **server-manager add server -f contrail_server.json**
 
 
 # Part 3: Preparing target systems for provisioning
@@ -68,8 +68,12 @@ This would involve reimaging the target systems (both openstack server and contr
 
         i. server-manager provision —cluster_id all_in_one_cluster combined_image_mainline
    
-        After this step, SM will first provision the "openstack" role using the traditional SM model involving puppet manifests and following that, it will start provisioning contrail docker containers and computes.
+        After this step, SM will first provision the "openstack" role using the traditional
+        SM model involving puppet manifests and following that, it will start provisioning 
+        contrail docker containers and computes.
 
-        The provisioning logs can be monitored by following the /var/log/contrail-server-manager/debug.log
+        The provisioning logs can be monitored by following the 
+        /var/log/contrail-server-manager/debug.log
 
-Provisioning is now complete. You can confirm this by creating VN and spawning VMs from the openstack node.
+Provisioning is now complete. You can confirm this by creating VN and spawning VMs from the 
+openstack node.
