@@ -77,3 +77,9 @@ This would involve reimaging the target systems (both openstack server and contr
 
 Provisioning is now complete. You can confirm this by creating VN and spawning VMs from the 
 openstack node.
+
+# Known Issues
+1. SM Re-image is starved if an ansible provision is already in progress - [Bug #1665096](https://bugs.launchpad.net/juniperopenstack/+bug/1665096)
+    Workaround: Wait for the provision to complete or restart Server Manager
+
+2. SM Re-provision on a node that has bare-metal compute provisioned might trigger an uninstall_compute - [Bug #1665162](https://bugs.launchpad.net/juniperopenstack/+bug/1665162)
