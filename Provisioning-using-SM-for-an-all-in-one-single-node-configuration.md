@@ -20,7 +20,7 @@ Installing contrail server manager can be accomplished using standard SM install
 **`cd /opt/contrail/contrail_server_manager/; ./setup.sh --all --hostip=[IP Address of SM]`**
 This will install server manager and all its dependent packages including docker-engine and cobbler.
 
-3. After the install completes, modify the dhcp template located at /etc/cobbler/dhcp.template to have the details of the subnet you are trying to reimage/provision including DNS details. ****Please note: the container hosts are expected to have internet connectivity to launch the containers as of now.
+3. After the install completes, modify the dhcp template located at /etc/cobbler/dhcp.template to have the details of the subnet you are trying to reimage/provision including DNS details. **Please note: the container hosts are expected to have internet connectivity to launch the containers as of now.**
 
 4. Now you can start server manager process
 **`service contrail-server-manager start`**
