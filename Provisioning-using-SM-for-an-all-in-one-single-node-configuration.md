@@ -83,3 +83,4 @@ openstack node.
     Workaround: Wait for the provision to complete or restart Server Manager
 
 2. SM Re-provision on a node that has bare-metal compute provisioned might trigger an uninstall_compute - [Bug #1665162](https://bugs.launchpad.net/juniperopenstack/+bug/1665162)
+   Workaround: Always re-image before a provision
