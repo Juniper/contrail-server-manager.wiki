@@ -83,7 +83,7 @@ Key-value pairs under the "[all:vars]" section are passed directly to the contra
                     "kickseed": "/etc/contrail_smgr/kickstarts/contrail-ubuntu_trusty.seed",
                     "kickstart": "/etc/contrail_smgr/kickstarts/contrail-ubuntu_trusty.ks"
                 },
-                "path": {Path to Ubuntu 14.04 iso},
+                "path": "/path/to/ubuntu-image.iso",
                 "type": "ubuntu",
                 "version": "14.04.04"
             }
