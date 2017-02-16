@@ -96,7 +96,7 @@ Key-value pairs under the "[all:vars]" section are passed directly to the contra
         "image": [
             {
                 "category": "package",
-                "id": "test_combined_image_mainline_3039",
+                "id": "combined_image_mainline",
                 "path": "/root/nitishk/docker/contrail-install-packages_4.0.0.0-3039~ubuntu-14-04mitaka_all.deb",
                 "type": "contrail-ubuntu-package",
                 "version": "mainline",
