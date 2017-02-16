@@ -4,4 +4,4 @@ Welcome to the contrail-server-manager wiki!
 
 * [https://github.com/Juniper/contrail-server-manager/wiki/Provisioning-Contrail-Docker-containers-(including-separate-openstack-node)-using-Server-Manager-(as-of-build-3036)[Provisioning contrail containers using Server Manager]]
 
-* [https://github.com/Juniper/contrail-server-manager/wiki/Adapting-the-server-cluster-JSON-files-used-to-provision-Contrail-Docker-Containers-to-support-new-configuration-for-various-modules[Adapting the Server Manager server/cluster JSON files used to provision Contrail Docker Containers to support new configuration for the container modules]]
+* https://github.com/Juniper/contrail-server-manager/wiki/Provisioning-using-SM-for-an-all-in-one-single-node-configuration[Provision a All-in-One contrail server using SM]
