@@ -6,8 +6,7 @@ This WIKI describes provisioning all roles in one target node. A separate WIKI w
 1. Installing Server Manager
 2. Creating objects - clusters, servers, images, containers - in server manager database, using SM rest api calls.
 3. Preparing target systems for provisioning
-4. Provisioning Openstack cluster
-5. Provisioning contrail docker containers
+4. Provisioning Contrail
 
 # Part 1: Installing Server Manager
 
