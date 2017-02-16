@@ -137,7 +137,7 @@ Key-value pairs under the "[all:vars]" section are passed directly to the contra
 * Role "contrail-compute" signfies provisioning a bare-metal compute on the host using Ansible scripts.
     
 
-    {
+        {
         "server": [
             {
                 "cluster_id": "all_in_one_cluster",
