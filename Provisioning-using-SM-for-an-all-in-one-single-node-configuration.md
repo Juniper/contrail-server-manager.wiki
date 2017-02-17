@@ -82,14 +82,11 @@ Provisioning is now complete. You can confirm this by creating VN and spawning V
 openstack node.
 
 # Known Issues
-1. SM Re-image is starved if an ansible provision is already in progress - [Bug #1665096](https://bugs.launchpad.net/juniperopenstack/+bug/1665096)
-    Workaround: Wait for the provision to complete or restart Server Manager
 
-2. SM Re-provision on a node that has bare-metal compute provisioned might trigger an uninstall_compute - [Bug #1665162](https://bugs.launchpad.net/juniperopenstack/+bug/1665162)
-   Workaround: Always re-image before a provision
+1. If the target host has multiple interfaces, there is a possibility of cassandra not starting causing API services to be down. - [Bug #1664416](https://bugs.launchpad.net/juniperopenstack/+bug/1664416)
 
-3. If the target host has multiple interfaces, there is a possibility of cassandra not starting causing API services to be down. - [Bug #1664416](https://bugs.launchpad.net/juniperopenstack/+bug/1664416)
-
-4. Server Manager installation (running ./setup.sh) might fail to start docker registry. - [Bug #166544](https://bugs.launchpad.net/juniperopenstack/+bug/1665444)
+2. Server Manager installation (running ./setup.sh) might fail to start docker registry. - [Bug #166544](https://bugs.launchpad.net/juniperopenstack/+bug/1665444)
    Workaround: dpkg --purge contrail-server-manager; docker rm -f registry
                Run ./setup.sh again after executing the above commands.
+
+3. All in one node single-interface is still not supported for bare metal provisioning
