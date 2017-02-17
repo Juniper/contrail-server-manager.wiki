@@ -9,22 +9,22 @@ Key-value pairs under the "[all:vars]" section are passed directly to the contra
     {
         "cluster": [
             {
-                "id": "all_in_one_cluster",
+                "id": "<ID>",
                 "parameters": {
                     "provision": {
                         "containers": {
                             "inventory": {
                                 "[contrail-controllers]": [
-                                   "10.84.51.12"
+                                    "<Management IP>"
                                 ],
                                 "[contrail-analytics]": [
-                                    "10.84.51.12"
+                                    "<Management IP>"
                                 ],
                                 "[contrail-analyticsdb]": [
-                                    "10.84.51.12"
+                                    "<Management IP>"
                                 ],
                                 "[contrail-compute]": [
-                                    "10.84.51.12 vrouter_physical_interface=em1"
+                                    "<Management IP> vrouter_physical_interface=[Control Data Inft NAME]"
                                 ],
                                 "[all:children]": [
                                     "contrail-controllers",
@@ -34,38 +34,37 @@ Key-value pairs under the "[all:vars]" section are passed directly to the contra
                                 ],
                                 "[all:vars]": {
                                     "keystone_config": {
-                                        "ip": "5.5.5.12",
-                                        "admin_password": "contrail123",
-                                        "admin_token": "contrail123",
+                                        "ip": "<Control Data IP>",
+                                        "admin_password": "<Password Value>",
+                                        "admin_token": "<Password Value>",
                                         "admin_tenant": "admin"
                                     },
                                     "global_config": {
                                         "service_tenant_name": "services",
-                                        "external_rabbitmq_servers": "['5.5.5.12']"
+                                        "external_rabbitmq_servers": "['<Control Data IP>']"
                                     },
-                                    "ansible_ssh_private_key_file": "~/.ssh/id_rsa",
                                     "contrail_compute_mode": "bare_metal"
                                 }
                             }
                         },
                         "contrail": {
-                            "kernel_upgrade": true,
+                            "kernel_upgrade": false,
                             "database": {
                                 "minimum_diskGB": 32
                             },
                             "config" : {
-                                "config_ip_list": ["5.5.5.12"],
+                                "config_ip_list": ["<Control Data IP>"],
                                 "manage_neutron" : false
                             }
                         },
                         "openstack": {
                             "openstack_manage_amqp": true,
                             "keystone": {
-                                "admin_token": "contrail123",
-                                "admin_password": "contrail123"
+                                "admin_token": "<Password Value>",
+                                "admin_password": "<Password Value>"
                              }
                         }
-                    } 
+                    }
                 }
             }
         ]
@@ -136,44 +135,43 @@ Key-value pairs under the "[all:vars]" section are passed directly to the contra
 * Roles "contrail-controller", "contrail-analytics", "contrail-analyticsdb", "contrail-lb", "contrail-agent" all signify that these roles will be supported from inside separate contrail docker containers for each role
 * Role "contrail-compute" signfies provisioning a bare-metal compute on the host using Ansible scripts.
     
-
-        {
+    {
         "server": [
             {
-                "cluster_id": "all_in_one_cluster",
-                "domain": "contrail.juniper.net",
-                "id": "server12",
-                "ipmi_address": "10.84.6.62",
+                "cluster_id": "<Cluster ID>",
+                "domain": "<Domain name>",
+                "id": "<HOSTNAME>",
+                "ipmi_address": "<IPMI Address>",
                 "ipmi_username": "ADMIN",
                 "ipmi_password": "ADMIN",
-                "contrail": {       
-                    "control_data_interface": "em1"
-                },              
-                "network": {        
+                "contrail": {
+                    "control_data_interface": "<Control Data Intf NAME>"
+                },
+                "network": {
                     "interfaces": [
-                        {       
-                            "default_gateway": "10.84.51.254",
-                            "ip_address": "10.84.51.12/24",
-                            "mac_address": "00:25:90:a9:1b:6c",
+                        {
+                            "default_gateway": "<Default GW>",
+                            "ip_address": "IP/Mask",
                             "dhcp": true,
-                            "name": "p4p1"
-                        },      
-                        {           
-                            "default_gateway": "5.5.5.254",
-                            "ip_address": "5.5.5.12/24",
-                            "mac_address": "00:25:90:a9:1b:6d",
-                            "name": "em1"
-                        }       
-                    ],              
-                    "management_interface": "p4p1",
+                            "mac_address": "<Management Intf MAC>",
+                            "name": "<Management Inft Name>"
+                        },
+                        {
+                            "default_gateway": "<Default GW>",
+                            "ip_address": "IP/Mask",
+                            "mac_address": "<Control Data Inft MAC>",
+                            "name": "<Control Data Intf NAME>"
+                        }
+                    ],
+                    "management_interface": "<Management Inft Name>",
                     "provisioning": "kickstart"
                 },
-                "password": "c0ntrail123",
-                "roles": [          
+                "password": "<Password>",
+                "roles": [
                     "openstack", "contrail-controller", "contrail-analytics", "contrail-analyticsdb", "contrail-compute"
-                ],                      
-                "parameters": {         
-                }                   
-            }                       
+                ],
+                "parameters": {
+                }
+            }
         ]
-        }
+    }
