@@ -10,7 +10,7 @@ This documents describes step by step instructions to provision contrail docker 
 
 # Part 1: Installing Server Manager
 
-Installing contrail server manager can be accomplished using standard SM installation process on a server running Ubuntu distribution of linux. There are couple additional manual steps (steps 2 and 5 below) needed to work around [bug 1656427] (https://bugs.launchpad.net/juniperopenstack/+bug/1656427) with docker port number as described below.
+Installing contrail server manager can be accomplished using standard SM installation process on a server running Ubuntu distribution of linux. Below are the steps to install server manager.
 
 1. First install the Server Manager installer wrapper package which is of the form contrail-server-manager-installer_[version~sku].deb
 **`dpkg -i contrail-server-manager-installer_[version~sku].deb`**
