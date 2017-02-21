@@ -41,10 +41,11 @@ provisioned using contrail containers while the agent service is configured on t
 
 Sample JSONs for all the below objects can be found here: [Sample JSONs](https://github.com/Juniper/contrail-server-manager/wiki/Sample-JSONS-for-single-node-with-roles:-controller,-analytics,-analyticsdb,-bare-metal-compute-and-openstack)
 
+<pre>
 1. Configure different images needed for reimaging and provisioning purpose as follows:
 
         i. Add Ubuntu Image from JSON (Used for reimaging). 
-        <pre><b>server-manager add image –f image.json-ubuntu-14.04.04</pre></b>
+        <b>server-manager add image –f image.json-ubuntu-14.04.04</b></pre>
 
         ii. Add Contrail Debian Image and containers from JSON 
 
