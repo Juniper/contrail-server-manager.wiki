@@ -41,15 +41,14 @@ provisioned using contrail containers while the agent service is configured on t
 
 Sample JSONs for all the below objects can be found here: [Sample JSONs](https://github.com/Juniper/contrail-server-manager/wiki/Sample-JSONS-for-single-node-with-roles:-controller,-analytics,-analyticsdb,-bare-metal-compute-and-openstack)
 
-<pre>
 1. Configure different images needed for reimaging and provisioning purpose as follows:
 
         i. Add Ubuntu Image from JSON (Used for reimaging). 
-        <b>server-manager add image –f image.json-ubuntu-14.04.04</b></pre>
+        <pre><b>server-manager add image –f image-ubuntu-14.04.04.json</b></pre>
 
         ii. Add Contrail Debian Image and containers from JSON 
 
-        server-manager add image –f contrail_image.json
+        <pre><b>server-manager add image –f contrail_image.json</b></pre>
 
         Note: The above command continues in the background and might take up to 5 minutes depending on 
         the CPU load/capability. For now, there is no command to track the status of the command other than to 
@@ -58,11 +57,11 @@ Sample JSONs for all the below objects can be found here: [Sample JSONs](https:/
 
 2. Configure cluster and server
 
-        **server-manager add cluster -f all_in_one_cluster.json**
+        <pre><b>server-manager add cluster -f all_in_one_cluster.json</b></pre>
 
         Please note the keystone admin password if generated.
 
-        **server-manager add server -f contrail_server.json**
+        <pre><b>server-manager add server -f contrail_server.json</b></pre>
 
 
 # Part 3: Preparing target systems for provisioning
