@@ -41,35 +41,38 @@ provisioned using contrail containers while the agent service is configured on t
 
 Sample JSONs for all the below objects can be found here: [Sample JSONs](https://github.com/Juniper/contrail-server-manager/wiki/Sample-JSONS-for-single-node-with-roles:-controller,-analytics,-analyticsdb,-bare-metal-compute-and-openstack)
 
+<pre>
 1. Configure different images needed for reimaging and provisioning purpose as follows:
 
         i. Add Ubuntu Image from JSON (Used for reimaging). 
-        <pre><b>server-manager add image –f image-ubuntu-14.04.04.json</b></pre>
+        <b>server-manager add image –f image-ubuntu-14.04.04.json</b>
 
         ii. Add Contrail Debian Image and containers from JSON 
 
-        <pre><b>server-manager add image –f contrail_image.json</b></pre>
+        <b>server-manager add image –f contrail_image.json</b>
 
         Note: The above command continues in the background and might take up to 5 minutes depending on 
         the CPU load/capability. For now, there is no command to track the status of the command other than to 
         tail the contents of /var/log/contrail-server-manager/debug.log. 
         Please wait for "Image add/Modify success" in the log before proceeding.
-
+</pre>
+<pre>
 2. Configure cluster and server
 
-        <pre><b>server-manager add cluster -f all_in_one_cluster.json</b></pre>
+        <b>server-manager add cluster -f all_in_one_cluster.json</b>
 
         Please note the keystone admin password if generated.
 
-        <pre><b>server-manager add server -f contrail_server.json</b></pre>
+        <b>server-manager add server -f contrail_server.json</b>
 
-
+</pre>
+<pre>
 # Part 3: Preparing target systems for provisioning
 
 This would involve reimaging the target systems (both openstack server and contrail server) with base Ubuntu OS. Please use following steps to accomplish this.
 
         i. server-manager reimage --server_id openstack_server ubuntu_image
-
+</pre>
 # Part 4: Start provisioning
 
         Use following command to start the provisioning.
