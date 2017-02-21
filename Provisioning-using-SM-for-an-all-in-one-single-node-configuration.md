@@ -45,11 +45,11 @@ Sample JSONs for all the below objects can be found here: [Sample JSONs](https:/
 
         i. Add Ubuntu Image from JSON (Used for reimaging).
 
-        server-manager add image –f image.json-ubuntu-14.04.04
+**        server-manager add image –f image.json-ubuntu-14.04.04**
 
-        ii. Add Contrail Debian Image from JSON (Used for provisioning the openstack role as well as containers)
+        ii. Add Contrail Debian Image and containers from JSON 
 
-        erver-manager add image –f contrail_image.json
+        server-manager add image –f contrail_image.json
 
         Note: The above command continues in the background and might take up to 5 minutes depending on 
         the CPU load/capability. For now, there is no command to track the status of the command other than to 
