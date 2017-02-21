@@ -43,7 +43,8 @@ Sample JSONs for all the below objects can be found here: [Sample JSONs](https:/
 
 1. Configure different images needed for reimaging and provisioning purpose as follows:
 
-        i. Add Ubuntu Image from JSON (Used for reimaging). **server-manager add image –f image.json-ubuntu-14.04.04**
+        i. Add Ubuntu Image from JSON (Used for reimaging). 
+        <pre><b>server-manager add image –f image.json-ubuntu-14.04.04</pre></b>
 
         ii. Add Contrail Debian Image and containers from JSON 
 
