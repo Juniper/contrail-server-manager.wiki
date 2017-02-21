@@ -71,13 +71,14 @@ Sample JSONs for all the below objects can be found here: [Sample JSONs](https:/
 
 This would involve reimaging the target systems (both openstack server and contrail server) with base Ubuntu OS. Please use following steps to accomplish this.
 
-        i. server-manager reimage --server_id openstack_server ubuntu_image
+        i. <b>server-manager reimage --server_id openstack_server ubuntu_image</b>
 </pre>
+<pre>
 # Part 4: Start provisioning
 
         Use following command to start the provisioning.
 
-        i. server-manager provision —cluster_id all_in_one_cluster combined_image_mainline
+        i. <b>server-manager provision —cluster_id all_in_one_cluster combined_image_mainline</b>
    
         After this step, SM will first provision the "openstack" role using the traditional
         SM model involving puppet manifests and following that, it will start provisioning 
@@ -86,6 +87,7 @@ This would involve reimaging the target systems (both openstack server and contr
         The provisioning logs can be monitored by following the 
         /var/log/contrail-server-manager/debug.log
 
+</pre>
 Provisioning is now complete. You can confirm this by creating VN and spawning VMs from the 
 openstack node.
 
