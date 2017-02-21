@@ -2,7 +2,7 @@ Welcome to the contrail-server-manager wiki!
 
 * [https://github.com/Juniper/contrail-server-manager/wiki/Contrail:-Server-Manager-Lite-Overview[Server Manager Lite Overview]]
 
-<-- * [https://github.com/Juniper/contrail-server-manager/wiki/Provisioning-Contrail-Docker-containers-(including-separate-openstack-node)-using-Server-Manager-(as-of-build-3036)[Provisioning contrail containers using Server Manager]]
--->
+<!- * [https://github.com/Juniper/contrail-server-manager/wiki/Provisioning-Contrail-Docker-containers-(including-separate-openstack-node)-using-Server-Manager-(as-of-build-3036)[Provisioning contrail containers using Server Manager]]
+->
 
 * [https://github.com/Juniper/contrail-server-manager/wiki/Provisioning-using-SM-for-an-all-in-one-single-node-configuration[Provision an All-in-One contrail server using SM - using Contrail Containers]]
