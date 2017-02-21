@@ -51,6 +51,11 @@ Sample JSONs for all the below objects can be found here: [Sample JSONs](https:/
 
         **server-manager add image –f contrail_image.json**
 
+        **Note:** The above command continues in the background and might take up to 5 minutes depending on 
+        the CPU load/capability. For now, there is no command to track the status of the command other than to 
+        tail the contents of /var/log/contrail-server-manager/debug.log. 
+        Please wait for "Image add/Modify success" in the log before proceeding.
+
 2. Configure cluster and server
 
         **server-manager add cluster -f all_in_one_cluster.json**
