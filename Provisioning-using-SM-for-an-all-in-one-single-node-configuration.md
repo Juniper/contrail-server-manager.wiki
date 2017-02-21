@@ -36,7 +36,8 @@ This will complete the server manager installation and we are ready to start usi
 
 # Part 2: Creating objects
 
-Once server manager is installed, create objects in SM database using following steps. For example purpose, we will use 2 node target system, where on one node we install openstack components (configured as a separate cluster with openstack role only) and on the other node (configured as container cluster with controller, analytics, analyticsDB, and agent container roles), we install all contrail containers. 
+Once server manager is installed, create objects in SM database using following steps. For example purpose, we will use a 1 node target system, where on that node we install openstack components and also configured as controller, analytics, analyticsDB, and agent. The controller, analytics and analyticsDB services are all 
+provisioned using contrail containers while the agent service is configured on the bare-metal target host. 
 
 Sample JSONs for all the below objects can be found here: [Sample JSONs](https://github.com/Juniper/contrail-server-manager/wiki/Sample-JSONS-for-single-node-with-roles:-controller,-analytics,-analyticsdb,-bare-metal-compute-and-openstack)
 
@@ -46,7 +47,7 @@ Sample JSONs for all the below objects can be found here: [Sample JSONs](https:/
 
         **server-manager add image –f image.json-ubuntu-14.04.04**
 
-        ii. Add Contrail Debian Image from JSON (Used for provisioning the openstack cluster)
+        ii. Add Contrail Debian Image from JSON (Used for provisioning the openstack role as well as containers)
 
         **server-manager add image –f contrail_image.json**
 
