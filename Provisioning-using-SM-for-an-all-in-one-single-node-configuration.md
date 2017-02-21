@@ -70,6 +70,7 @@ Sample JSONs for all the below objects can be found here: [Sample JSONs](https:/
 
 </pre>
 <pre>
+
 # Part 3: Preparing target systems for provisioning
 
 This would involve reimaging the target systems (both openstack server and contrail server) with base Ubuntu OS. Please use following steps to accomplish this.
