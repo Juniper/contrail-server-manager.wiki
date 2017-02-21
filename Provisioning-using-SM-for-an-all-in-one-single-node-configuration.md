@@ -78,6 +78,8 @@ This would involve reimaging the target systems (both openstack server and contr
         i. <b>server-manager reimage --server_id openstack_server ubuntu_image</b>
 </pre>
 <pre>
+
+
 # Part 4: Start provisioning
 
         Use following command to start the provisioning.
