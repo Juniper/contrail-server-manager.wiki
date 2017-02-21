@@ -26,7 +26,10 @@ and re-run the setup.sh as above.
 
 3. After the install completes, modify the dhcp template located at /etc/cobbler/dhcp.template to have the details of the subnet you are trying to reimage/provision including DNS details. **Please note: the container hosts are expected to have internet connectivity to launch the containers as of now.**
 
-4. Now you can start server manager process
+4. <b>Patch this change which got missed in 3040 into file /opt/contrail/server_manager/ansible/playbooks/contrail-ansible/roles/openstack/common/defaults/main.yml:
+https://github.com/Juniper/contrail-ansible/pull/334/files</b>
+
+5. Now you can start server manager process
 **`service contrail-server-manager start`**
 
 For further details about installing Server Manager please refer to the Server Manager Install documentation here:
