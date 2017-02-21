@@ -69,19 +69,18 @@ Sample JSONs for all the below objects can be found here: [Sample JSONs](https:/
         <b>server-manager add server -f contrail_server.json</b>
 
 </pre>
-<pre>
 
 # Part 3: Preparing target systems for provisioning
 
+<pre>
 This would involve reimaging the target systems (both openstack server and contrail server) with base Ubuntu OS. Please use following steps to accomplish this.
 
         i. <b>server-manager reimage --server_id openstack_server ubuntu_image</b>
 </pre>
-<pre>
-
 
 # Part 4: Start provisioning
 
+<pre>
         Use following command to start the provisioning.
 
         i. <b>server-manager provision —cluster_id all_in_one_cluster combined_image_mainline</b>
