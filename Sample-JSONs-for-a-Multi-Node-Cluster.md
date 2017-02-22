@@ -69,7 +69,7 @@ Key-value pairs under the "[all:vars]" section are passed directly to the contra
             }
         }
     ]
-}
+    }
 
 
 # Ubuntu 14.04 Image JSON
@@ -138,7 +138,7 @@ Key-value pairs under the "[all:vars]" section are passed directly to the contra
     
 ## Server-1
 
-{
+    {
     "server": [
         {
             "cluster_id": "multi_node",
@@ -177,11 +177,11 @@ Key-value pairs under the "[all:vars]" section are passed directly to the contra
             }
         }
     ]
-}
+    }
 
 ## Server-2
 
-{
+    {
     "server": [
         {
             "cluster_id": "multi_node",
@@ -220,4 +220,4 @@ Key-value pairs under the "[all:vars]" section are passed directly to the contra
             }
         }
     ]
-}
+    }
