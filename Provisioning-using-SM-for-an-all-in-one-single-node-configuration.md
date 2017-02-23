@@ -15,7 +15,10 @@ Installing contrail server manager can be accomplished using standard SM install
 1. First install the Server Manager installer wrapper package which is of the form contrail-server-manager-installer_[version~sku].deb
 **`dpkg -i contrail-server-manager-installer_[version~sku].deb`**
 
-2. Install server manager using the following command:
+2. <b>Patch this change which got missed in 3040 into file /opt/contrail/contrail_server_manager/setup.sh:
+https://review.opencontrail.org/#/c/29075/2/build/deb_server_manager_setup.sh
+
+3. Install server manager using the following command:
 **`cd /opt/contrail/contrail_server_manager/; ./setup.sh --all --hostip=[IP Address of SM]`**
 This will install server manager and all its dependent packages including docker-engine and cobbler.
 ** NOTE: ** If the installation is over an existing Server Manager installation, the setup.sh script might fail to start
@@ -24,10 +27,7 @@ the docker registry. In case this error is encountered, the workaround is
     ii. dpkg --purge contrail-server-manager 
 and re-run the setup.sh as above.
 
-3. After the install completes, modify the dhcp template located at /etc/cobbler/dhcp.template to have the details of the subnet you are trying to reimage/provision including DNS details. **Please note: the container hosts are expected to have internet connectivity to launch the containers as of now.**
-
-4. <b>Patch this change which got missed in 3040 into file /opt/contrail/server_manager/ansible/playbooks/contrail-ansible/roles/openstack/common/defaults/main.yml:
-https://github.com/Juniper/contrail-ansible/pull/334/files</b>
+4. After the install completes, modify the dhcp template located at /etc/cobbler/dhcp.template to have the details of the subnet you are trying to reimage/provision including DNS details. **Please note: the container hosts are expected to have internet connectivity to launch the containers as of now.** 
 
 5. Now you can start server manager process
 **`service contrail-server-manager start`**
@@ -100,8 +100,4 @@ openstack node.
 
 1. If the target host has multiple interfaces, there is a possibility of cassandra not starting causing API services to be down. - [Bug #1664416](https://bugs.launchpad.net/juniperopenstack/+bug/1664416)
 
-2. Server Manager installation (running ./setup.sh) might fail to start docker registry. - [Bug #166544](https://bugs.launchpad.net/juniperopenstack/+bug/1665444)
-   Workaround: dpkg --purge contrail-server-manager; docker rm -f registry
-               Run ./setup.sh again after executing the above commands.
-
-3. All in one node single-interface is still not supported for bare metal provisioning
+2. All in one node single-interface is still not supported for bare metal provisioning
