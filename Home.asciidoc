@@ -2,6 +2,6 @@ Welcome to the contrail-server-manager wiki!
 
 * [https://github.com/Juniper/contrail-server-manager/wiki/Contrail:-Server-Manager-Lite-Overview[Server Manager Lite Overview]]
 
-* [https://github.com/Juniper/contrail-server-manager/wiki/Provision-a-Contrail-Cluster-using-Server-Manager[Provision a Cluster with a Single Docker Container based Contrail Server using Server Manager]]
+* [https://github.com/Juniper/contrail-server-manager/wiki/Provisioning-using-SM-for-an-all-in-one-single-node-configuration [Provision a Cluster with a Single Docker Container based Contrail Server using Server Manager]]
 
 * [https://github.com/Juniper/contrail-server-manager/wiki/Provision-a-Contrail-Cluster-using-Server-Manager[Provision a Cluster of Multi Docker Container based Contrail Servers using Server Manager]]
