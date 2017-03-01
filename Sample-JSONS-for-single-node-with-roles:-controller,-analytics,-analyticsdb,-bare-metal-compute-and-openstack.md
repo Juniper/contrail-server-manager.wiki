@@ -53,7 +53,7 @@ Key-value pairs under the "[all:vars]" section are passed directly to the contra
                                 "minimum_diskGB": 32
                             },
                             "config" : {
-                                "config_ip_list": ["<Control Data IP>"],
+                                "config_ip_list": ["<Control Data IP of Openstack>"],
                                 "manage_neutron" : false
                             }
                         },
