@@ -1,4 +1,4 @@
-The following JSON definitions are tested on build 3040. Replace the IP Addresses, interface names and password strings below according to your topology.
+The following JSON definitions are tested on build 3045. Replace the IP Addresses, interface names and password strings below according to your topology.
 
 The contents under the "inventory" section follows the JSON representation of [the contrail-ansible inventory here](https://github.com/Juniper/contrail-ansible/blob/master/playbooks/inventory/examples/multinode_inventory)
 
@@ -14,24 +14,6 @@ Key-value pairs under the "[all:vars]" section are passed directly to the contra
                     "provision": {
                         "containers": {
                             "inventory": {
-                                "[contrail-controllers]": [
-                                    "<Management IP>"
-                                ],
-                                "[contrail-analytics]": [
-                                    "<Management IP>"
-                                ],
-                                "[contrail-analyticsdb]": [
-                                    "<Management IP>"
-                                ],
-                                "[contrail-compute]": [
-                                    "<Management IP> vrouter_physical_interface=[Control Data Inft NAME]"
-                                ],
-                                "[all:children]": [
-                                    "contrail-controllers",
-                                    "contrail-analytics",
-                                    "contrail-analyticsdb",
-                                    "contrail-compute"
-                                ],
                                 "[all:vars]": {
                                     "keystone_config": {
                                         "ip": "<Control Data IP>",
@@ -40,6 +22,8 @@ Key-value pairs under the "[all:vars]" section are passed directly to the contra
                                         "admin_tenant": "admin"
                                     },
                                     "global_config": {
+                                        "config_username": "root",
+                                        "config_password": "<root pwd on controller host>",
                                         "service_tenant_name": "services",
                                         "external_rabbitmq_servers": "['<Control Data IP>']"
                                     },
