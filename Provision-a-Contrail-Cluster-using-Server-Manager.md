@@ -102,9 +102,3 @@ openstack node.
 # Known Issues
 
 1. If the target host has multiple interfaces, there is a possibility of cassandra not starting causing API services to be down. - [Bug #1664416](https://bugs.launchpad.net/juniperopenstack/+bug/1664416)
-
-2. Server Manager installation (running ./setup.sh) might fail to start docker registry. - [Bug #166544](https://bugs.launchpad.net/juniperopenstack/+bug/1665444)
-   Workaround: dpkg --purge contrail-server-manager; docker rm -f registry
-               Run ./setup.sh again after executing the above commands.
-
-3. All in one node single-interface is still not supported for bare metal provisioning
