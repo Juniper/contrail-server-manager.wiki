@@ -101,4 +101,4 @@ openstack node.
 
 # Known Issues
 
-1. If the target host has multiple interfaces, there is a possibility of cassandra not starting causing API services to be down. - [Bug #1664416](https://bugs.launchpad.net/juniperopenstack/+bug/1664416)
+
