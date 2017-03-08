@@ -7,68 +7,51 @@ Key-value pairs under the "[all:vars]" section are passed directly to the contra
 # Contrail Cluster JSON
 
     {
-    "cluster": [
-        {
-            "id": "multi_node", 
-            "parameters": {
-                "provision": {
-                    "containers": {
-                        "inventory": {
-                            "[contrail-controllers]": [
-                                "10.84.22.142"
-                            ],
-                            "[contrail-analytics]": [
-                                "10.84.22.143"
-                            ],
-                            "[contrail-analyticsdb]": [
-                                "10.84.22.143"
-                            ],
-                            "[contrail-compute]": [
-                                "10.84.22.143 vrouter_physical_interface=eth1"
-                            ],
-                            "[all:children]": [
-                                "contrail-controllers",
-                                "contrail-analytics",
-                                "contrail-analyticsdb",
-                                "contrail-compute"
-                            ],
-                            "[all:vars]": {
-                                "keystone_config": {
-                                    "ip": "5.5.5.12", 
-                                    "admin_password": "contrail123",
-                                    "admin_token": "contrail123",
-                                    "admin_tenant": "admin"
-                                },
-                                "global_config": {
-                                    "service_tenant_name": "services",
-                                    "external_rabbitmq_servers": "['5.5.5.12']"
-                                },
-                                "contrail_compute_mode": "bare_metal"
+        "cluster": [
+            {
+                "id": "<ID>",
+                "parameters": {
+                    "provision": {
+                        "containers": {
+                            "inventory": {
+                                "[all:vars]": {
+                                    "keystone_config": {
+                                        "ip": "<Control Data IP of Openstack>",
+                                        "admin_password": "<Password Value>",
+                                        "admin_token": "<Password Value>",
+                                        "admin_tenant": "admin"
+                                    },
+                                    "global_config": {
+                                        "config_username": "root",
+                                        "config_password": "<root pwd on controller host>",
+                                        "service_tenant_name": "services",
+                                        "external_rabbitmq_servers": "['<Control Data IP of Openstack>']"
+                                    },
+                                    "contrail_compute_mode": "bare_metal"
+                                }
                             }
-                        }
-
-                    },
-                    "contrail": {
-                        "kernel_upgrade": true,
-                        "database": {
-                            "minimum_diskGB": 32
                         },
-                        "config" : {
-                            "config_ip_list": ["5.5.5.12"],
-                            "manage_neutron" : false
+                        "contrail": {
+                            "kernel_upgrade": false,
+                            "database": {
+                                "minimum_diskGB": 32
+                            },
+                            "config" : {
+                                "config_ip_list": ["<Control Data IP of Config>"],
+                                "manage_neutron" : false
+                            }
+                        },
+                        "openstack": {
+                            "openstack_manage_amqp": true,
+                            "keystone": {
+                                "admin_token": "<Password Value>",
+                                "admin_password": "<Password Value>"
+                             }
                         }
-                    },
-                    "openstack": {
-                        "openstack_manage_amqp": true,
-                        "keystone": {
-                            "admin_token": "contrail123",
-                            "admin_password": "contrail123"
-                         }
                     }
-                } 
+                }
             }
-        }
-    ]
+        ]
     }
 
 
