@@ -1,0 +1,50 @@
+## Server Manager Lite Overview
+Server Manager Lite is a "no-frills" version of Server Manager. Except for reimage, rest of the functionality is same as Server Manager.
+
+User can choose any server/node to install SM Lite. There are multiple options to run SM Lite as given below.  
+
+* a single node (or VM) to provision contrail, then user might install SM Lite on the same node and perform contrail provisioning.
+* a seperate node (or VM) to install SM Lite, and provision contrail with the rest of nodes.
+* choose a node (or VM) which might have contrail roles to install SM Lite (typically config node)  
+
+testbed.py or the same sample JSONs used with regular Server Manager can be used to specify servers and associated contrail roles along with cluster details.
+
+The image details will come from the image JSON.
+
+Note:
+Ability to use testbed.py is WIP
+
+## SM installer
+Use regular contrail-server-manager-installer debian package. 
+Example package is contrail-server-manager-installer_2.22~juno_all.deb
+
+**`dpkg –i <contrail-server-manager-installer_2.22~juno_all.deb>`**
+
+### SM-Lite install/provision
+Help:
+`/opt/contrail/contrail_server_manager/provision_containers.sh -h`  
+`-h --help`  
+`-cj <cluster json path>` 
+`-sj <server json path>`
+`-ij <image json path>`
+`-t|--testbed <testbed.py>`  
+`-cid|--cluster-id <cluster-id>`  
+`-ni|--no-install-sm-lite`
+
+_-ni option is used in case of reprovision of existing cluster, or create a new cluser, or upgrade an existing cluster with different version._
+
+**`/opt/contrail/contrail_server_manager/provision_containers.sh -cj <cluster json path> -sj <server json path> -ij <image json path>`**
+
+provision.sh tool tasks are -  
+1. Install sm-lite (includes sm client, sm webui, sm monitoring/inventory)  
+2. Prepare the targets for provision by running preconfig.py script on them
+3. Add server manager objects - cluster, server, image - from the JSONs provided
+4. The docker containers get loaded and pushed to registry in the background
+4. Once this is done, issue contrail provision using server-manager client cli
+
+The sample JSONS are provided below:
+
+[Sample JSONs for all in one node](https://github.com/Juniper/contrail-server-manager/wiki/Sample-JSONS-for-single-node-with-roles:-controller,-analytics,-analyticsdb,-bare-metal-compute-and-openstack)
+
+[Sample JSONs for a Multi-Node cluster](https://github.com/Juniper/contrail-server-manager/wiki/Sample-JSONs-for-a-Multi-Node-Cluster)
+
