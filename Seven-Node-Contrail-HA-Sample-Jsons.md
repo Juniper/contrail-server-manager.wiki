@@ -126,7 +126,7 @@ Key-value pairs under the "[all:vars]" section are passed directly to the contra
 * Roles "contrail-controller", "contrail-analytics", "contrail-analyticsdb", "contrail-lb", "contrail-agent" all signify that these roles will be supported from inside separate contrail docker containers for each role
 * Role "contrail-compute" signfies provisioning a bare-metal compute on the host using Ansible scripts.
     
-
+    
     {
     "server": [
         {
