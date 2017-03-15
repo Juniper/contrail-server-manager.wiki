@@ -102,5 +102,4 @@ Provisioning is now complete. You can confirm this by creating VN and spawning V
 openstack node.
 
 # Known Issues
-
-
+[Management network is being used for internal communications in multi-interface nodes](https://bugs.launchpad.net/juniperopenstack/+bug/1672359)
