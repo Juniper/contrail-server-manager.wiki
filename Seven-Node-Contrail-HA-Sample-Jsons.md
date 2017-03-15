@@ -121,11 +121,11 @@ Key-value pairs under the "[all:vars]" section are passed directly to the contra
 
 # Server JSONs
 
-    **Note:**
-    * Role "openstack" signifies provisioning of openstack using traditional SM puppet manifests
-    * Roles "contrail-controller", "contrail-analytics", "contrail-analyticsdb", "contrail-lb", "contrail-agent" all signify that these roles will be supported from inside separate contrail docker containers for each role
-    * Role "contrail-compute" signfies provisioning a bare-metal compute on the host using Ansible scripts.
-
+**Note:**
+* Role "openstack" signifies provisioning of openstack using traditional SM puppet manifests
+* Roles "contrail-controller", "contrail-analytics", "contrail-analyticsdb", "contrail-lb", "contrail-agent" all signify that these roles will be supported from inside separate contrail docker containers for each role
+* Role "contrail-compute" signfies provisioning a bare-metal compute on the host using Ansible scripts.
+    
 
     {
     "server": [
