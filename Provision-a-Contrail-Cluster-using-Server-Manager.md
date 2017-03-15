@@ -44,6 +44,8 @@ Sample JSONs for all the below objects can be found here: [Sample JSONs for an A
 
 Or for a multi-node cluster involving 2 nodes, a variant of the JSONs are found here: [Sample JSONs for a Multi-Node cluster](https://github.com/Juniper/contrail-server-manager/wiki/Sample-JSONs-for-a-Multi-Node-Cluster)
 
+Or for a multi-node cluster with contrail HA follow this sample which uses 7 nodes: [Sample JSONs for a Multi-Node Contrail HA Cluster](https://github.com/Juniper/contrail-server-manager/wiki/Seven-Node-Contrail-HA-Sample-Jsons)
+
 <pre>
 1. Configure different images needed for reimaging and provisioning purpose as follows:
 
