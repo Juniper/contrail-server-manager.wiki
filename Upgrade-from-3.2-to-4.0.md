@@ -9,7 +9,7 @@ The following procedure lists the steps for upgrading Contrail-Cloud running v3.
 
 1. Stop the following services: supervisor-analytics, supervisor-support-service, supervisor-database, contrail-database, supervisor-webui, supervisor-config, supervisor-control, haproxy (all nodes), redis-server (Analytics/Webui node), memcached (config nodes), neutron-server (Config node),  zookeeper (Config node). e.g
 
-         `service supervisor-analytics stop`
+         service supervisor-analytics stop
 2. Kill epmd process (Rabbitmq Service, Config node, usually runs config node)
 3. Verify none of the services above are running. E.g
 
