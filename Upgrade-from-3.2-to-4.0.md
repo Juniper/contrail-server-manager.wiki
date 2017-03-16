@@ -1,7 +1,6 @@
 R3.2 contrail could be provisioned using FAB or via Server-Manager. With R4.X, Contrail-Cloud provision must be via Server-Manager. FAB based provisioning has been deprecated and will not be supported R4.X onwards.
 
 CHANGES IN BEHAVIOR with Contrail-Cloud v4.0:
-=============================================
 1. RabbitMQ Server and Neutron-Server would be running on Openstack node by default.
 2. All Contrail Services will run in containers (for more details, refer v4.0 documentation)
 
