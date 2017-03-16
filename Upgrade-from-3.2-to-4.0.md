@@ -15,6 +15,7 @@ The following procedure lists the steps for upgrading Contrail-Cloud running v3.
          `service supervisor-analytics status`
 4. Prepare cluster.json and server.json as required for 4.X Server-Manager provisioning (Refer to [Provision using 4.X Server-Manager](https://github.com/Juniper/contrail-server-manager/wiki/Provision-a-Contrail-Cluster-using-Server-Manager))
 5. Provision the cluster and wait for provisioning to be completed. Check the status of provisioning using following command
+
        `server-manager status server --cluster_id <cluster-id>`
 6. On 3.2 config node edit cassandra config file (/etc/cassandra/cassandra.yaml), change listen port from 9160 to 29160 and start the service, else there may be port conflict with cassandra running inside container.
 
@@ -29,4 +30,5 @@ The following procedure lists the steps for upgrading Contrail-Cloud running v3.
         `contrail-issu-pre-sync`
 9. Shutdown the cassandra service in R3.2 controller
 10. Upgrade of computes would reboot the compute nodes. This would shutoff the guest virtual-machine instances. Login to openstack node, Start the guest Virtual Machine instances using command below:
+
         `nova start <instance_uuid>`
