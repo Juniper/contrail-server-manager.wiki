@@ -94,7 +94,3 @@ Provisioning is now complete. You can confirm this by creating VN and spawning V
 openstack node.
 
 # Known Issues
-
-1. If the target host has multiple interfaces, there is a possibility of cassandra not starting causing API services to be down. - [Bug #1664416](https://bugs.launchpad.net/juniperopenstack/+bug/1664416)
-
-2. All in one node single-interface is still not supported for bare metal provisioning
