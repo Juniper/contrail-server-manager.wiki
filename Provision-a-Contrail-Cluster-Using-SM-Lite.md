@@ -48,3 +48,7 @@ The sample JSONS are provided below:
 
 [Sample JSONs for a Multi-Node cluster](https://github.com/Juniper/contrail-server-manager/wiki/Sample-JSONs-for-a-Multi-Node-Cluster)
 
+### Known issues:
+SM LITE Docker: Support conversion of testbed.py to new inventory params - https://bugs.launchpad.net/juniperopenstack/+bug/1675506
+SM LITE Docker: Check provision completes after reboot - 
+https://bugs.launchpad.net/juniperopenstack/+bug/1675493
