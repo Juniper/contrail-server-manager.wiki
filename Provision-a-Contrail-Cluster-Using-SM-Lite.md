@@ -35,6 +35,8 @@ _-ni option is used in case of reprovision of existing cluster, or create a new 
 
 **`/opt/contrail/contrail_server_manager/provision_containers.sh -cj <cluster json path> -sj <server json path> -ij <image json path>`**
 
+NOTE: SMlite's provisioing logs can be seen at /var/log/contrail-server-manager/debug.log
+
 provision.sh tool tasks are -  
 1. Install sm-lite (includes sm client, sm webui, sm monitoring/inventory)  
 2. Prepare the targets for provision by running preconfig.py script on them
