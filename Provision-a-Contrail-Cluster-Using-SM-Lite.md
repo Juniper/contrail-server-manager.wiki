@@ -50,5 +50,6 @@ The sample JSONS are provided below:
 
 ### Known issues:
 SM LITE Docker: Support conversion of testbed.py to new inventory params - https://bugs.launchpad.net/juniperopenstack/+bug/1675506
+
 SM LITE Docker: Check provision completes after reboot - 
 https://bugs.launchpad.net/juniperopenstack/+bug/1675493
