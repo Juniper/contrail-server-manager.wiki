@@ -101,5 +101,12 @@ This would involve reimaging the target systems (both openstack server and contr
 Provisioning is now complete. You can confirm this by creating VN and spawning VMs from the 
 openstack node.
 
-# Known Issues
+# Known Issues for build 3049
+1.  For HA setups, the loadbalancer container's haproxy configurations might point to the wrong api-server listening port causing api-server connections to fail - [Bug 1675997](https://bugs.launchpad.net/juniperopenstack/+bug/1675997)
+    Workaround is to have the following in the cluster JSON under the inventory [all:vars] section:
+
+                               "api_config": {
+                                    "listen_port": "9100"
+                                },
+
 
