@@ -20,9 +20,6 @@ Key-value pairs under the "[all:vars]" section are passed directly to the contra
                                         "admin_password": "<Password Value>",
                                         "admin_tenant": "admin"
                                     },
-                                    "api_config": {
-                                        "listen_port": "9100"
-                                    },
                                     "global_config": {
                                         "external_rabbitmq_servers": "['<Control Data IP>']"
                                     },
