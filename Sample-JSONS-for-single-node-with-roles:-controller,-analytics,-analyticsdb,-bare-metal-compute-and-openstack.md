@@ -18,13 +18,12 @@ Key-value pairs under the "[all:vars]" section are passed directly to the contra
                                     "keystone_config": {
                                         "ip": "<Control Data IP>",
                                         "admin_password": "<Password Value>",
-                                        "admin_token": "<Password Value>",
                                         "admin_tenant": "admin"
                                     },
+                                    "api_config": {
+                                        "listen_port": "9100"
+                                    },
                                     "global_config": {
-                                        "config_username": "root",
-                                        "config_password": "<root pwd on controller host>",
-                                        "service_tenant_name": "services",
                                         "external_rabbitmq_servers": "['<Control Data IP>']"
                                     },
                                     "contrail_compute_mode": "bare_metal"
