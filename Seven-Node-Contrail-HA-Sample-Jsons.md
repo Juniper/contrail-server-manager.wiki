@@ -1,4 +1,4 @@
-The following JSON definitions are tested on build 3046. Replace the IP Addresses, interface names and password strings below according to your topology.
+The following JSON definitions are tested on build 3049. Replace the IP Addresses, interface names and password strings below according to your topology.
 
 The contents under the "inventory" section follows the JSON representation of [the contrail-ansible inventory here](https://github.com/Juniper/contrail-ansible/blob/master/playbooks/inventory/examples/multinode_inventory)
 
@@ -12,26 +12,25 @@ Key-value pairs under the "[all:vars]" section are passed directly to the contra
             "id": "cluster1",
             "parameters" : {
                 "domain": "sm-domain.com",
-                "subnet_mask": "255.255.255.0",
-                "gateway": "192.168.1.1",
+                "subnet_mask": "<Netmask>",
+                "gateway": "<Gateway IP of subnet>",
                 "provision": {
                     "containers": {
                         "inventory": {
                             "[all:vars]": {
-                                "config_ip": "192.168.1.24",
-                                "controller_ip": "192.168.1.24",
-                                "analytics_ip": "192.168.1.24",
+                                "config_ip": "<LB IP Address>",
+                                "controller_ip": "<LB IP Address>",
+                                "analytics_ip": "<LB IP Address>",
                                 "keystone_config": {
-                                    "ip": "192.168.10.25",
+                                    "ip": "<Keystone IP>",
                                     "admin_password": "contrail123",
-                                    "admin_token": "contrail123",
                                     "admin_tenant": "admin"
                                 },
+                                "api_config": {
+                                    "listen_port": "9100"
+                                },
                                 "global_config": {                                                                                                                                                   
-                                    "config_username": "root",
-                                    "config_password": "c0ntrail123",
-                                    "service_tenant_name": "services",
-                                    "external_rabbitmq_servers": "['192.168.10.25']"
+                                    "external_rabbitmq_servers": "['IP Address of Openstack Node/wherever rabbitmq is running']"
                                 }
                             }
                         }
@@ -42,12 +41,12 @@ Key-value pairs under the "[all:vars]" section are passed directly to the contra
                             "minimum_diskGB": 32
                         },
                         "config": {
-                            "config_ip_list": ["192.168.10.21", "192.168.10.22", "192.168.10.23"],
+                            "config_ip_list": ["<ctrl-data-ip-of-controller-1>", "<ctrl-data-ip-of-controller-2>", "<ctrl-data-ip-of-controller-3>"],
                             "manage_neutron": false
                         },
                         "ha": {
-                            "contrail_internal_vip": "192.168.10.24",
-                            "contrail_external_vip": "192.168.1.24"
+                            "contrail_internal_vip": "<ctrl-data-ip-of-LB>",
+                            "contrail_external_vip": "<mgmt-ip-of-LB>"
                         }
                     },
                     "openstack":{
@@ -90,28 +89,28 @@ Key-value pairs under the "[all:vars]" section are passed directly to the contra
             "id": "contrail",
             "path": "/sm-shared-folder/bin/contrail-install-packages.tgz",
             "type": "contrail-ubuntu-package",
-            "version": "4.0.0-3046",
+            "version": "4.0.0-3049",
             "parameters": {
                "containers": [
                    {
                        "role": "contrail-controller",
-                       "container_path": "/sm-shared-folder/bin/contrail-controller-u14.04-4.0.0.0-3046.tar.gz"
+                       "container_path": "/sm-shared-folder/bin/contrail-controller-u14.04-4.0.0.0-3049.tar.gz"
                    },
                    {
                        "role": "contrail-agent",
-                       "container_path": "/sm-shared-folder/bin/contrail-agent-u14.04-4.0.0.0-3046.tar.gz"
+                       "container_path": "/sm-shared-folder/bin/contrail-agent-u14.04-4.0.0.0-3049.tar.gz"
                    },
                    {
                        "role": "contrail-lb",
-                       "container_path": "/sm-shared-folder/bin/contrail-lb-u14.04-4.0.0.0-3046.tar.gz"
+                       "container_path": "/sm-shared-folder/bin/contrail-lb-u14.04-4.0.0.0-3049.tar.gz"
                    },
                    {
                        "role": "contrail-analytics",
-                       "container_path": "/sm-shared-folder/bin/contrail-analytics-u14.04-4.0.0.0-3046.tar.gz"
+                       "container_path": "/sm-shared-folder/bin/contrail-analytics-u14.04-4.0.0.0-3049.tar.gz"
                    },
                    {
                        "role": "contrail-analyticsdb",
-                       "container_path": "/sm-shared-folder/bin/contrail-analyticsdb-u14.04-4.0.0.0-3046.tar.gz"
+                       "container_path": "/sm-shared-folder/bin/contrail-analyticsdb-u14.04-4.0.0.0-3049.tar.gz"
                    }
                ]
             }
