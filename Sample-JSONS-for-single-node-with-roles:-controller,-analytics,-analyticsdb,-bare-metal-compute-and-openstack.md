@@ -88,11 +88,7 @@ Key-value pairs under the "[all:vars]" section are passed directly to the contra
                        {        
                            "role": "contrail-agent",
                            "container_path": "/root/nitishk/docker/containers/contrail-agent-u14.04-4.0.0.0-3039.tar.gz"    
-                       },       
-                       {            
-                           "role": "contrail-lb",
-                           "container_path": "/root/nitishk/docker/containers/contrail-lb-u14.04-4.0.0.0-3039.tar.gz"
-                       },           
+                       },                
                        {        
                            "role": "contrail-analytics",
                            "container_path": "/root/nitishk/docker/containers/contrail-analytics-u14.04-4.0.0.0-3039.tar.gz"
