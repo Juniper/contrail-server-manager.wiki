@@ -1,4 +1,4 @@
-The following JSON definitions are tested on build 3049. Replace the IP Addresses, interface names and password strings below according to your topology.
+The following JSON definitions are tested on builds 3049 and 3050. Replace the IP Addresses, interface names and password strings below according to your topology.
 
 The contents under the "inventory" section follows the JSON representation of [the contrail-ansible inventory here](https://github.com/Juniper/contrail-ansible/blob/master/playbooks/inventory/examples/multinode_inventory)
 
