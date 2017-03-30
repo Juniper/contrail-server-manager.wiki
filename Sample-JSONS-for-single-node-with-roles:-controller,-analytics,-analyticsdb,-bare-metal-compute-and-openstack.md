@@ -16,12 +16,12 @@ Key-value pairs under the "[all:vars]" section are passed directly to the contra
                             "inventory": {
                                 "[all:vars]": {
                                     "keystone_config": {
-                                        "ip": "<Control Data IP>",
+                                        "ip": "<Control Data IP of Openstack Node>",
                                         "admin_password": "<Password Value>",
                                         "admin_tenant": "admin"
                                     },
                                     "global_config": {
-                                        "external_rabbitmq_servers": "['<Control Data IP>']"
+                                        "external_rabbitmq_servers": "['<Control Data IP of Openstack Node>']"
                                     },
                                     "contrail_compute_mode": "bare_metal"
                                 }
@@ -33,7 +33,7 @@ Key-value pairs under the "[all:vars]" section are passed directly to the contra
                                 "minimum_diskGB": 32
                             },
                             "config" : {
-                                "config_ip_list": ["<Control Data IP of Config>"],
+                                "config_ip_list": ["<Control Data IP of Config Node>"],
                                 "manage_neutron" : false
                             }
                         },
@@ -65,40 +65,6 @@ Key-value pairs under the "[all:vars]" section are passed directly to the contra
                 "path": "/path/to/ubuntu-image.iso",
                 "type": "ubuntu",
                 "version": "14.04.04"
-            }
-        ]
-    }
-
-# Consolidated Contrail Debian Image/Containers JSON
-
-    {
-        "image": [
-            {
-                "category": "package",
-                "id": "combined_image_mainline",
-                "path": "/root/nitishk/docker/contrail-install-packages_4.0.0.0-3039~ubuntu-14-04mitaka_all.deb",
-                "type": "contrail-ubuntu-package",
-                "version": "mainline",
-                "parameters": { 
-                   "containers": [  
-                       {        
-                           "role": "contrail-controller",
-                           "container_path": "/root/nitishk/docker/containers/contrail-controller-u14.04-4.0.0.0-3039.tar.gz"
-                       },       
-                       {        
-                           "role": "contrail-agent",
-                           "container_path": "/root/nitishk/docker/containers/contrail-agent-u14.04-4.0.0.0-3039.tar.gz"    
-                       },                
-                       {        
-                           "role": "contrail-analytics",
-                           "container_path": "/root/nitishk/docker/containers/contrail-analytics-u14.04-4.0.0.0-3039.tar.gz"
-                       },               
-                       {                
-                           "role": "contrail-analyticsdb",
-                           "container_path": "/root/nitishk/docker/containers/contrail-analyticsdb-u14.04-4.0.0.0-3039.tar.gz"
-                       }
-                   ]                
-                }                       
             }
         ]
     }
