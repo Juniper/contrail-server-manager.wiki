@@ -145,7 +145,7 @@ Key-value pairs under the "[all:vars]" section are passed directly to the contra
                 "management_interface": "eth1",
                 "provisioning": "kickstart"
             },
-            "password": "c0ntrail123",
+            "password": "<Password>",
             "ipmi_address": "",
             "roles": [
                      "contrail-controller",
@@ -192,7 +192,7 @@ Key-value pairs under the "[all:vars]" section are passed directly to the contra
                 "management_interface": "eth1",
                 "provisioning": "kickstart"
             },
-            "password": "c0ntrail123",
+            "password": "<Password>",
             "ipmi_address": "",
             "roles": [
                      "contrail-controller",
@@ -239,7 +239,7 @@ Key-value pairs under the "[all:vars]" section are passed directly to the contra
                 "management_interface": "eth1",
                 "provisioning": "kickstart"
             },
-            "password": "c0ntrail123",
+            "password": "<Password>",
             "ipmi_address": "",
             "roles": [
                      "contrail-controller",
@@ -286,7 +286,7 @@ Key-value pairs under the "[all:vars]" section are passed directly to the contra
                 "management_interface": "eth1",
                 "provisioning": "kickstart"
             },
-            "password": "c0ntrail123",
+            "password": "<Password>",
             "ipmi_address": "",
             "roles": [
                      "contrail-lb"
@@ -331,7 +331,7 @@ Key-value pairs under the "[all:vars]" section are passed directly to the contra
                 "management_interface": "eth1",
                 "provisioning": "kickstart"
             },
-            "password": "c0ntrail123",
+            "password": "<Password>",
             "ipmi_address": "",
             "roles": [
                      "openstack" ]
@@ -375,7 +375,7 @@ Key-value pairs under the "[all:vars]" section are passed directly to the contra
                 "management_interface": "eth1",
                 "provisioning": "kickstart"
             },
-            "password": "c0ntrail123",
+            "password": "<Password>",
             "ipmi_address": "",
             "roles": [
                      "openstack" ]
@@ -419,7 +419,7 @@ Key-value pairs under the "[all:vars]" section are passed directly to the contra
                 "management_interface": "eth1",
                 "provisioning": "kickstart"
             },
-            "password": "c0ntrail123",
+            "password": "<Password>",
             "ipmi_address": "",
             "roles": [
                      "openstack" ]
@@ -463,7 +463,7 @@ Key-value pairs under the "[all:vars]" section are passed directly to the contra
                 "management_interface": "eth1",
                 "provisioning": "kickstart"
             },
-            "password": "c0ntrail123",
+            "password": "<Password>",
             "ipmi_address": "",
             "roles": [
                      "contrail-compute" ]
@@ -507,7 +507,7 @@ Key-value pairs under the "[all:vars]" section are passed directly to the contra
                 "management_interface": "eth1",
                 "provisioning": "kickstart"
             },
-            "password": "c0ntrail123",
+            "password": "<Password>",
             "ipmi_address": "",
             "roles": [
                      "contrail-compute" ]
