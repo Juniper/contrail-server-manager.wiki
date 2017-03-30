@@ -1,4 +1,4 @@
-The following JSON definitions are tested on builds 3049 and 3050. Replace the IP Addresses, interface names and password strings below according to your topology.
+The following JSON definitions are tested on build 3051. Replace the IP Addresses, interface names and password strings below according to your topology.
 
 The contents under the "inventory" section follows the JSON representation of [the contrail-ansible inventory here](https://github.com/Juniper/contrail-ansible/blob/master/playbooks/inventory/examples/multinode_inventory)
 
@@ -6,9 +6,10 @@ Key-value pairs under the "[all:vars]" section are passed directly to the contra
 
 # Contrail Cluster JSON
 
-    {                                                                                                                                                                                                    
-    "cluster" : [
-        {  
+
+    { 
+      "cluster" : [
+        {
             "id": "cluster1",
             "parameters" : {
                 "domain": "sm-domain.com",
@@ -22,15 +23,12 @@ Key-value pairs under the "[all:vars]" section are passed directly to the contra
                                 "controller_ip": "<LB IP Address>",
                                 "analytics_ip": "<LB IP Address>",
                                 "keystone_config": {
-                                    "ip": "<Keystone IP>",
-                                    "admin_password": "contrail123",
+                                    "ip": "<Openstack Internal VIP>",
+                                    "admin_password": "<Password Value>",
                                     "admin_tenant": "admin"
                                 },
-                                "api_config": {
-                                    "listen_port": "9100"
-                                },
-                                "global_config": {                                                                                                                                                   
-                                    "external_rabbitmq_servers": "['IP Address of Openstack Node/wherever rabbitmq is running']"
+                                "global_config": {
+                                    "external_rabbitmq_servers": "['IP Address of Openstack Nodes/wherever rabbitmq is running']"
                                 }
                             }
                         }
@@ -54,13 +52,20 @@ Key-value pairs under the "[all:vars]" section are passed directly to the contra
                         "keystone" : {
                             "admin_password": "contrail123",
                             "admin_token": "contrail123"
+                        },
+                        "ha": {
+                            "internal_vip": "<Openstack Internal VIP>",
+                            "external_vip": "<Openstack External VIP>>",
+                            "internal_virtual_router_id": 102,
+                            "external_virtual_router_id": 101
                         }
                     }
                 }
             }
         }
-    ]
-    }       
+      ]
+    }
+
 
 # Ubuntu 14.04 Image JSON
 
@@ -80,93 +85,27 @@ Key-value pairs under the "[all:vars]" section are passed directly to the contra
         ]
     }
 
-# Consolidated Contrail Debian Image/Containers JSON
+# Contrail-Cloud-Docker TGZ Image JSON
 
-    {                                                                                                                                                                                                    
-    "image": [
-        {
-            "category": "package",
-            "id": "contrail",
-            "path": "/sm-shared-folder/bin/contrail-install-packages.tgz",
-            "type": "contrail-ubuntu-package",
-            "version": "4.0.0-3049",
-            "parameters": {
-               "containers": [
-                   {
-                       "role": "contrail-controller",
-                       "container_path": "/sm-shared-folder/bin/contrail-controller-u14.04-4.0.0.0-3049.tar.gz"
-                   },
-                   {
-                       "role": "contrail-agent",
-                       "container_path": "/sm-shared-folder/bin/contrail-agent-u14.04-4.0.0.0-3049.tar.gz"
-                   },
-                   {
-                       "role": "contrail-lb",
-                       "container_path": "/sm-shared-folder/bin/contrail-lb-u14.04-4.0.0.0-3049.tar.gz"
-                   },
-                   {
-                       "role": "contrail-analytics",
-                       "container_path": "/sm-shared-folder/bin/contrail-analytics-u14.04-4.0.0.0-3049.tar.gz"
-                   },
-                   {
-                       "role": "contrail-analyticsdb",
-                       "container_path": "/sm-shared-folder/bin/contrail-analyticsdb-u14.04-4.0.0.0-3049.tar.gz"
-                   }
-               ]
+    {
+        "image": [
+            {
+                "category": "package",
+                "id": "<ID>",
+                "path": "< Path to contrail-cloud-docker tgz>",
+                "type": "contrail-ubuntu-package",
+                "version": "mainline",
+                "parameters": {
+                    "contrail-container-package": true
+                }
             }
-        }
-    ]
-    }     
+        ]
+    }
 
 # Server JSONs
     
     {
-    "server": [
-        {
-            "cluster_id": "cluster0",
-            "domain": "sm-domain.com",
-            "id": "server0",
-            "parameters" : {
-                "partition": "/dev/vda",
-                "provision": {
-                    "contrail": {
-                        "compute": {
-                            "dpdk": {
-                                "core_mask": "",
-                                "huge_pages": ""
-                            }
-                        }
-                    }
-                }
-            },
-            "contrail": {
-                "control_data_interface": "eth2"
-            },
-            "network" : {
-                "interfaces": [
-                    {
-                        "name": "eth1",
-                        "dhcp": false,
-                        "mac_address": "52:54:00:00:01:20",
-                        "ip_address": "192.168.1.20/24",
-                        "default_gateway": "192.168.1.1"
-                    },
-                    {
-                        "name": "eth2",
-                        "mac_address": "52:54:00:00:10:20",
-                        "ip_address": "192.168.10.20/24",
-                        "default_gateway": "192.168.10.1"
-                    }
-                ],
-                "management_interface": "eth1",
-                "provisioning": "kickstart"
-            },
-            "password": "c0ntrail123",
-            "ipmi_address": "",
-            "roles": [
-                     "openstack", "contrail-controller", "contrail-analytics", "contrail-analyticsdb", "contrail-compute"
-                     ]
-        },
+      "server": [
         {
             "cluster_id": "cluster1",
             "domain": "sm-domain.com",
@@ -209,7 +148,9 @@ Key-value pairs under the "[all:vars]" section are passed directly to the contra
             "password": "c0ntrail123",
             "ipmi_address": "",
             "roles": [
-                     "contrail-controller", "contrail-analytics", "contrail-analyticsdb"
+                     "contrail-controller",
+                     "contrail-analytics",
+                     "contrail-analyticsdb"
                      ]
         },
         {
@@ -254,7 +195,9 @@ Key-value pairs under the "[all:vars]" section are passed directly to the contra
             "password": "c0ntrail123",
             "ipmi_address": "",
             "roles": [
-                     "contrail-controller", "contrail-analytics", "contrail-analyticsdb"
+                     "contrail-controller",
+                     "contrail-analytics",
+                     "contrail-analyticsdb"
                      ]
         },
         {
@@ -299,7 +242,9 @@ Key-value pairs under the "[all:vars]" section are passed directly to the contra
             "password": "c0ntrail123",
             "ipmi_address": "",
             "roles": [
-                     "contrail-controller", "contrail-analytics", "contrail-analyticsdb"
+                     "contrail-controller",
+                     "contrail-analytics",
+                     "contrail-analyticsdb"
                      ]
         },
         {
@@ -433,7 +378,7 @@ Key-value pairs under the "[all:vars]" section are passed directly to the contra
             "password": "c0ntrail123",
             "ipmi_address": "",
             "roles": [
-                     "contrail-compute" ]
+                     "openstack" ]
         },
         {
             "cluster_id": "cluster1",
@@ -477,7 +422,95 @@ Key-value pairs under the "[all:vars]" section are passed directly to the contra
             "password": "c0ntrail123",
             "ipmi_address": "",
             "roles": [
+                     "openstack" ]
+        },
+        {
+            "cluster_id": "cluster1",
+            "domain": "sm-domain.com",
+            "id": "server8",
+            "parameters" : {
+                "partition": "/dev/vda",
+                "provision": {
+                    "contrail": {
+                        "compute": {
+                            "dpdk": {
+                                "core_mask": "",
+                                "huge_pages": ""
+                            }
+                        }
+                    }
+                }
+            },
+            "contrail": {
+                "control_data_interface": "eth2"
+            },
+            "network" : {
+                "interfaces": [
+                    {
+                        "name": "eth1",
+                        "dhcp": false,
+                        "mac_address": "52:54:00:00:01:28",
+                        "ip_address": "192.168.1.28/24",
+                        "default_gateway": "192.168.1.1"
+                    },
+                    {
+                        "name": "eth2",
+                        "mac_address": "52:54:00:00:10:28",
+                        "ip_address": "192.168.10.28/24",
+                        "default_gateway": "192.168.10.1"
+                    }
+                ],
+                "management_interface": "eth1",
+                "provisioning": "kickstart"
+            },
+            "password": "c0ntrail123",
+            "ipmi_address": "",
+            "roles": [
+                     "contrail-compute" ]
+        },
+        {
+            "cluster_id": "cluster1",
+            "domain": "sm-domain.com",
+            "id": "server9",
+            "parameters" : {
+                "partition": "/dev/vda",
+                "provision": {
+                    "contrail": {
+                        "compute": {
+                            "dpdk": {
+                                "core_mask": "",
+                                "huge_pages": ""
+                            }
+                        }
+                    }
+                }
+            },
+            "contrail": {
+                "control_data_interface": "eth2"
+            },
+            "network" : {
+                "interfaces": [
+                    {
+                        "name": "eth1",
+                        "dhcp": false,
+                        "mac_address": "52:54:00:00:01:29",
+                        "ip_address": "192.168.1.29/24",
+                        "default_gateway": "192.168.1.1"
+                    },
+                    {
+                        "name": "eth2",
+                        "mac_address": "52:54:00:00:10:29",
+                        "ip_address": "192.168.10.29/24",
+                        "default_gateway": "192.168.10.1"
+                    }
+                ],
+                "management_interface": "eth1",
+                "provisioning": "kickstart"
+            },
+            "password": "c0ntrail123",
+            "ipmi_address": "",
+            "roles": [
                      "contrail-compute" ]
         }
-    ]
+      ]
     }
