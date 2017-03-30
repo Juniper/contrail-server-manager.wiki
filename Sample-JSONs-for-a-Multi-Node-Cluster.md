@@ -107,6 +107,22 @@ Key-value pairs under the "[all:vars]" section are passed directly to the contra
         ]
     }
 
+# Contrail-Cloud-Docker TGZ Image JSON
+
+    {
+        "image": [
+            {
+                "category": "package",
+                "id": "<ID>",
+                "path": "< Path to contrail-cloud-docker tgz>",
+                "type": "contrail-ubuntu-package",
+                "version": "mainline",
+                "parameters": {
+                    "contrail-container-package": true
+                }
+            }
+        ]
+    }
 
 # Server JSONs
 
