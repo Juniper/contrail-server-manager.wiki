@@ -1,4 +1,4 @@
-The following JSON definitions are tested on build 3040. Replace the IP Addresses, interface names and password strings below according to your topology.
+The following JSON definitions are tested on build 3051. Replace the IP Addresses, interface names and password strings below according to your topology.
 
 The contents under the "inventory" section follows the JSON representation of [the contrail-ansible inventory here](https://github.com/Juniper/contrail-ansible/blob/master/playbooks/inventory/examples/multinode_inventory)
 
@@ -16,12 +16,12 @@ Key-value pairs under the "[all:vars]" section are passed directly to the contra
                             "inventory": {
                                 "[all:vars]": {
                                     "keystone_config": {
-                                        "ip": "<Control Data IP of Openstack>",
+                                        "ip": "<Control Data IP of Openstack Node>",
                                         "admin_password": "<Password Value>",
                                         "admin_tenant": "admin"
                                     },
                                     "global_config": {
-                                        "external_rabbitmq_servers": "['<Control Data IP of Openstack>']"
+                                        "external_rabbitmq_servers": "['<Control Data IP of Openstack Node>']"
                                     },
                                     "contrail_compute_mode": "bare_metal"
                                 }
@@ -33,7 +33,7 @@ Key-value pairs under the "[all:vars]" section are passed directly to the contra
                                 "minimum_diskGB": 32
                             },
                             "config" : {
-                                "config_ip_list": ["<Control Data IP of Config>"],
+                                "config_ip_list": ["<Control Data IP of Config Node>"],
                                 "manage_neutron" : false
                             }
                         },
@@ -65,44 +65,6 @@ Key-value pairs under the "[all:vars]" section are passed directly to the contra
                 "path": "/path/to/ubuntu-image.iso",
                 "type": "ubuntu",
                 "version": "14.04.04"
-            }
-        ]
-    }
-
-# Consolidated Contrail Debian Image/Containers JSON
-
-    {
-        "image": [
-            {
-                "category": "package",
-                "id": "combined_image_mainline",
-                "path": "/root/nitishk/docker/contrail-install-packages_4.0.0.0-3039~ubuntu-14-04mitaka_all.deb",
-                "type": "contrail-ubuntu-package",
-                "version": "mainline",
-                "parameters": { 
-                   "containers": [  
-                       {        
-                           "role": "contrail-controller",
-                           "container_path": "/root/nitishk/docker/containers/contrail-controller-u14.04-4.0.0.0-3039.tar.gz"
-                       },       
-                       {        
-                           "role": "contrail-agent",
-                           "container_path": "/root/nitishk/docker/containers/contrail-agent-u14.04-4.0.0.0-3039.tar.gz"    
-                       },       
-                       {            
-                           "role": "contrail-lb",
-                           "container_path": "/root/nitishk/docker/containers/contrail-lb-u14.04-4.0.0.0-3039.tar.gz"
-                       },           
-                       {        
-                           "role": "contrail-analytics",
-                           "container_path": "/root/nitishk/docker/containers/contrail-analytics-u14.04-4.0.0.0-3039.tar.gz"
-                       },               
-                       {                
-                           "role": "contrail-analyticsdb",
-                           "container_path": "/root/nitishk/docker/containers/contrail-analyticsdb-u14.04-4.0.0.0-3039.tar.gz"
-                       }
-                   ]                
-                }                       
             }
         ]
     }
@@ -167,8 +129,7 @@ Key-value pairs under the "[all:vars]" section are passed directly to the contra
             "roles": [
                 "openstack", "contrail-controller"
             ],
-            "parameters": {
-                "partition": "/dev/vda"
+            "parameters": {   
             }
         }
     ]
@@ -211,7 +172,6 @@ Key-value pairs under the "[all:vars]" section are passed directly to the contra
                 "contrail-analytics", "contrail-analyticsdb", "contrail-compute"
             ],
             "parameters": {
-                "partition": "/dev/vda"
             }
         }
     ]
