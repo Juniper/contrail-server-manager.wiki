@@ -1,7 +1,7 @@
     from fabric.api import env
 
     #Management ip addresses of hosts in the cluster
-    host1 = 'root@10.84.51.12'
+    host1 = 'root@<Mgmt IP Address>'
 
     #External routers if any
     #for eg.
@@ -12,7 +12,7 @@
     router_asn = 64512
 
     #Host from which the fab commands are triggered to install and provision
-    host_build = 'root@10.84.51.12'
+    host_build = 'root@<Mgmt IP Address>'
 
     #Role definition of the hosts.
     env.roledefs = {
@@ -27,15 +27,15 @@
 
     #Hostnames
     env.hostnames = {
-        'all': ['server12']
+        'all': ['<Password value>']
     }
 
     # Passwords of each host
     # for passwordless login's no need to set env.passwords,
     # instead populate env.key_filename in testbed.py with public key.
     env.passwords = {
-        host1: 'c0ntrail123',
-        host_build: 'c0ntrail123',
+        host1: '<Password value>',
+        host_build: '<Password value>',
     }
 
     # SSH Public key file path for passwordless logins
@@ -49,17 +49,17 @@
 
     env.kernel_upgrade=False
     env.container = {
-        'keystone_ip': "10.84.51.12",
-        'keystone_admin_password': "contrail123"
+        'keystone_ip': "<Control Data IP Address>",
+        'keystone_admin_password': "<Password value>"
     }
     cloud_orchestrator="openstack"
     manage_neutron=False
-    config_ip_list=['10.84.51.12']
+    config_ip_list=['<Control Data IP Address>']
     env.keystone = {
-        'ip': "10.84.51.12",
-        'admin_password': "contrail123"
+        'ip': "<Control Data IP Address>",
+        'admin_password': "<Password value>"
     }
-    external_rabbitmq_servers=['10.84.51.12']
+    external_rabbitmq_servers=['<Control Data IP Address>']
     contrail_compute_mode="bare_metal"
     env.openstack = {
         'manage_amqp': "true"
