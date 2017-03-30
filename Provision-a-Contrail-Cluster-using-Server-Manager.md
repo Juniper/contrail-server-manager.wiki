@@ -44,7 +44,7 @@ Sample JSONs for all the below objects can be found here: [Sample JSONs for an A
 
 Or for a multi-node cluster involving 2 nodes, a variant of the JSONs are found here: [Sample JSONs for a Multi-Node cluster](https://github.com/Juniper/contrail-server-manager/wiki/Sample-JSONs-for-a-Multi-Node-Cluster)
 
-Or for a multi-node cluster with contrail HA follow this sample which uses 7 nodes: [Sample JSONs for a Multi-Node Contrail HA Cluster](https://github.com/Juniper/contrail-server-manager/wiki/Seven-Node-Contrail-HA-Sample-Jsons)
+Or for a multi-node cluster with both Openstack and Contrail HA follow this sample which uses 9 nodes: [Sample JSONs for a Multi-Node Contrail HA Cluster](https://github.com/Juniper/contrail-server-manager/wiki/Nine-Node-Contrail-and-Openstack-HA-Sample-Jsons)
 
 <pre>
 1. Configure different images needed for reimaging and provisioning purpose as follows:
@@ -101,12 +101,6 @@ This would involve reimaging the target systems (both openstack server and contr
 Provisioning is now complete. You can confirm this by creating VN and spawning VMs from the 
 openstack node.
 
-# Known Issues for build 3049
-1.  For HA setups, the loadbalancer container's haproxy configurations might point to the wrong api-server listening port causing api-server connections to fail - [Bug 1675997](https://bugs.launchpad.net/juniperopenstack/+bug/1675997)
-    Workaround is to have the following in the cluster JSON under the inventory [all:vars] section:
-
-                               "api_config": {
-                                    "listen_port": "9100"
-                                },
+# Known Issues
 
 
