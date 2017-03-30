@@ -21,26 +21,34 @@ Example package is contrail-server-manager-installer_2.22~juno_all.deb
 **`dpkg –i <contrail-server-manager-installer_2.22~juno_all.deb>`**
 
 ### SM-Lite install/provision
-Help:
-`/opt/contrail/contrail_server_manager/provision_containers.sh -h`  
-`-h --help`  
-`-cj <cluster json path>` 
-`-sj <server json path>`
-`-ij <image json path>`
-`-t|--testbed <testbed.py>`  
-`-cid|--cluster-id <cluster-id>`  
-`-ni|--no-install-sm-lite`
+
+    Help:
+    `/opt/contrail/contrail_server_manager/provision_containers.sh -h`  
+    `-h --help`  
+    `-cj <cluster json path>` 
+    `-sj <server json path>`
+    `-ij <image json path>`
+    `-t|--testbed <testbed.py path>`
+    `-c <contrail cloud docker package path>`
+    `-cid|--cluster-id <cluster-id>`  
+    `-ni|--no-install-sm-lite`
 
 _-ni option is used in case of reprovision of existing cluster, or create a new cluser, or upgrade an existing cluster with different version._
 
+Option 1 - Using JSONS:
+
 **`/opt/contrail/contrail_server_manager/provision_containers.sh -cj <cluster json path> -sj <server json path> -ij <image json path>`**
+
+Option 2: Using Testbed.py and Contrail-docker-cloud tgz
+
+**`/opt/contrail/contrail_server_manager/provision_containers.sh -t <testbed.py path> -c <Contrail-docker-cloud tgz path>`**
 
 NOTE: SMlite's provisioing logs can be seen at /var/log/contrail-server-manager/debug.log
 
-provision.sh tool tasks are -  
+provision_containers.sh tool tasks are -  
 1. Install sm-lite (includes sm client, sm webui, sm monitoring/inventory)  
 2. Prepare the targets for provision by running preconfig.py script on them
-3. Add server manager objects - cluster, server, image - from the JSONs provided
+3. Add server manager objects - cluster, server, image - from the JSONs or Testbed.py provided
 4. The docker containers get loaded and pushed to registry in the background
 4. Once this is done, issue contrail provision using server-manager client cli
 
@@ -50,8 +58,5 @@ The sample JSONS are provided below:
 
 [Sample JSONs for a Multi-Node cluster](https://github.com/Juniper/contrail-server-manager/wiki/Sample-JSONs-for-a-Multi-Node-Cluster)
 
+[Sample Tested.py file](https://github.com/Juniper/contrail-server-manager/wiki/Sample-All-In-One-Testbed.py-file-for-Provisioning-Containers-with-SM-Lite)
 ### Known issues:
-SM LITE Docker: Support conversion of testbed.py to new inventory params - https://bugs.launchpad.net/juniperopenstack/+bug/1675506
-
-SM LITE Docker: Check provision completes after reboot - 
-https://bugs.launchpad.net/juniperopenstack/+bug/1675493
