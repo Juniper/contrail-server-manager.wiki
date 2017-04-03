@@ -14,6 +14,9 @@ Run the script as below:
     optional arguments:
       -h, --help    show this help message and exit
 
-The script execution loga is saved at /var/log/contrail/inplace_upgrade.log. The timeout for cluster provisioning completion is 3600 seconds, user can increase it for cluster with large number of nodes. Below is the timeout parameter in the script.
+The script execution log is saved at /var/log/contrail/inplace_upgrade.log. The timeout for cluster provisioning completion is 3600 seconds, user can increase it for cluster with large number of nodes. Below is the timeout parameter in the script.
 
     PROV_TIMEOUT = 3600 
+
+Note: 
+The script uses openstack-config utility, one can install contrail-setup package to get this utility.
