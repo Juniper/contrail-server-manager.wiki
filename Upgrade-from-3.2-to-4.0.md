@@ -5,7 +5,7 @@ CHANGES IN BEHAVIOR with Contrail-Cloud v4.0:
 2. All Contrail Services will run in containers (for more details, refer v4.0 documentation)
 
 
-The following procedure lists the steps for upgrading Contrail-Cloud running v3.2 to v4.0. The script automating these steps is available for details refer [here](https://github.com/Juniper/contrail-server-manager/wiki/Script-to-upgrade-contrail-cloud-running-3.2-to-4.0). 
+The following procedure lists the steps for upgrading Contrail-Cloud running v3.2 to v4.0. The script automating these steps is available, for details refer [here](https://github.com/Juniper/contrail-server-manager/wiki/Script-to-upgrade-contrail-cloud-running-3.2-to-4.0). 
 
 The services and roles referred in this document may be running in separate nodes. User is expected to execute commands in nodes running the respective roles/services.
 
