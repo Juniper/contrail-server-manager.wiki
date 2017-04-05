@@ -11,12 +11,9 @@ The following are things that needs to be done for provisioning the contrail-net
             {
                 "category": "package",
                 "id": "<ID>",
-                "path": "< Path to contrail-cloud-docker tgz>",
+                "path": "< Path to contrail-networking-docker tgz>",
                 "type": "contrail-ubuntu-package",
                 "version": "mainline",
-                "parameters": {
-                    "contrail-container-package": true
-                }
             }
         ]
     }
