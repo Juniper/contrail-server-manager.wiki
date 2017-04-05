@@ -33,3 +33,37 @@ The following are things that needs to be done for provisioning the contrail-net
             }
         ]
      }
+
+2. Create a separate cluster for provisioning other roles. Specify the external openstack ip in the json file to point to the external Openstack
+
+# Container cluster json
+
+    {
+        "cluster": [
+            {
+                "id": "config-cluster",
+                "parameters": {
+                     "provision": {
+                        "containers": {
+                            "inventory": {
+                                "[all:vars]": {
+                                    "keystone_config": {
+                                        "ip": "172.16.70.40",
+                                        "admin_password": "contrail123",
+                                        "admin_tenant": "admin"
+                                    },
+                                    "global_config": {
+                                         "external_rabbitmq_servers": ["172.16.70.40"]
+                                    },
+                                    "contrail_compute_mode": "bare_metal"
+                                }
+                            }
+                        },
+                        "openstack": {
+                            "external_openstack_ip": "172.16.70.40"
+                        }
+                    }
+                }
+            }
+        ]
+    }
