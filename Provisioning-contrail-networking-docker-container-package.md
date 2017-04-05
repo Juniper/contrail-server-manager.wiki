@@ -7,10 +7,9 @@ The following are things that needs to be done for provisioning the contrail-net
 # Openstack cluster json
 
 {
+
     "cluster": [
-
         {
-
             "id": "openstack-cluster",
             "parameters": {
                 "provision": {
