@@ -5,32 +5,31 @@ The following are things that needs to be done for provisioning the contrail-net
 1. Need an external Openstack. Create a separate cluster for provisioning Openstack. The cluster.json for provisioning only Openstack will look like this:
 
 # Openstack cluster json
-  
-  { 
 
-    "cluster": [
-        {
-            "id": "openstack-cluster",
-            "parameters": {
-                "provision": {
-                    "contrail": {
-                        "kernel_upgrade": false,
-                        "database": {
-                            "minimum_diskGB": 32
+    { 
+        "cluster": [
+            {
+                "id": "openstack-cluster",
+                "parameters": {
+                    "provision": {
+                        "contrail": {
+                            "kernel_upgrade": false,
+                            "database": {
+                                "minimum_diskGB": 32
+                            },
+                            "config" : {
+                                "config_ip_list": ["172.16.70.30"],
+                                "manage_neutron" : false
+                            }
                         },
-                        "config" : {
-                            "config_ip_list": ["172.16.70.30"],
-                            "manage_neutron" : false
+                        "openstack": {
+                            "openstack_manage_amqp": true,
+                             "keystone": {
+                                "admin_password": "contrail123"
+                             }
                         }
-                    },
-                    "openstack": {
-                        "openstack_manage_amqp": true,
-                        "keystone": {
-                            "admin_password": "contrail123"
-                         }
                     }
                 }
             }
-        }
-    ]
- }
+        ]
+     }
