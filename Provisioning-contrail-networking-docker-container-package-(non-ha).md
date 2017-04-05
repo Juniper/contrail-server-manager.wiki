@@ -67,3 +67,5 @@ The following are things that needs to be done for provisioning the contrail-net
             }
         ]
     }
+
+3. Provision the contrail-networking docker container with the usual command
