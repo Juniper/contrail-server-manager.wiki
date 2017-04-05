@@ -4,7 +4,7 @@ The following are things that needs to be done for provisioning the contrail-net
 
 1. Add the container networking image using the networking json file
 
-   # Contrail-networking-docker tgz Image json
+ # Contrail-networking-docker tgz Image json
 
     {
         "image": [
