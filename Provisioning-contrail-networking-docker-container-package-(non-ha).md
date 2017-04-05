@@ -2,6 +2,25 @@ The contrail-networking-docker package has been introduced where the the custome
 
 The following are things that needs to be done for provisioning the contrail-networking docker image.
 
+1. Add the container networking image using the networking json file
+
+   # Contrail-networking-docker tgz Image json
+    {
+        "image": [
+            {
+                "category": "package",
+                "id": "<ID>",
+                "path": "< Path to contrail-cloud-docker tgz>",
+                "type": "contrail-ubuntu-package",
+                "version": "mainline",
+                "parameters": {
+                    "contrail-container-package": true
+                }
+            }
+        ]
+    }
+
+
 1. Need an external Openstack. Create a separate cluster for provisioning Openstack. The cluster.json for provisioning only Openstack will look like this:
 
 # Openstack cluster json
