@@ -9,7 +9,7 @@ The following are things that needs to be done for provisioning the contrail-net
     { 
         "cluster": [
             {
-                "id": "openstack-cluster",
+                "id": "<ID>",
                 "parameters": {
                     "provision": {
                         "contrail": {
@@ -18,14 +18,14 @@ The following are things that needs to be done for provisioning the contrail-net
                                 "minimum_diskGB": 32
                             },
                             "config" : {
-                                "config_ip_list": ["172.16.70.30"],
+                                "config_ip_list": ["<Control Data IP of Config Node>"],
                                 "manage_neutron" : false
                             }
                         },
                         "openstack": {
                             "openstack_manage_amqp": true,
                              "keystone": {
-                                "admin_password": "contrail123"
+                                "admin_password": "<password-value>"
                              }
                         }
                     }
@@ -41,26 +41,26 @@ The following are things that needs to be done for provisioning the contrail-net
     {
         "cluster": [
             {
-                "id": "config-cluster",
+                "id": "<ID>",
                 "parameters": {
                      "provision": {
                         "containers": {
                             "inventory": {
                                 "[all:vars]": {
                                     "keystone_config": {
-                                        "ip": "172.16.70.40",
+                                        "ip": "<Keystone Ip>",
                                         "admin_password": "contrail123",
                                         "admin_tenant": "admin"
                                     },
                                     "global_config": {
-                                         "external_rabbitmq_servers": ["172.16.70.40"]
+                                         "external_rabbitmq_servers": ["<Control data ip of Openstack Node>"]
                                     },
                                     "contrail_compute_mode": "bare_metal"
                                 }
                             }
                         },
                         "openstack": {
-                            "external_openstack_ip": "172.16.70.40"
+                            "external_openstack_ip": "Control data ip of Openstack Node"
                         }
                     }
                 }
