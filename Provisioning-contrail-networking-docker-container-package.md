@@ -1,3 +1,33 @@
 The contrail-networking-docker package has been introduced where the the customers can have their own openstack solution and use the contrail-networking solution
 
 The following are things that needs to be done for provisioning the contrail-networking docker image.
+
+1. Need an external Openstack. Create a separate cluster for provisioning Openstack. The cluster.json for provisioning only Openstack will look like this:
+
+{
+    "cluster": [
+        {
+            "id": "openstack-cluster",
+            "parameters": {
+                "provision": {
+                    "contrail": {
+                        "kernel_upgrade": false,
+                        "database": {
+                            "minimum_diskGB": 32
+                        },
+                        "config" : {
+                            "config_ip_list": ["172.16.70.30"],
+                            "manage_neutron" : false
+                        }
+                    },
+                    "openstack": {
+                        "openstack_manage_amqp": true,
+                        "keystone": {
+                            "admin_password": "contrail123"
+                         }
+                    }
+                }
+            }
+        }
+    ]
+}
