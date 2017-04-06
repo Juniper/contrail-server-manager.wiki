@@ -1,4 +1,6 @@
-{
+
+
+    {
     "cluster" : [
         {  
             "id": "new-cluster",
