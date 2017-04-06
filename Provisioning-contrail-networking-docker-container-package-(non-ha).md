@@ -4,7 +4,7 @@ The following are things that needs to be done for provisioning the contrail-net
 
 1. Add the container networking image using the networking json file
 
- # Contrail-networking-docker tgz Image json
+ # Contrail-networking-docker tgz image json
 
     {
         "image": [
@@ -18,8 +18,24 @@ The following are things that needs to be done for provisioning the contrail-net
         ]
     }
 
+2. Add the container cloud image using the container-cloud json file
 
-2. Need an external Openstack. Create a separate cluster for provisioning Openstack. The cluster.json for provisioning only Openstack will look like this:
+# Contrail-cloud-docker tgz image json
+
+    {
+        "image": [
+            {
+                "category": "package",
+                "id": "<ID>",
+                "path": "< Path to contrail-cloud-docker tgz>",
+                "type": "contrail-ubuntu-package",
+                "version": "mainline",
+            }
+        ]
+    }
+
+
+3. Need an external Openstack. Create a separate cluster for provisioning Openstack. The cluster.json for provisioning only Openstack will look like this:
 
 # Openstack cluster json
 
@@ -51,7 +67,7 @@ The following are things that needs to be done for provisioning the contrail-net
         ]
      }
 
-3. Create a separate cluster for provisioning other roles. Specify the external openstack ip in the json file to point to the external Openstack
+4. Create a separate cluster for provisioning other roles. Specify the external openstack ip in the json file to point to the external Openstack
 
 # Container cluster json
 
@@ -85,7 +101,7 @@ The following are things that needs to be done for provisioning the contrail-net
         ]
     }
 
-4. The server jsons for Openstack and Container provisioning will look like this
+5. The server jsons for Openstack and Container provisioning will look like this
 
 # Container server json
 
@@ -149,6 +165,10 @@ The following are things that needs to be done for provisioning the contrail-net
       ]
     }
 
-5. Provision the contrail-networking docker container with the usual command
+6. Provision the Openstack node with the contrail-cloud-docker tgz image that was added 
+
+**`server-manager provision --cluster_id <openstack-cluster> <contrail_cloud_docker_image>`**
+
+7. Provision the contrail-networking docker container with the usual command
 
 **`server-manager provision --cluster_id <config-cluster> <contrail_networking_docker_image>`**
