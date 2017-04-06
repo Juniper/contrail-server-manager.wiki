@@ -140,11 +140,11 @@ The following are things that needs to be done for provisioning the contrail-net
                  },
                 "roles" : ["openstack"],
                 "cluster_id": "openstack-cluster",
-                "password": "juniper",
-                "domain": "englab.juniper.net",
-                "ipmi_address": "172.16.60.6",
-                "ipmi_username":"admin",
-                "ipmi_password":"admin"
+                "password": "<password>",
+                "domain": "<domain>",
+                "ipmi_address": "<ipmi_address>",
+                "ipmi_username":"<username>",
+                "ipmi_password":"<password>"
              }
       ]
     }
