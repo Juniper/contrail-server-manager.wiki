@@ -86,6 +86,7 @@ The following are things that needs to be done for provisioning the contrail-net
     }
 
 4. The server jsons for Openstack and Container provisioning will look like this
+
 # Container server.json
     {
     "server": [
@@ -108,15 +109,15 @@ The following are things that needs to be done for provisioning the contrail-net
                 "roles" : ["contrail-analytics", "contrail-analyticsdb", "contrail-compute","contrail-controller"],
                 "cluster_id": "config-cluster",
                 "subnet_mask": "255.255.255.0",
-                "password": "juniper",
-                "domain": "englab.juniper.net",
-                "analytics_ip": "['172.16.70.30']",
-                "ipmi_address": "172.16.60.5",
-                "ipmi_username":"admin",
-                "ipmi_password":"admin",
+                "password": "<password>",
+                "domain": "<domain>",
+                "ipmi_address": "<ipmi_address>",
+                "ipmi_username":"<ipmi_username>",
+                "ipmi_password":"<ipmi_password>",
               }
      ]
     }
+
 5. Provision the contrail-networking docker container with the usual command
 
 **`server-manager provision --cluster_id <config-cluster> <contrail_networking_docker_image>`**
