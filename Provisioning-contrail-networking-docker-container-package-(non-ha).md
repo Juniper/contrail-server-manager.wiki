@@ -35,7 +35,7 @@ The following are things that needs to be done for provisioning the contrail-net
     }
 
 
-3. Need an external Openstack. Create a separate cluster for provisioning Openstack. The cluster.json for provisioning only Openstack will look like this:
+3. Need an external Openstack. Create a separate cluster for provisioning Openstack. The cluster json for provisioning only Openstack will look like this:
 
 # Openstack cluster json
 
@@ -67,7 +67,7 @@ The following are things that needs to be done for provisioning the contrail-net
         ]
      }
 
-4. Create a separate cluster for provisioning other roles. Specify the external openstack ip in the json file to point to the external Openstack
+4. Create a separate cluster for provisioning containers. Specify the external openstack ip in the json file to point to the external Openstack
 
 # Container cluster json
 
