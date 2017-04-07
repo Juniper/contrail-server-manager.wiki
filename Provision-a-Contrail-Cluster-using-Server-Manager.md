@@ -42,7 +42,7 @@ is configured directly on the bare-metal target host.
 
 Sample JSONs for all the below objects can be found here: [Sample JSONs for an All-In-One-Node cluster](https://github.com/Juniper/contrail-server-manager/wiki/Sample-JSONS-for-single-node-with-roles:-controller,-analytics,-analyticsdb,-bare-metal-compute-and-openstack)
 
-Or for a multi-node cluster involving 2 nodes, a variant of the JSONs are found here: [Sample JSONs for a Multi-Node cluster](https://github.com/Juniper/contrail-server-manager/wiki/Sample-JSONs-for-a-Multi-Node-Cluster)
+Or for a multi-node cluster involving 2 nodes, a variant of the JSONs are found here: [Sample JSONs for a Multi-Node cluster](https://github.com/Juniper/contrail-server-manager/wiki/Sample-JSONs-for-a-Multi-(Two)-Node-Cluster)
 
 Or for a multi-node cluster with both Openstack and Contrail HA follow this sample which uses 9 nodes: [Sample JSONs for a Multi-Node Contrail HA Cluster](https://github.com/Juniper/contrail-server-manager/wiki/Nine-Node-Contrail-and-Openstack-HA-Sample-Jsons)
 
@@ -102,5 +102,4 @@ Provisioning is now complete. You can confirm this by creating VN and spawning V
 openstack node.
 
 # Known Issues
-
 
