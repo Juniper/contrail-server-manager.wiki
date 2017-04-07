@@ -72,12 +72,6 @@ The compute node can be a container or a bare-metal compute based on the value o
 
 # Server JSONs
 
-**Note:**
-* Role "openstack" signifies provisioning of openstack using traditional SM puppet manifests
-* Roles "contrail-controller", "contrail-analytics", "contrail-analyticsdb", "contrail-lb", "contrail-agent" all signify that these roles will be supported from inside separate contrail docker containers for each role
-* Role "contrail-compute" signfies provisioning a bare-metal compute on the host using Ansible scripts.
-    
-
 
     {
     "server": [
