@@ -1,51 +1,42 @@
-The following JSON definitions are tested on build 3053. Replace the IP Addresses, interface names and password strings below according to your topology.
-
 The JSON schema for provisioning containers for contrail 4.0 has been revamped. The contents under the "contrail_4" section follows the JSON representation of [the contrail-ansible inventory here](https://github.com/Juniper/contrail-ansible/blob/master/playbooks/inventory/examples/multinode_inventory)
 
 Key-value pairs under the "contrail_4" section are passed directly to the contrail-ansible playbook used to provision the containers and compute. Most of the required parameters that were given explicitly in prior builds are now derived automatically from the existing legacy JSON definitions. Use the "contrail_4" section to override the calculated values if required.
+
+For a comprehensive list of options available under the "contrail_4" section, refer [new-cluster.json](https://github.com/Juniper/contrail-server-manager/blob/master/src/client/new-cluster.json)  
 
 The compute node can be a container or a bare-metal compute based on the value of the role - "contrail-compute" for bare-metal and "contrail-agent" for container. For 4.0, the default recommended and supported mode for the agent is as a bare-metal mode for 14.04 and as a container for ubuntu 16.04. 
 
 # Contrail Cluster JSON
 
-    {                                                                                                                                                                                                    
+    {
     "cluster" : [
         {  
             "id": "cluster1",
             "parameters" : {
                 "domain": "sm-domain.com",
-                "subnet_mask": "<Netmask>",
-                "gateway": "<Gateway IP of subnet>",
+                "subnet_mask": "255.255.255.0",
+                "gateway": "192.168.1.1",
                 "provision": {
-                    "contrail_4": {
-                        "log_level": "SYS_NOTICE"
-                    },
                     "contrail": {
-                        "kernel_upgrade": false,
-                        "database": {
-                            "minimum_diskGB": 32
-                        },
-                        "config": {
-                            "config_ip_list": ["<ctrl-data-ip-of-controller-1>", "<ctrl-data-ip-of-controller-2>", "<ctrl-data-ip-of-controller-3>"],
-                            "manage_neutron": false
-                        },
                         "ha": {
-                            "contrail_internal_vip": "<ctrl-data-ip-of-LB>",
-                            "contrail_external_vip": "<mgmt-ip-of-LB>"
+                            "contrail_internal_vip": "192.168.1.24",
+                            "contrail_external_vip": "192.168.1.24"
                         }
                     },
                     "openstack":{
                         "openstack_manage_amqp": true,
-                        "keystone" : {
-                            "admin_password": "contrail123",
-                            "admin_token": "contrail123"
+                        "ha": {
+                            "internal_vip": "192.168.10.100",
+                            "external_vip": "192.168.1.100",
+                            "internal_virtual_router_id": 102,
+                            "external_virtual_router_id": 101
                         }
                     }
                 }
             }
         }
     ]
-    }       
+    }
 
 # Ubuntu 14.04 Image JSON
 
