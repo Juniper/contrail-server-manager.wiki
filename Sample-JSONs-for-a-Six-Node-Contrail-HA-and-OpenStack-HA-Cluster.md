@@ -58,41 +58,20 @@ The compute node can be a container or a bare-metal compute based on the value o
 
 # Consolidated Contrail Debian Image/Containers JSON
 
-    {                                                                                                                                                                                                    
+    {
     "image": [
-        {
+        {   
             "category": "package",
-            "id": "contrail",
-            "path": "/sm-shared-folder/bin/contrail-install-packages.tgz",
+            "id": "contrail_4_0_0_3053",
+            "path": "/sm-shared-folder/bin/contrail-cloud-docker_4.0.0.0-3053-mitaka.tgz",
             "type": "contrail-ubuntu-package",
             "version": "4.0.0-3053",
-            "parameters": {
-               "containers": [
-                   {
-                       "role": "contrail-controller",
-                       "container_path": "/sm-shared-folder/bin/contrail-controller-u14.04-4.0.0.0-3053.tar.gz"
-                   },
-                   {
-                       "role": "contrail-agent",
-                       "container_path": "/sm-shared-folder/bin/contrail-agent-u14.04-4.0.0.0-3053.tar.gz"
-                   },
-                   {
-                       "role": "contrail-lb",
-                       "container_path": "/sm-shared-folder/bin/contrail-lb-u14.04-4.0.0.0-3053.tar.gz"
-                   },
-                   {
-                       "role": "contrail-analytics",
-                       "container_path": "/sm-shared-folder/bin/contrail-analytics-u14.04-4.0.0.0-3053.tar.gz"
-                   },
-                   {
-                       "role": "contrail-analyticsdb",
-                       "container_path": "/sm-shared-folder/bin/contrail-analyticsdb-u14.04-4.0.0.0-3053.tar.gz"
-                   }
-               ]
-            }
+            "parameters": { 
+                "contrail-container-package": true
+            }                       
         }
     ]
-    }     
+    }
 
 # Server JSONs
     
@@ -140,7 +119,10 @@ The compute node can be a container or a bare-metal compute based on the value o
             "password": "c0ntrail123",
             "ipmi_address": "",
             "roles": [
-                     "contrail-controller", "contrail-analytics", "contrail-analyticsdb"
+                     "contrail-controller",
+                     "contrail-analytics",
+                     "contrail-analyticsdb",
+                     "openstack"
                      ]
         },
         {
@@ -185,7 +167,10 @@ The compute node can be a container or a bare-metal compute based on the value o
             "password": "c0ntrail123",
             "ipmi_address": "",
             "roles": [
-                     "contrail-controller", "contrail-analytics", "contrail-analyticsdb"
+                     "contrail-controller",
+                     "contrail-analytics",
+                     "contrail-analyticsdb",
+                     "openstack"
                      ]
         },
         {
@@ -230,7 +215,10 @@ The compute node can be a container or a bare-metal compute based on the value o
             "password": "c0ntrail123",
             "ipmi_address": "",
             "roles": [
-                     "contrail-controller", "contrail-analytics", "contrail-analyticsdb"
+                     "contrail-controller",
+                     "contrail-analytics",
+                     "contrail-analyticsdb",
+                     "openstack"
                      ]
         },
         {
@@ -320,7 +308,7 @@ The compute node can be a container or a bare-metal compute based on the value o
             "password": "c0ntrail123",
             "ipmi_address": "",
             "roles": [
-                     "openstack" ]
+                     "contrail-compute" ]
         },
         {
             "cluster_id": "cluster1",
@@ -355,50 +343,6 @@ The compute node can be a container or a bare-metal compute based on the value o
                         "name": "eth2",
                         "mac_address": "52:54:00:00:10:26",
                         "ip_address": "192.168.10.26/24",
-                        "default_gateway": "192.168.10.1"
-                    }
-                ],
-                "management_interface": "eth1",
-                "provisioning": "kickstart"
-            },
-            "password": "c0ntrail123",
-            "ipmi_address": "",
-            "roles": [
-                     "contrail-compute" ]
-        },
-        {
-            "cluster_id": "cluster1",
-            "domain": "sm-domain.com",
-            "id": "server7",
-            "parameters" : {
-                "partition": "/dev/vda",
-                "provision": {
-                    "contrail": {
-                        "compute": {
-                            "dpdk": {
-                                "core_mask": "",
-                                "huge_pages": ""
-                            }
-                        }
-                    }
-                }
-            },
-            "contrail": {
-                "control_data_interface": "eth2"
-            },
-            "network" : {
-                "interfaces": [
-                    {
-                        "name": "eth1",
-                        "dhcp": false,
-                        "mac_address": "52:54:00:00:01:27",
-                        "ip_address": "192.168.1.27/24",
-                        "default_gateway": "192.168.1.1"
-                    },
-                    {
-                        "name": "eth2",
-                        "mac_address": "52:54:00:00:10:27",
-                        "ip_address": "192.168.10.27/24",
                         "default_gateway": "192.168.10.1"
                     }
                 ],
