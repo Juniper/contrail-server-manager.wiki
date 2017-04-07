@@ -11,26 +11,26 @@ For a comprehensive list of options available under the "contrail_4" section, re
 # Contrail (Container) Cluster JSON
 
     {
-    "cluster" : [
-        {
-            "id": "cluster1",
-            "parameters" : {
-                "domain": "sm-domain.com",                                                
-                "subnet_mask": "255.255.255.0",
-                "gateway": "192.168.1.1",
-                "provision": {
-                    "contrail": {
-                        "config": {
-                            "config_ip_list": ["192.168.10.21"]
+        "cluster" : [
+            {
+                "id": "cluster1",
+                "parameters" : {
+                    "domain": "sm-domain.com",                                                
+                    "subnet_mask": "255.255.255.0",
+                    "gateway": "192.168.1.1",
+                    "provision": {
+                        "contrail": {
+                            "config": {
+                                "config_ip_list": ["192.168.10.21"]
+                            }
+                        },
+                        "openstack":{
+                            "openstack_manage_amqp": true
                         }
-                    },
-                    "openstack":{
-                        "openstack_manage_amqp": true
                     }
                 }
             }
-        }
-    ]
+        ]
     }
 
 # Ubuntu 14.04 Image JSON
@@ -70,61 +70,56 @@ For a comprehensive list of options available under the "contrail_4" section, re
 
 # Server JSON
 
-**Note:**
-* Role "openstack" signifies provisioning of openstack using traditional SM puppet manifests
-* Roles "contrail-controller", "contrail-analytics", "contrail-analyticsdb", "contrail-lb", "contrail-agent" all signify that these roles will be supported from inside separate contrail docker containers for each role
-* Role "contrail-compute" signfies provisioning a bare-metal compute on the host using Ansible scripts.
-    
 
     {
-    "server": [
-        {
-            "cluster_id": "cluster1",
-            "domain": "sm-domain.com",
-            "id": "server1",
-            "parameters" : {
-                "partition": "/dev/vda",
-                "provision": {
-                    "contrail": {
-                        "compute": {
-                            "dpdk": {
-                                "core_mask": "",
-                                "huge_pages": ""
+        "server": [
+            {
+                "cluster_id": "cluster1",
+                "domain": "sm-domain.com",
+                "id": "server1",
+                "parameters" : {
+                    "partition": "/dev/vda",
+                    "provision": {
+                        "contrail": {
+                            "compute": {
+                                "dpdk": {
+                                    "core_mask": "",
+                                    "huge_pages": ""
+                                }
                             }
                         }
                     }
-                }
-            },
-            "contrail": {
-                "control_data_interface": "eth2"
-            },
-            "network" : {
-                "interfaces": [
-                    {
-                        "name": "eth1",
-                        "dhcp": false,
-                        "mac_address": "52:54:00:00:01:21",
-                        "ip_address": "192.168.1.21/24",
-                        "default_gateway": "192.168.1.1"
-                    },
-                    {
-                        "name": "eth2",
-                        "mac_address": "52:54:00:00:10:21",
-                        "ip_address": "192.168.10.21/24",
-                        "default_gateway": "192.168.10.1"
-                    }
-                ],
-                "management_interface": "eth1",
-                "provisioning": "kickstart"
-            },
-            "password": "c0ntrail123",
-            "ipmi_address": "",
-            "roles": [
-                     "contrail-controller",
-                     "contrail-analytics",
-                     "contrail-analyticsdb",
-                     "openstack",
-                     "contrail-compute" ]
-        }
-    ]
+                },
+                "contrail": {
+                    "control_data_interface": "eth2"
+                },
+                "network" : {
+                    "interfaces": [
+                        {
+                            "name": "eth1",
+                            "dhcp": false,
+                            "mac_address": "52:54:00:00:01:21",
+                            "ip_address": "192.168.1.21/24",
+                            "default_gateway": "192.168.1.1"
+                        },
+                        {
+                            "name": "eth2",
+                            "mac_address": "52:54:00:00:10:21",
+                            "ip_address": "192.168.10.21/24",
+                            "default_gateway": "192.168.10.1"
+                        }
+                    ],
+                    "management_interface": "eth1",
+                    "provisioning": "kickstart"
+                },
+                "password": "c0ntrail123",
+                "ipmi_address": "",
+                "roles": [
+                         "contrail-controller",
+                         "contrail-analytics",
+                         "contrail-analyticsdb",
+                         "openstack",
+                         "contrail-compute" ]
+            }
+        ]
     }
