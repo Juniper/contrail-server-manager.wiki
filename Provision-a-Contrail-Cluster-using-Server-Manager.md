@@ -1,7 +1,7 @@
 # Introduction
 
 This document describes step by step instructions to provision contrail docker containers using server manager.
-This WIKI describes provisioning all roles in one or more target nodes using build 3040 contrail images/containers. The following steps are covered as part of the end-to-end deployment process. Some of the steps are needed to be done only once, some other steps would need to be repeated for every new provisioning and there are certain manual steps described below, which are primarily to work around issues present, which would be addressed either as part of bug fixes available in later builds or changes to the deployment process itself.
+This WIKI describes provisioning all roles in one or more target nodes using build 3053 contrail images/containers. The following steps are covered as part of the end-to-end deployment process. Some of the steps are needed to be done only once, some other steps would need to be repeated for every new provisioning and there are certain manual steps described below, which are primarily to work around issues present, which would be addressed either as part of bug fixes available in later builds or changes to the deployment process itself.
 
 1. Installing Server Manager
 2. Creating objects - clusters, servers, images, containers - in server manager database, using SM rest api calls.
