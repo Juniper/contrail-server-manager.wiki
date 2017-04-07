@@ -18,7 +18,8 @@ The following are things that needs to be done for provisioning the contrail-net
         ]
     }
 
-2. Add the container cloud image using the container-cloud json file
+2. Add the container cloud image using the container-cloud json file (This is needed only to bring up Openstack on a
+   separate cluster).
 
 # Contrail-cloud-docker tgz image json
 
@@ -46,19 +47,14 @@ The following are things that needs to be done for provisioning the contrail-net
                 "parameters": {
                     "provision": {
                         "contrail": {
-                            "kernel_upgrade": false,
-                            "database": {
-                                "minimum_diskGB": 32
-                            },
                             "config" : {
-                                "config_ip_list": ["<Control Data IP of Config Node>"],
-                                "manage_neutron" : false
+                                "config_ip_list": ["<Control Data IP of Config Node>"]
                             }
                         },
                         "openstack": {
                             "openstack_manage_amqp": true,
                              "keystone": {
-                                "admin_password": "<password-value>"
+                                "admin_password": "contrail123"
                              }
                         }
                     }
@@ -77,20 +73,15 @@ The following are things that needs to be done for provisioning the contrail-net
                 "id": "<ID>",
                 "parameters": {
                      "provision": {
-                        "containers": {
-                            "inventory": {
-                                "[all:vars]": {
-                                    "keystone_config": {
-                                        "ip": "<Keystone Ip>",
-                                        "admin_password": "contrail123",
-                                        "admin_tenant": "admin"
-                                    },
-                                    "global_config": {
-                                         "external_rabbitmq_servers": ["<Control data ip of Openstack Node>"]
-                                    },
-                                    "contrail_compute_mode": "bare_metal"
-                                }
-                            }
+                        "contrail_4": {
+                            "keystone_config": {
+                                "ip": "<Keystone Ip>",
+                                "admin_password": "contrail123",
+                                "admin_tenant": "admin"
+                            },
+                            "global_config": {
+                                 "external_rabbitmq_servers": ["<Control data ip of Openstack Node>"]
+                            },
                         },
                         "openstack": {
                             "external_openstack_ip": "Control data ip of Openstack Node"
