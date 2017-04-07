@@ -1,55 +1,37 @@
-The following JSON definitions are tested on build 3050. Replace the IP Addresses, interface names and password strings below according to your topology.
+The following JSON definitions are tested on build 3053. Replace the IP Addresses, interface names and password strings below according to your topology.
 
-The contents under the "inventory" section follows the JSON representation of [the contrail-ansible inventory here](https://github.com/Juniper/contrail-ansible/blob/master/playbooks/inventory/examples/multinode_inventory)
+The JSON schema for provisioning containers for contrail 4.0 has been revamped. The contents under the "contrail_4" section follows the JSON representation of [the contrail-ansible inventory here](https://github.com/Juniper/contrail-ansible/blob/master/playbooks/inventory/examples/multinode_inventory)
 
-Key-value pairs under the "[all:vars]" section are passed directly to the contrail-ansible playbook used to provision the containers and compute. The compute can be a container or a bare-metal compute based on the value of the "contrail_compute_mode" flag. 
+Key-value pairs under the "contrail_4" section are passed directly to the contrail-ansible playbook used to provision the containers and compute. Most of the required parameters that were given explicitly in prior builds are now derived automatically from the existing legacy JSON definitions. Use the "contrail_4" section to override the calculated values if required.
+
+The compute node can be a container or a bare-metal compute based on the value of the role - "contrail-compute" for bare-metal and "contrail-agent" for container. For 4.0, the default recommended and supported mode for the agent is as a bare-metal mode for 14.04 and as a container for ubuntu 16.04.
+
+For a comprehensive list of options available under the "contrail_4" section, refer [new-cluster.json](https://github.com/Juniper/contrail-server-manager/blob/master/src/client/new-cluster.json)  
 
 # Contrail (Container) Cluster JSON
 
     {
-        "cluster": [
-            {
-                "id": "<ID>",
-                "parameters": {
-                    "provision": {
-                        "containers": {
-                            "inventory": {
-                                "[all:vars]": {
-                                    "keystone_config": {
-                                        "ip": "<Control Data IP of Openstack Node>",
-                                        "admin_password": "<Password Value>",
-                                        "admin_tenant": "admin"
-                                    },
-                                    "global_config": {
-                                        "external_rabbitmq_servers": "['<Control Data IP of Openstack Node>']"
-                                    },
-                                    "contrail_compute_mode": "bare_metal"
-                                }
-                            }
-                        },
-                        "contrail": {
-                            "kernel_upgrade": false,
-                            "database": {
-                                "minimum_diskGB": 32
-                            },
-                            "config" : {
-                                "config_ip_list": ["<Control Data IP of Config Node>"],
-                                "manage_neutron" : false
-                            }
-                        },
-                        "openstack": {
-                            "openstack_manage_amqp": true,
-                            "keystone": {
-                                "admin_token": "<Password Value>",
-                                "admin_password": "<Password Value>"
-                             }
+    "cluster" : [
+        {
+            "id": "cluster1",
+            "parameters" : {
+                "domain": "sm-domain.com",                                                
+                "subnet_mask": "255.255.255.0",
+                "gateway": "192.168.1.1",
+                "provision": {
+                    "contrail": {
+                        "config": {
+                            "config_ip_list": ["192.168.10.21"]
                         }
+                    },
+                    "openstack":{
+                        "openstack_manage_amqp": true
                     }
                 }
             }
-        ]
+        }
+    ]
     }
-
 
 # Ubuntu 14.04 Image JSON
 
@@ -94,43 +76,55 @@ Key-value pairs under the "[all:vars]" section are passed directly to the contra
 * Role "contrail-compute" signfies provisioning a bare-metal compute on the host using Ansible scripts.
     
 
+    {
+    "server": [
         {
-        "server": [
-            {
-                "cluster_id": "<Cluster ID>",
-                "domain": "<Domain name>",
-                "id": "<HOSTNAME>",
-                "ipmi_address": "<IPMI Address>",
-                "ipmi_username": "ADMIN",
-                "ipmi_password": "ADMIN",
-                "contrail": {
-                    "control_data_interface": "<Control Data Intf NAME>"
-                },
-                "network": {
-                    "interfaces": [
-                        {
-                            "default_gateway": "<Default GW>",
-                            "ip_address": "IP/Mask",
-                            "dhcp": true,
-                            "mac_address": "<Management Intf MAC>",
-                            "name": "<Management Inft Name>"
-                        },
-                        {
-                            "default_gateway": "<Default GW>",
-                            "ip_address": "IP/Mask",
-                            "mac_address": "<Control Data Inft MAC>",
-                            "name": "<Control Data Intf NAME>"
+            "cluster_id": "cluster1",
+            "domain": "sm-domain.com",
+            "id": "server1",
+            "parameters" : {
+                "partition": "/dev/vda",
+                "provision": {
+                    "contrail": {
+                        "compute": {
+                            "dpdk": {
+                                "core_mask": "",
+                                "huge_pages": ""
+                            }
                         }
-                    ],
-                    "management_interface": "<Management Inft Name>",
-                    "provisioning": "kickstart"
-                },
-                "password": "<Password>",
-                "roles": [
-                    "openstack", "contrail-controller", "contrail-analytics", "contrail-analyticsdb", "contrail-compute"
-                ],
-                "parameters": {
+                    }
                 }
-            }
-        ]
+            },
+            "contrail": {
+                "control_data_interface": "eth2"
+            },
+            "network" : {
+                "interfaces": [
+                    {
+                        "name": "eth1",
+                        "dhcp": false,
+                        "mac_address": "52:54:00:00:01:21",
+                        "ip_address": "192.168.1.21/24",
+                        "default_gateway": "192.168.1.1"
+                    },
+                    {
+                        "name": "eth2",
+                        "mac_address": "52:54:00:00:10:21",
+                        "ip_address": "192.168.10.21/24",
+                        "default_gateway": "192.168.10.1"
+                    }
+                ],
+                "management_interface": "eth1",
+                "provisioning": "kickstart"
+            },
+            "password": "c0ntrail123",
+            "ipmi_address": "",
+            "roles": [
+                     "contrail-controller",
+                     "contrail-analytics",
+                     "contrail-analyticsdb",
+                     "openstack",
+                     "contrail-compute" ]
         }
+    ]
+    }
