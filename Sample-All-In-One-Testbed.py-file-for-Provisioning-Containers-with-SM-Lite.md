@@ -48,19 +48,7 @@
     }
 
     env.kernel_upgrade=False
-    env.container = {
-        'keystone_ip': "<Control Data IP Address of Openstack>",
-        'keystone_admin_password': "<Password value>"
-    }
-    cloud_orchestrator="openstack"
-    manage_neutron=False
     config_ip_list=['<Control Data IP Address of Controller>']
-    env.keystone = {
-        'ip': "<Control Data IP Address>",
-        'admin_password': "<Password value>"
-    }
-    external_rabbitmq_servers=['<Control Data IP Address of Openstack>']
-    contrail_compute_mode="bare_metal"
     env.openstack = {
         'manage_amqp': "true"
     }
