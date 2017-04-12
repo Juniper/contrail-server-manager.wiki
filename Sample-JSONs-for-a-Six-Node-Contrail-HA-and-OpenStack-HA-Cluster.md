@@ -69,10 +69,7 @@ The compute node can be a container or a bare-metal compute based on the value o
             "id": "contrail_4_0_0_3053",
             "path": "/sm-shared-folder/bin/contrail-cloud-docker_4.0.0.0-3053-mitaka.tgz",
             "type": "contrail-ubuntu-package",
-            "version": "4.0.0-3053",
-            "parameters": { 
-                "contrail-container-package": true
-            }                       
+            "version": "4.0.0-3053"                  
         }
     ]
     }
