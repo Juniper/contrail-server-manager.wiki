@@ -37,11 +37,11 @@ _-ni option is used in case of reprovision of existing cluster, or create a new 
 
 Option 1 - Using JSONS:
 
-**`/opt/contrail/contrail_server_manager/provision_containers.sh -cj <cluster json path> -sj <server json path> -ij <image json path>`**
+**`/opt/contrail/contrail_server_manager/provision_containers.sh -cj <cluster json path> -sj <server json path> -ij <image json path> --cluster-id <Cluster ID>`**
 
 Option 2: Using Testbed.py and Contrail-docker-cloud tgz
 
-**`/opt/contrail/contrail_server_manager/provision_containers.sh -t <testbed.py path> -c < contrail-cloud-docker tgz path>`**
+**`/opt/contrail/contrail_server_manager/provision_containers.sh -t <testbed.py path> -c < contrail-cloud-docker tgz path> --cluster-id <Cluster ID>`**
 
 NOTE: SMlite's provisioing logs can be seen at /var/log/contrail-server-manager/debug.log
 
