@@ -65,10 +65,7 @@ The compute node can be a container or a bare-metal compute based on the value o
                 "id": "<ID>",
                 "path": "< Path to contrail-cloud-docker tgz>",
                 "type": "contrail-ubuntu-package",
-                "version": "mainline",
-                "parameters": {
-                    "contrail-container-package": true
-                }
+                "version": "mainline"
             }
         ]
     }
