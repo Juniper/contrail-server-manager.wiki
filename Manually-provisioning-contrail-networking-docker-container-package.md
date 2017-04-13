@@ -17,6 +17,7 @@ Now docker load the images using the following command
     docker load -i /root/contrail-analyticsdb-u14.04-4.0.0.0-3056.tar.gz  
 
 Create the /etc/contrailctl directory and put create the following files
+
    /etc/contrailctl/controller.conf
    /etc/contrailctl/analytics.conf
    /etc/contrailctl/analyticsdb.conf
