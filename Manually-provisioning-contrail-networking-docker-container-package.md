@@ -18,9 +18,9 @@ Now docker load the images using the following command
 
 Create the /etc/contrailctl directory and put create the following files
 
-   /etc/contrailctl/controller.conf
-   /etc/contrailctl/analytics.conf
-   /etc/contrailctl/analyticsdb.conf
+    /etc/contrailctl/controller.conf
+    /etc/contrailctl/analytics.conf
+    /etc/contrailctl/analyticsdb.conf
 
 ## Controller.conf sample
 
