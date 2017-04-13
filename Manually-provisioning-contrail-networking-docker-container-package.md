@@ -12,5 +12,7 @@ The following are the steps to manually provision the contrail networking docker
 3. Now docker load the images using the following command
 
      docker load -i /root/contrail-controller-u14.04-4.0.0.0-3056.tar.gz
+
      docker load -i /root/contrail-analytics-u14.04-4.0.0.0-3056.tar.gz 
+
      docker load -i /root/contrail-analyticsdb-u14.04-4.0.0.0-3056.tar.gz  
