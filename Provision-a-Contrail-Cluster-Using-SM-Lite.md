@@ -12,7 +12,7 @@ testbed.py or the same sample JSONs used with regular Server Manager can be used
 The image details will come from the image JSON.
 
 Note:
-Before you install the SM lite package please ensure that the sources.list is empty and is not pointing to any external or local repos.
+**Before you install the SM lite package please ensure that the sources.list is empty and is not pointing to any external or local repos.**
 
 ## SM installer
 Use regular contrail-server-manager-installer debian package. 
