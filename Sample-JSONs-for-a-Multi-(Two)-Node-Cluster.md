@@ -73,7 +73,7 @@ The compute node can be a container or a bare-metal compute based on the value o
         {
             "cluster_id": "cluster1",
             "domain": "sm-domain.com",
-            "id": "server1",
+            "id": "<Hostname of contrail-container server>",
             "parameters" : {
                 "partition": "/dev/vda",
                 "provision": {
@@ -120,7 +120,7 @@ The compute node can be a container or a bare-metal compute based on the value o
         {
             "cluster_id": "cluster1",
             "domain": "sm-domain.com",
-            "id": "server2",
+            "id": "<Hostname of openstack server>",
             "parameters" : {
                 "partition": "/dev/vda",
                 "provision": {
