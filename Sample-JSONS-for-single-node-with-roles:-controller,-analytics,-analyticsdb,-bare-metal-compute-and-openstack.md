@@ -78,7 +78,7 @@ The compute node can be a container or a bare-metal compute based on the value o
             {
                 "cluster_id": "cluster1",
                 "domain": "sm-domain.com",
-                "id": "server1",
+                "id": "<Hostname of server>",
                 "parameters" : {
                     "partition": "/dev/vda",
                     "provision": {
