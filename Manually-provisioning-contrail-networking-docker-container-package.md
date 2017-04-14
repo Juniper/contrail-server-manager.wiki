@@ -81,6 +81,17 @@ Create the /etc/contrailctl directory and put create the following files
     7429bc460e75        c2361c35bb56        "/bin/sh -c /entrypoi"   55 seconds ago      Up 54 seconds                           
     contrail-analyticsdb
 
+## Making changes to the configuration when the docker containers are already running
+After making changes in the /etc/contrailctl/*.conf files
+
+    For contrail-controller container issue the command
+    /usr/bin/docker exec contrail-controller contrailctl config sync -c controller -F
+   
+    For contrail-analytics container issue the command
+    /usr/bin/docker exec contrail-analytics contrailctl config sync -c analytics -F 
+ 
+    For contrail-analyticsdb container issue the command
+    /usr/bin/docker exec contrail-analyticsdb contrailctl config sync -c analyticsdb -F 
  
 ## SECTION 2: Manual steps to provision vrouter in compute node
 
