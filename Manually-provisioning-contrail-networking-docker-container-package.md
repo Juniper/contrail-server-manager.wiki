@@ -129,6 +129,7 @@ After making changes in the /etc/contrailctl/*.conf files, issue the below comma
                          --keystone_admin_tenant_name admin
 
   3. Reboot the node
+    
     reboot
 
 ## SECTION 3: Manual steps to provision neutron-plugin in the Openstack node (where neutron-server is running)
