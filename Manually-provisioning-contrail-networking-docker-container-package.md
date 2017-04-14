@@ -92,7 +92,7 @@ The full analyticsdb.conf sample is here: [analyticsdb.conf full sample](https:/
     7429bc460e75        c2361c35bb56        "/bin/sh -c /entrypoi"   55 seconds ago      Up 54 seconds                           
     contrail-analyticsdb
 
-  7. Making changes to the configuration when the docker containers are already running
+## 7. Making changes to the configuration when the docker containers are already running
 After making changes in the /etc/contrailctl/*.conf files, issue the below command for the configuration changes to take effect
 
     if controller.conf file is modified, issue the command
