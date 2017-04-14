@@ -146,3 +146,8 @@ Configure the /etc/neutron/plugins/opencontrail/ContrailPlugin.ini (sample one b
     admin_user = admin
     admin_password = password
     admin_tenant_name = admin
+
+Restart the neutron-server
+
+    service neutron-server restart
+    
