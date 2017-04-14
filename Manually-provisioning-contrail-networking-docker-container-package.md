@@ -82,7 +82,7 @@ Create the /etc/contrailctl directory and put create the following files
     contrail-analyticsdb
 
 ## Making changes to the configuration when the docker containers are already running
-After making changes in the /etc/contrailctl/*.conf files
+After making changes in the /etc/contrailctl/*.conf files, issue the below command for the configuration changes to take effect
 
     For contrail-controller container issue the command
     /usr/bin/docker exec contrail-controller contrailctl config sync -c controller -F
