@@ -70,9 +70,13 @@ Create the /etc/contrailctl directory and put create the following files
     Issue the 'docker ps' command
 
     root@host05:/etc/contrailctl# docker ps
-CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS               NAMES
-f7cee96eb387        0a3a117841b6        "/bin/sh -c /entrypoi"   5 seconds ago       Up 4 seconds                            contrail-controller
-a71e918cf808        5fe9d6c6bc88        "/bin/sh -c /entrypoi"   45 seconds ago      Up 45 seconds                           contrail-analytics
-7429bc460e75        c2361c35bb56        "/bin/sh -c /entrypoi"   55 seconds ago      Up 54 seconds                           contrail-analyticsdb
+    CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS               
+    NAMES
+    f7cee96eb387        0a3a117841b6        "/bin/sh -c /entrypoi"   5 seconds ago       Up 4 seconds                            
+    contrail-controller
+    a71e918cf808        5fe9d6c6bc88        "/bin/sh -c /entrypoi"   45 seconds ago      Up 45 seconds                           
+    contrail-analytics
+    7429bc460e75        c2361c35bb56        "/bin/sh -c /entrypoi"   55 seconds ago      Up 54 seconds                           
+    contrail-analyticsdb
 
     
