@@ -82,10 +82,10 @@ Create the /etc/contrailctl directory and put create the following files
  
 ## Manual steps to provision vrouter in compute node
 
-   apt-get install contrail-vrouter-dkms
-   apt-get install contrail-vrouter-agent
-   apt-get install contrail-utils
-   apt-get install contrail-vrouter-common
-   apt-get install contrail-vrouter-init
-   apt-get install contrail-nodemgr
+    apt-get install contrail-vrouter-dkms
+    apt-get install contrail-vrouter-agent
+    apt-get install contrail-utils
+    apt-get install contrail-vrouter-common
+    apt-get install contrail-vrouter-init
+    apt-get install contrail-nodemgr
 
