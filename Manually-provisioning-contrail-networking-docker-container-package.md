@@ -1,4 +1,4 @@
-## SECTION 1 MANUALLY DEPLOYING THE CONTRAIL CONTAINERS
+## SECTION 1: MANUALLY DEPLOYING THE CONTRAIL CONTAINERS
 The following are the steps to manually provision the contrail networking docker container package
 
 Install the docker-engine package. You can follow the steps given in the following page.
@@ -81,7 +81,7 @@ Create the /etc/contrailctl directory and put create the following files
     contrail-analyticsdb
 
  
-## SECTION 2 Manual steps to provision vrouter in compute node
+## SECTION 2: Manual steps to provision vrouter in compute node
 
     apt-get install contrail-vrouter-dkms
     apt-get install contrail-vrouter-agent
@@ -90,6 +90,6 @@ Create the /etc/contrailctl directory and put create the following files
     apt-get install contrail-vrouter-init
     apt-get install contrail-nodemgr
 
-## SECTION 3 Manual steps to provision neutron-plugin in Openstack node
+## SECTION 3: Manual steps to provision neutron-plugin in Openstack node
 
     apt-get install neutron-plugin-contrail
