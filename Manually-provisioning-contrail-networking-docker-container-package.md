@@ -22,18 +22,10 @@ Create the /etc/contrailctl directory and put create the following files
     /etc/contrailctl/analytics.conf
     /etc/contrailctl/analyticsdb.conf
 
-## Controller.conf sample
+## controller.conf sample
 
     [GLOBAL]
-    enable_webui_service = True
-    analyticsdb_list = ['172.16.70.30']
-    config_ip = 172.16.70.30
-    external_rabbitmq_servers = ['172.16.70.30']
     cloud_orchestrator = openstack
-    compute_list = ['172.16.70.30']
-    enable_config_service = True
-    config_server_list = ['172.16.70.30']
-    enable_control_service = True
     controller_list = ['172.16.70.30']
     analytics_list = ['172.16.70.30']
     analytics_ip = 172.16.70.30
@@ -42,3 +34,27 @@ Create the /etc/contrailctl directory and put create the following files
     ip = 172.16.70.30
     admin_password = contrail123
 
+## analytics.conf sample
+
+[GLOBAL]
+cloud_orchestrator = openstack
+controller_list = ['172.16.70.30']
+analytics_list = ['172.16.70.30']
+analyticsdb_list = ['172.16.70.30']
+analytics_ip = 172.16.70.30
+controller_ip = 172.16.70.30
+[KEYSTONE]
+ip = 172.16.70.30
+admin_password = contrail123
+
+## analyticsdb.conf sample
+
+[GLOBAL]
+cloud_orchestrator = openstack
+controller_list = ['172.16.70.30']
+analyticsdb_list = ['172.16.70.30']
+analytics_list = ['172.16.70.30']
+controller_ip = 172.16.70.30
+[KEYSTONE]
+ip = 172.16.70.30
+admin_password = contrail123
