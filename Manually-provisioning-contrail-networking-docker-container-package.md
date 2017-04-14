@@ -94,6 +94,7 @@ After making changes in the /etc/contrailctl/*.conf files, issue the below comma
     /usr/bin/docker exec contrail-analyticsdb contrailctl config sync -c analyticsdb -F 
  
 ## SECTION 2: Manual steps to provision vrouter in compute node
+   The following packages needs to be installed first
 
     apt-get install contrail-vrouter-dkms
     apt-get install contrail-vrouter-agent
@@ -101,6 +102,20 @@ After making changes in the /etc/contrailctl/*.conf files, issue the below comma
     apt-get install contrail-vrouter-common
     apt-get install contrail-vrouter-init
     apt-get install contrail-nodemgr
+
+Run the following command to provision vrouter-kernel mode successfully
+    contrail-compute-setup --self_ip 5.5.5.1\
+                         --hypervisor libvirt\
+                         --cfgm_ip 2.2.2.1\
+                         --collectors 3.3.3.1 3.3.3.2 3.3.3.3\
+                         --control-nodes 4.4.4.1 4.4.4.2 4.4.4.3\
+                         --keystone_ip 1.1.1.1\
+                         --keystone_auth_protocol http\
+                         --keystone_auth_port 35357\
+                         --keystone_admin_user admin\
+                         --keystone_admin_password contrail123\
+                         --keystone_admin_tenant_name admin
+
 
 ## SECTION 3: Manual steps to provision neutron-plugin in Openstack node
 
