@@ -112,7 +112,7 @@ After making changes in the /etc/contrailctl/*.conf files, issue the below comma
     apt-get install contrail-vrouter-init
     apt-get install contrail-nodemgr
 
-2. Run the following command to provision vrouter-kernel mode successfully
+  2. Run the following command to provision vrouter-kernel mode successfully
 
     contrail-compute-setup --self_ip 5.5.5.1\
                          --hypervisor libvirt\
@@ -132,13 +132,13 @@ After making changes in the /etc/contrailctl/*.conf files, issue the below comma
 
     1. apt-get install neutron-plugin-contrail
 
-2. Point neutron to the contrail neutron plugin config
+  2. Point neutron to the contrail neutron plugin config
 
     sed -i 's/^NEUTRON_PLUGIN_CONFIG/#NEUTRON_PLUGIN_CONFIG/g' /etc/default/neutron-server
     echo 'NEUTRON_PLUGIN_CONFIG="/etc/neutron/plugins/opencontrail/ContrailPlugin.ini"' >> /etc/default/neutron-
     server
 
-3. Configure the /etc/neutron/plugins/opencontrail/ContrailPlugin.ini (sample one below)
+  3. Configure the /etc/neutron/plugins/opencontrail/ContrailPlugin.ini (sample one below)
 
     [APISERVER]
     api_server_ip = 192.168.1.16
