@@ -104,6 +104,7 @@ After making changes in the /etc/contrailctl/*.conf files, issue the below comma
     apt-get install contrail-nodemgr
 
 Run the following command to provision vrouter-kernel mode successfully
+
     contrail-compute-setup --self_ip 5.5.5.1\
                          --hypervisor libvirt\
                          --cfgm_ip 2.2.2.1\
