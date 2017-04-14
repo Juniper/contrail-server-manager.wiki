@@ -24,7 +24,7 @@ You need to be in the 'root' user mode to perform the steps given below
     docker load -i /root/contrail-analytics-u14.04-4.0.0.0-3056.tar.gz 
     docker load -i /root/contrail-analyticsdb-u14.04-4.0.0.0-3056.tar.gz  
 
-4. Create the /etc/contrailctl directory and and configure the following files
+  4. Create the /etc/contrailctl directory and and configure the following files
 
     /etc/contrailctl/controller.conf
     /etc/contrailctl/analytics.conf
