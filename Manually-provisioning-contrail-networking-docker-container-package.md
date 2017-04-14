@@ -104,7 +104,7 @@ After making changes in the /etc/contrailctl/*.conf files, issue the below comma
     if analyticsdb.conf file is modified, issue the command
     /usr/bin/docker exec contrail-analyticsdb contrailctl config sync -c analyticsdb -F 
  
-## SECTION 2: Manual steps to provision vrouter in compute node
+## SECTION 2: Manual steps to provision vrouter in the compute node
   1. The following packages needs to be installed first
 
     apt-get install contrail-vrouter-dkms
