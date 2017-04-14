@@ -152,10 +152,17 @@ createrepo /root/contrail-install-repo/<release-version>
 
 Note:
 Above repos needs to be hosted in an `HTTP Server` so the target nodes can access them  
+Refer to [Setup Http Server using nginx](https://wiki.archlinux.org/index.php/nginx) to setup an `HTTP Server`.
+Python provides a simple/quick means to create an `HTTP Server` which can be used if a few target nodes are involved
+```
+cd /root/contrail-install-repo/ && python -m SimpleHTTPServer 8090 &
+```
 
 ###### Repo Configuration at the Target Nodes
+**To Be Updated**  
 
 #### Contrail Tools  
+**To Be Updated**
 
 ## Provisioning  
 Please follow below documentation to provision Contrail components  
