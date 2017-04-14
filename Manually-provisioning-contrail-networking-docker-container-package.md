@@ -79,4 +79,5 @@ Create the /etc/contrailctl directory and put create the following files
     7429bc460e75        c2361c35bb56        "/bin/sh -c /entrypoi"   55 seconds ago      Up 54 seconds                           
     contrail-analyticsdb
 
-    
+ 
+## Manual steps to provision vrouter in compute node
