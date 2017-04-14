@@ -10,7 +10,7 @@ Get the controller, analytics and analyticsdb container packages by untarring th
     contrail-analytics-u14.04-4.0.0.0-3056.tar.gz 
     contrail-analyticsdb-u14.04-4.0.0.0-3056.tar.gz
 
-Now docker load the images using the following command
+## Load the docker image
     
     docker load -i /root/contrail-controller-u14.04-4.0.0.0-3056.tar.gz
     docker load -i /root/contrail-analytics-u14.04-4.0.0.0-3056.tar.gz 
@@ -58,3 +58,7 @@ Create the /etc/contrailctl directory and put create the following files
     [KEYSTONE]
     ip = 172.16.70.30
     admin_password = contrail123
+
+## Run the docker image
+    docker run --net=host --pid=host --cap-add=AUDIT_WRITE --privileged --env='CLOUD_ORCHESTRATOR=openstack' --
+    name=contrail-controller --volume=/etc/contrailctl:/etc/contrailctl -itd <docker_image_id>
