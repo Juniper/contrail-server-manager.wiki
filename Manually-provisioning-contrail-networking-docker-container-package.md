@@ -36,25 +36,25 @@ Create the /etc/contrailctl directory and put create the following files
 
 ## analytics.conf sample
 
-[GLOBAL]
-cloud_orchestrator = openstack
-controller_list = ['172.16.70.30']
-analytics_list = ['172.16.70.30']
-analyticsdb_list = ['172.16.70.30']
-analytics_ip = 172.16.70.30
-controller_ip = 172.16.70.30
-[KEYSTONE]
-ip = 172.16.70.30
-admin_password = contrail123
+    [GLOBAL]
+    cloud_orchestrator = openstack
+    controller_list = ['172.16.70.30']
+    analytics_list = ['172.16.70.30']
+    analyticsdb_list = ['172.16.70.30']
+    analytics_ip = 172.16.70.30
+    controller_ip = 172.16.70.30
+    [KEYSTONE]
+    ip = 172.16.70.30
+    admin_password = contrail123
 
 ## analyticsdb.conf sample
 
-[GLOBAL]
-cloud_orchestrator = openstack
-controller_list = ['172.16.70.30']
-analyticsdb_list = ['172.16.70.30']
-analytics_list = ['172.16.70.30']
-controller_ip = 172.16.70.30
-[KEYSTONE]
-ip = 172.16.70.30
-admin_password = contrail123
+    [GLOBAL]
+    cloud_orchestrator = openstack
+    controller_list = ['172.16.70.30']
+    analyticsdb_list = ['172.16.70.30']
+    analytics_list = ['172.16.70.30']
+    controller_ip = 172.16.70.30
+    [KEYSTONE]
+    ip = 172.16.70.30
+    admin_password = contrail123
