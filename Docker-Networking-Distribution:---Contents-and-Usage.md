@@ -24,7 +24,7 @@ Contrail's extension to neutron services
 Contrail Controller, Contrail Analytics, Contrail AnalyticsDB are distributed as docker containers while vRouter/Neutron-plugin are distributed as deb/rpm packages to facilitate easy integration with the Customer's existing orchestration setup.
  
 ## Distribution  
-Docker Containers, Packages and tools required to provision a Contrail Networking solution is provided as a compressed tarfile named  
+Docker Containers, Packages and tools required to provision the Contrail Networking solution is provided as a compressed tarfile named  
 ```
 contrail-networking-docker_<release-version>.tgz 
 where   
@@ -44,10 +44,25 @@ contrail-networking-docker_\<release-version\>.tgz inturn contains below listed 
 
 ## Contents Explained
 #### contrail-docker-images_\<release-version\>.tgz
+Contains Docker containers for each Contrail Component. These Docker containers are preinstalled with required Contrail packages.  
 
 #### contrail-vrouter-packages_\<release-version\>.tgz
+Contains Contrail packages (deb/rpm) required for installing `Contrail vRouter`.  
+
 #### contrail-neutron-plugin-packages_\<release-version\>.tgz
-#### contrail-networking-tools_\<release-version\>.tgz
+Contains Contrail packages (deb/rpm) required for installing `Contrail Neutron plugin` in an existing neutron server  
+
+#### contrail-networking-tools_\<release-version\>.tgz  
+Contains Ansible scripts and other tools required for provisioning Contrail Components   
+
 #### contrail-networking-thirdparty_\<release-version\>.tgz
-#### contrail-networking-dependents_\<release-version\>.tgz
-#### contrail-openstack-networking-extras_\<release-version\>.tgz
+Contains Contrail built third party packages which are usually not available in the Upstream deb/rpm repos. These includes Contrail patched upstream packages as well. 
+
+#### contrail-networking-dependents_\<release-version\>.tgz  
+Contains deb/rpm upstream packages required to satisfy package decencies of Contrail packages its dependent packages.  
+
+#### contrail-openstack-networking-extras_\<release-version\>.tgz  
+Contains deb/rpm from Openstack packages which are required for Contrail installation. 
+Note:  
+In a typical Networking Only solution these packages are provided by Customer and hence its optional.
+Packages provided in this tarfile could be used as a reference.
