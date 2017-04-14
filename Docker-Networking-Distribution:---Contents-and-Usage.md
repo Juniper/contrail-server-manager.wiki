@@ -1,3 +1,16 @@
+### Table of Contents  
+
+1. [Contrail Networking](https://github.com/Juniper/contrail-server-manager/wiki/Docker-Networking-Distribution%3A---Contents-and-Usage/_edit#contrail-networking)  
+2. [Contrail Components](https://github.com/Juniper/contrail-server-manager/wiki/Docker-Networking-Distribution%3A---Contents-and-Usage/_edit#contrail-components)
+3. [Distribution](https://github.com/Juniper/contrail-server-manager/wiki/Docker-Networking-Distribution%3A---Contents-and-Usage/_edit#distribution)
+4. [Contents](https://github.com/Juniper/contrail-server-manager/wiki/Docker-Networking-Distribution%3A---Contents-and-Usage/_edit#contents)
+5. [Contents Explained](https://github.com/Juniper/contrail-server-manager/wiki/Docker-Networking-Distribution%3A---Contents-and-Usage/_edit#contents-explained)
+6. [Setup Environment](https://github.com/Juniper/contrail-server-manager/wiki/Docker-Networking-Distribution%3A---Contents-and-Usage/_edit#usage)  
+[  6.1 > Docker Containers](https://github.com/Juniper/contrail-server-manager/wiki/Docker-Networking-Distribution%3A---Contents-and-Usage/_edit#docker-containers)  
+[  6.2 > Package Repo](https://github.com/Juniper/contrail-server-manager/wiki/Docker-Networking-Distribution%3A---Contents-and-Usage/_edit#package-repo)  
+[  6.3 > Contrail Tools](https://github.com/Juniper/contrail-server-manager/wiki/Docker-Networking-Distribution%3A---Contents-and-Usage/_edit#contrail-tools)    
+
+
 # Contrail Networking:  
 Contrail Networking solution provides all Contrail components excluding orchestrator related enhancements. Customers can use their preferred Orchestrator like Openstack etc to use with Contrail. 
 
@@ -67,15 +80,50 @@ Note:
 In a typical Networking Only solution these packages are provided by Customer and hence its optional.
 Packages provided in this tarfile could be used as a reference.
 
-## Usage
+## Setup Environment
 This section explains about the necessary environment required for provisioning Contrail components.  
-1. Docker Containers
-Contrail Controller, Contrail Analytics, Contrail AnalyticsDB are provided as Docker containers. These Docker Containers are preinstalled with necessary deb/rpm packages and can be started using docker commands. 
-As specified in [Contents Explained] (## Contents Explained)
-[Link-name2](#Header2)
+#### Docker Containers  
 
-2. Contrail Ansible scripts
-3. Docker Containers  
+Contrail Controller, Contrail Analytics, Contrail AnalyticsDB are provided as Docker containers images. These Docker Containers images are preinstalled with necessary deb/rpm packages and can be started using docker commands. 
+Copy below tarfile to the target node and provision as explained in the [Provisioning Section](https://github.com/Juniper/contrail-server-manager/wiki/Docker-Networking-Distribution%3A---Contents-and-Usage/_edit#provisioning)  
+```
+contrail-docker-images_<release-version>.tgz
+```
 
+#### Package Repo  
+Contrail vRouter gets installed in the node where `nova-compute` runs and Contrail Neutron Plugin gets installed in the Openstack Node.   
+Since Contrail Networking assumes using Customer provided Orchestrator, these two components would needs to installed in the pre provisioned `nova-compute` node and `Openstack` node.  
+
+To Install these two components (Contrail vRouter, Contrail Neutron Plugin), A package repo needs to be setup below given list of tarfiles. This package repo can be placed in one of the lab server and the target nodes can have the reference to this repo so the packages can be automatically downloaded during installation.
+
+```
+contrail-vrouter-packages_<release-version>.tgz
+contrail-neutron-plugin-packages_<release-version>.tgz
+contrail-networking-thirdparty_<release-version>.tgz
+contrail-networking-dependents_<release-version>.tgz
+```
+
+##### Steps
+###### Repo Creation
+1. Untar all four tarfiles into a directory say /root/contrail-install-repo
+2. For Debian packages: Using tools like [reprepro](http://manpages.ubuntu.com/manpages/trusty/man1/reprepro.1.html) or [dpkg-scanpackages](http://manpages.ubuntu.com/manpages/trusty/man1/dpkg-scanpackages.1.html) create the directory /root/contrail-install-repo as a debian repo.
+
+```
+Example:
+cd /root/contrail-install-repo && reprepro includedeb contrail *.deb 
+-or-
+cd /root/contrail-install-repo && dpkg-scanpackages . /dev/null | gzip -9c > Packages.gz
+```
+
+3. For RPM packages: Using createrepo tool, covert the directory /root/contrail-install-repo as an yum repo
+```
+createrepo /root/contrail-install-repo/
+``` 
+
+###### Repo Configuration at the Target Nodes
+
+#### Contrail Tools  
+
+## Provisioning  
 Please follow below documentation to provision Contrail components  
 [Provision Contrail Components Manually](https://github.com/Juniper/contrail-server-manager/wiki/Manually-provisioning-contrail-networking-docker-container-package)
