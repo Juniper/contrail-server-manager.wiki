@@ -13,7 +13,7 @@ The image details will come from the image JSON.
 
 Note:
 
-**Before you install the SM lite package please ensure that the sources.list is empty and is not pointing to any external or local repos.**
+**Before you install the SM lite package please ensure that the sources.list is empty and present and /etc/apt/sources.list.d/ is not pointing to any external or local repos.**
 
 **As of now, SM lite install is only supported on Ubuntu 14.04.5**
 
