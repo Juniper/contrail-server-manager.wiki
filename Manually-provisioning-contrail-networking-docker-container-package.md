@@ -92,11 +92,8 @@ After making changes in the /etc/contrailctl/*.conf files, issue the below comma
  
     For contrail-analyticsdb container issue the command
     /usr/bin/docker exec contrail-analyticsdb contrailctl config sync -c analyticsdb -F 
-
-## SECTION 2: Manual steps to provision nova-compute in compute node
-   Please follow the steps under 'Section 4' here: [Manual provision of nova-compute node](https://github.com/Juniper/contrail-ansible/wiki/Provision-contrail-with-existing-open-stack-using-ansible,fab,manual-steps)
  
-## SECTION 3: Manual steps to provision vrouter in compute node
+## SECTION 2: Manual steps to provision vrouter in compute node
    The following packages needs to be installed first
 
     apt-get install contrail-vrouter-dkms
@@ -122,7 +119,7 @@ Run the following command to provision vrouter-kernel mode successfully
 
     reboot the node
 
-## SECTION 4: Manual steps to provision neutron-plugin in the Openstack node (where neutron-server is running)
+## SECTION 3: Manual steps to provision neutron-plugin in the Openstack node (where neutron-server is running)
 
     apt-get install neutron-plugin-contrail
 
