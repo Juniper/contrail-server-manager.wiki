@@ -92,8 +92,12 @@ After making changes in the /etc/contrailctl/*.conf files, issue the below comma
  
     For contrail-analyticsdb container issue the command
     /usr/bin/docker exec contrail-analyticsdb contrailctl config sync -c analyticsdb -F 
+
+## SECTION 2: Manual steps to provision nova-compute in compute node
+   Please follow the steps under 'Section 4' here
+
  
-## SECTION 2: Manual steps to provision vrouter in compute node
+## SECTION 3: Manual steps to provision vrouter in compute node
    The following packages needs to be installed first
 
     apt-get install contrail-vrouter-dkms
