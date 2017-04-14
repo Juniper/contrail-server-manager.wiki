@@ -18,7 +18,7 @@ You need to be in the 'root' user mode to perform the steps given below
     contrail-analytics-u14.04-4.0.0.0-3056.tar.gz 
     contrail-analyticsdb-u14.04-4.0.0.0-3056.tar.gz
 
-3. Load the docker image
+ 3. Load the docker image
     
     docker load -i /root/contrail-controller-u14.04-4.0.0.0-3056.tar.gz
     docker load -i /root/contrail-analytics-u14.04-4.0.0.0-3056.tar.gz 
