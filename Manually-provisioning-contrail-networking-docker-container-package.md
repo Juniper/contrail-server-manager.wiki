@@ -1,5 +1,6 @@
 ## SECTION 1: MANUALLY DEPLOYING THE CONTRAIL CONTAINERS
 The following are the steps to manually provision the contrail networking docker container package
+You need to be in the 'root' user mode to perform the steps given below
 
 ## Install the docker engine package
  1. Install the docker-engine package. You can follow the steps given in the following page.
