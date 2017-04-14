@@ -103,35 +103,55 @@ Copy below tarfile to the target node and provision as explained in the [Provisi
 contrail-docker-images_<release-version>.tgz
 ```
 
-#### Package Repo  
-Contrail vRouter gets installed in the node where `nova-compute` runs and Contrail Neutron Plugin gets installed in the Openstack Node.   
-Since Contrail Networking assumes using Customer provided Orchestrator, these two components would needs to installed in the pre provisioned `nova-compute` node and `Openstack` node.  
+#### Package Repo    
+Since Contrail Networking assumes using Customer provided Orchestrator, Contrail vRouter has to be installed on the pre provisioned `Compute Node` node where nova-compute runs while Contrail Neutron Plugin gets installed in the `Controller Node` where Neutron server runs.  
 
-To Install these two components (Contrail vRouter, Contrail Neutron Plugin), A package repo needs to be setup below given list of tarfiles. This package repo can be placed in one of the lab server and the target nodes can have the reference to this repo so the packages can be automatically downloaded during installation.
+To Install these two components (`Contrail vRouter`, `Contrail Neutron Plugin`), A package repo needs to be setup with below given list of tarfiles. This package repo can be placed in one of the lab server and the target nodes can have the reference to this repo so the packages can be automatically downloaded during installation.
 
 ```
+Ubuntu:
 contrail-vrouter-packages_<release-version>.tgz
 contrail-neutron-plugin-packages_<release-version>.tgz
 contrail-networking-thirdparty_<release-version>.tgz
 contrail-networking-dependents_<release-version>.tgz
 ```
 
+```
+Redhat:
+contrail-vrouter-packages_<release-version>.tgz
+contrail-neutron-plugin-packages_<release-version>.tgz
+contrail-networking-thirdparty_<release-version>.tgz
+
+Note:  
+contrail-networking-dependents_<release-version>.tgz is not distributed by Contrail.  
+User have to register each target nodes to Redhat Portal subscription and enable below listed Redhat Repos.
+* rhel-7-server-rpms
+* rhel-7-server-extras-rpms
+* rhel-7-server-openstack-<rhosp-release-version>-rpms
+```
+where `rhosp-release-version` specifies the Redhat Openstack Platform Version.  
+For instance, Repo name for RHOSP10 is `rhel-7-server-openstack-10-rpms`  
+Also refer to [Subscribe a system to the Redhat Customer Portal](https://access.redhat.com/solutions/253273) for further help on registering target nodes with Redhat subscription.  
+
 ##### Steps
 ###### Repo Creation
-1. Untar all four tarfiles into a directory say /root/contrail-install-repo
-2. For Debian packages: Using tools like [reprepro](http://manpages.ubuntu.com/manpages/trusty/man1/reprepro.1.html) or [dpkg-scanpackages](http://manpages.ubuntu.com/manpages/trusty/man1/dpkg-scanpackages.1.html) create the directory /root/contrail-install-repo as a debian repo.
+1. Untar all four tarfiles into a directory say /root/contrail-install-repo/\<release-version\>/
+2. For Debian packages: Using tools like [reprepro](http://manpages.ubuntu.com/manpages/trusty/man1/reprepro.1.html) or [dpkg-scanpackages](http://manpages.ubuntu.com/manpages/trusty/man1/dpkg-scanpackages.1.html) create the directory /root/contrail-install-repo/\<release-version\> as a debian repo.
 
 ```
 Example:
-cd /root/contrail-install-repo && reprepro includedeb contrail /root/contrail-install-repo/*.deb 
+cd /root/contrail-install-repo && reprepro includedeb contrail /root/contrail-install-repo/<release-version>/*.deb 
 -or-
 cd /root/contrail-install-repo && dpkg-scanpackages . /dev/null | gzip -9c > Packages.gz
 ```
 
-3. For RPM packages: Using createrepo tool, covert the directory /root/contrail-install-repo as an yum repo
+3. For RPM packages: Using createrepo tool, covert the directory /root/contrail-install-repo/\<release-version\> as an yum repo
 ```
-createrepo /root/contrail-install-repo/
+createrepo /root/contrail-install-repo/<release-version>
 ``` 
+
+Note:
+Above repos needs to be hosted in an `HTTP Server` so the target nodes can access them  
 
 ###### Repo Configuration at the Target Nodes
 
