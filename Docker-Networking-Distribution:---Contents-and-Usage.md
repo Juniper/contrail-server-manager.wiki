@@ -46,7 +46,10 @@ where
 ```
 
 ## Contents
-contrail-networking-docker_\<release-version\>.tgz inturn contains below listed tarfiles which contains the actual packages and sripts.
+
+contrail-networking-docker_\<release-version\>.tgz inturn contains below listed tarfiles which contains the actual packages and scripts.
+
+##### Ubuntu Platform
 1. contrail-docker-images_\<release-version\>.tgz
 2. contrail-vrouter-packages_\<release-version\>.tgz
 3. contrail-neutron-plugin-packages_\<release-version\>.tgz
@@ -54,6 +57,16 @@ contrail-networking-docker_\<release-version\>.tgz inturn contains below listed 
 5. contrail-networking-thirdparty_\<release-version\>.tgz
 6. contrail-networking-dependents_\<release-version\>.tgz
 7. contrail-openstack-networking-extras_\<release-version\>.tgz
+
+##### Redhat Platform
+1. contrail-docker-images_\<release-version\>.tgz
+2. contrail-vrouter-packages_\<release-version\>.tgz
+3. contrail-neutron-plugin-packages_\<release-version\>.tgz
+4. contrail-networking-tools_\<release-version\>.tgz
+5. contrail-networking-thirdparty_\<release-version\>.tgz
+6. contrail-openstack-networking-extras_\<release-version\>.tgz
+
+Note: For Redhat platform, contrail-networking-dependents is not packaged as the upstream Redhat packages are distributed through Redhat Portal subscription.
 
 ## Contents Explained
 #### contrail-docker-images_\<release-version\>.tgz
@@ -110,7 +123,7 @@ contrail-networking-dependents_<release-version>.tgz
 
 ```
 Example:
-cd /root/contrail-install-repo && reprepro includedeb contrail *.deb 
+cd /root/contrail-install-repo && reprepro includedeb contrail /root/contrail-install-repo/*.deb 
 -or-
 cd /root/contrail-install-repo && dpkg-scanpackages . /dev/null | gzip -9c > Packages.gz
 ```
