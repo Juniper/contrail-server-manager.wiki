@@ -94,8 +94,7 @@ After making changes in the /etc/contrailctl/*.conf files, issue the below comma
     /usr/bin/docker exec contrail-analyticsdb contrailctl config sync -c analyticsdb -F 
 
 ## SECTION 2: Manual steps to provision nova-compute in compute node
-   Please follow the steps under 'Section 4' here
-
+   Please follow the steps under 'Section 4' here: [Manual provision of nova-compute node](https://github.com/Juniper/contrail-ansible/wiki/Provision-contrail-with-existing-open-stack-using-ansible,fab,manual-steps)
  
 ## SECTION 3: Manual steps to provision vrouter in compute node
    The following packages needs to be installed first
