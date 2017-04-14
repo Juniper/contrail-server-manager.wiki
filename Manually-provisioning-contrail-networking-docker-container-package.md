@@ -93,13 +93,13 @@ The full analyticsdb.conf sample is here: [analyticsdb.conf full sample](https:/
 ## 7. Making changes to the configuration when the docker containers are already running
 After making changes in the /etc/contrailctl/*.conf files, issue the below command for the configuration changes to take effect
 
-    For contrail-controller container issue the command
+    if controller.conf file is modified, issue the command
     /usr/bin/docker exec contrail-controller contrailctl config sync -c controller -F
    
-    For contrail-analytics container issue the command
+    if analytics.conf file is modified, issue the command
     /usr/bin/docker exec contrail-analytics contrailctl config sync -c analytics -F 
  
-    For contrail-analyticsdb container issue the command
+    if analyticsdb.conf file is modified, issue the command
     /usr/bin/docker exec contrail-analyticsdb contrailctl config sync -c analyticsdb -F 
  
 ## SECTION 2: Manual steps to provision vrouter in compute node
