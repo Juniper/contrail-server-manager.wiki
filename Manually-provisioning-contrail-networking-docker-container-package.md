@@ -89,3 +89,6 @@ Create the /etc/contrailctl directory and put create the following files
     apt-get install contrail-vrouter-init
     apt-get install contrail-nodemgr
 
+## Manual steps to provision neutron-plugin in Openstack node
+
+    apt-get install neutron-plugin-contrail
