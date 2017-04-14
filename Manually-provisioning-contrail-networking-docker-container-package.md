@@ -6,7 +6,7 @@ The following are the steps to manually provision the contrail networking docker
 
     https://docs.docker.com/engine/installation/linux/ubuntu/#install-using-the-repository
 
- 2. Get the controller, analytics and analyticsdb container packages by untar'ing the 
+  2. Get the controller, analytics and analyticsdb container packages by untar'ing the 
     contrail-networking-docker_4.0.0.0-3056.tgz
 
     tar -xzvf contrail-networking-docker_4.0.0.0-3056.tgz
