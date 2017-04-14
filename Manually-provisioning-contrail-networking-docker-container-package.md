@@ -126,6 +126,12 @@ Run the following command to provision vrouter-kernel mode successfully
 
     apt-get install neutron-plugin-contrail
 
+Point neutron to the contrail neutron plugin config
+
+    sed -i 's/^NEUTRON_PLUGIN_CONFIG/#NEUTRON_PLUGIN_CONFIG/g' /etc/default/neutron-server
+    echo 'NEUTRON_PLUGIN_CONFIG="/etc/neutron/plugins/opencontrail/ContrailPlugin.ini"' >> /etc/default/neutron-
+    server
+
 Configure the /etc/neutron/plugins/opencontrail/ContrailPlugin.ini (sample one below)
 
     [APISERVER]
