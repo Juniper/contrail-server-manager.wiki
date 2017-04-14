@@ -122,7 +122,7 @@ Run the following command to provision vrouter-kernel mode successfully
 
     reboot the node
 
-## SECTION 3: Manual steps to provision neutron-plugin in the Openstack node (where neutron-server is running)
+## SECTION 4: Manual steps to provision neutron-plugin in the Openstack node (where neutron-server is running)
 
     apt-get install neutron-plugin-contrail
 
