@@ -66,3 +66,16 @@ Contains deb/rpm from Openstack packages which are required for Contrail install
 Note:  
 In a typical Networking Only solution these packages are provided by Customer and hence its optional.
 Packages provided in this tarfile could be used as a reference.
+
+## Usage
+This section explains about the necessary environment required for provisioning Contrail components.  
+1. Docker Containers
+Contrail Controller, Contrail Analytics, Contrail AnalyticsDB are provided as Docker containers. These Docker Containers are preinstalled with necessary deb/rpm packages and can be started using docker commands. 
+As specified in [Contents Explained] (## Contents Explained)
+[Link-name2](#Header2)
+
+2. Contrail Ansible scripts
+3. Docker Containers  
+
+Please follow below documentation to provision Contrail components  
+[Provision Contrail Components Manually](https://github.com/Juniper/contrail-server-manager/wiki/Manually-provisioning-contrail-networking-docker-container-package)
