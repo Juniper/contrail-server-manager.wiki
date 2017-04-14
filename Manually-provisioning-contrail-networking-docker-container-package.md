@@ -159,7 +159,7 @@ After making changes in the /etc/contrailctl/*.conf files, issue the below comma
     admin_password = password
     admin_tenant_name = admin
 
-3. Restart the neutron-server
+  3. Restart the neutron-server
 
     service neutron-server restart
     
