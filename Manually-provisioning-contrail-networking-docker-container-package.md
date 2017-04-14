@@ -40,8 +40,7 @@ Create the /etc/contrailctl directory and and configure the following files
     ip = 172.16.70.30
     admin_password = contrail123
 
-The full controller.confile is here: [controller.conf full sample]
-(https://github.com/Juniper/contrail-docker/blob/master/tools/python-contrailctl/examples/configs/controller.conf)
+The full controller.confile is here: [controller.conf full sample](https://github.com/Juniper/contrail-docker/blob/master/tools/python-contrailctl/examples/configs/controller.conf)
 
 ## analytics.conf sample
 
