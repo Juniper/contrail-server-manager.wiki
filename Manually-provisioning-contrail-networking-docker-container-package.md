@@ -10,7 +10,7 @@ Get the controller, analytics and analyticsdb container packages by untar'ing th
 
     tar -xzvf contrail-networking-docker_4.0.0.0-3056.tgz
    
-     You will get the below files after untar'ing
+    You will get the below files after untar'ing
 
     contrail-controller-u14.04-4.0.0.0-3056.tar.gz 
     contrail-analytics-u14.04-4.0.0.0-3056.tar.gz 
@@ -39,6 +39,9 @@ Create the /etc/contrailctl directory and and configure the following files
     [KEYSTONE]
     ip = 172.16.70.30
     admin_password = contrail123
+
+The full controller.confile is here: [controller.conf full sample]
+(https://github.com/Juniper/contrail-docker/blob/master/tools/python-contrailctl/examples/configs/controller.conf)
 
 ## analytics.conf sample
 
