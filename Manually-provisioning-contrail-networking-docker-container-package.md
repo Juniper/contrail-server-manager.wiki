@@ -6,7 +6,11 @@ Install the docker-engine package. You can follow the steps given in the followi
 
     https://docs.docker.com/engine/installation/linux/ubuntu/#install-using-the-repository
 
-Get the controller, analytics and analyticsdb container packages by untarring the contrail-networking-docker_4.0.0.0-3056.tgz
+Get the controller, analytics and analyticsdb container packages by untar'ing the contrail-networking-docker_4.0.0.0-3056.tgz
+
+    tar -xzvf contrail-networking-docker_4.0.0.0-3056.tgz
+   
+     You will get the below files after untar'ing
 
     contrail-controller-u14.04-4.0.0.0-3056.tar.gz 
     contrail-analytics-u14.04-4.0.0.0-3056.tar.gz 
