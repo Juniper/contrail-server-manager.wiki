@@ -68,6 +68,7 @@ Create the /etc/contrailctl directory and put create the following files
 
 ## Check if the containers are running
     Issue the 'docker ps' command
+
     root@host05:/etc/contrailctl# docker ps
 CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS               NAMES
 f7cee96eb387        0a3a117841b6        "/bin/sh -c /entrypoi"   5 seconds ago       Up 4 seconds                            contrail-controller
