@@ -117,6 +117,7 @@ Run the following command to provision vrouter-kernel mode successfully
                          --keystone_admin_password contrail123\
                          --keystone_admin_tenant_name admin
 
+    reboot the node
 
 ## SECTION 3: Manual steps to provision neutron-plugin in Openstack node
 
