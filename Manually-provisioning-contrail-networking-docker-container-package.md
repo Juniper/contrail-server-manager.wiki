@@ -6,7 +6,7 @@ The following are the steps to manually provision the contrail networking docker
 
     https://docs.docker.com/engine/installation/linux/ubuntu/#install-using-the-repository
 
-Get the controller, analytics and analyticsdb container packages by untar'ing the contrail-networking-docker_4.0.0.0-3056.tgz
+2. Get the controller, analytics and analyticsdb container packages by untar'ing the contrail-networking-docker_4.0.0.0-3056.tgz
 
     tar -xzvf contrail-networking-docker_4.0.0.0-3056.tgz
    
@@ -16,13 +16,13 @@ Get the controller, analytics and analyticsdb container packages by untar'ing th
     contrail-analytics-u14.04-4.0.0.0-3056.tar.gz 
     contrail-analyticsdb-u14.04-4.0.0.0-3056.tar.gz
 
-## Load the docker image
+## 3. Load the docker image
     
     docker load -i /root/contrail-controller-u14.04-4.0.0.0-3056.tar.gz
     docker load -i /root/contrail-analytics-u14.04-4.0.0.0-3056.tar.gz 
     docker load -i /root/contrail-analyticsdb-u14.04-4.0.0.0-3056.tar.gz  
 
-Create the /etc/contrailctl directory and and configure the following files
+4. Create the /etc/contrailctl directory and and configure the following files
 
     /etc/contrailctl/controller.conf
     /etc/contrailctl/analytics.conf
@@ -70,14 +70,14 @@ The full analytics.conf sample is here: [analytics.conf full sample](https://git
 
 The full analyticsdb.conf sample is here: [analyticsdb.conf full sample](https://github.com/Juniper/contrail-docker/blob/master/tools/python-contrailctl/examples/configs/analyticsdb.conf)
 
-## Run the docker image
+## 5. Run the docker image
     docker run --net=host --pid=host --cap-add=AUDIT_WRITE --privileged --env='CLOUD_ORCHESTRATOR=openstack' name=contrail-controller --volume=/etc/contrailctl:/etc/contrailctl -itd <docker_image_id>
 
     docker run --net=host --cap-add=AUDIT_WRITE --privileged --env='CLOUD_ORCHESTRATOR=openstack' --name=contrail-analytics --volume=/etc/contrailctl:/etc/contrailctl -itd <docker_image_id>
 
     docker run --net=host --cap-add=AUDIT_WRITE --privileged --env='CLOUD_ORCHESTRATOR=openstack' --name=contrail-analyticsdb --volume=/etc/contrailctl:/etc/contrailctl -itd <docker_image_id>
 
-## Check if the containers are running
+## 6. Check if the containers are running
     Issue the 'docker ps' command
 
     root@host05:/etc/contrailctl# docker ps
@@ -90,7 +90,7 @@ The full analyticsdb.conf sample is here: [analyticsdb.conf full sample](https:/
     7429bc460e75        c2361c35bb56        "/bin/sh -c /entrypoi"   55 seconds ago      Up 54 seconds                           
     contrail-analyticsdb
 
-## Making changes to the configuration when the docker containers are already running
+## 7.0 Making changes to the configuration when the docker containers are already running
 After making changes in the /etc/contrailctl/*.conf files, issue the below command for the configuration changes to take effect
 
     For contrail-controller container issue the command
