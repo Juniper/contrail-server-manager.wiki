@@ -90,7 +90,7 @@ The full analyticsdb.conf sample is here: [analyticsdb.conf full sample](https:/
     7429bc460e75        c2361c35bb56        "/bin/sh -c /entrypoi"   55 seconds ago      Up 54 seconds                           
     contrail-analyticsdb
 
-## 7.0 Making changes to the configuration when the docker containers are already running
+## 7. Making changes to the configuration when the docker containers are already running
 After making changes in the /etc/contrailctl/*.conf files, issue the below command for the configuration changes to take effect
 
     For contrail-controller container issue the command
@@ -103,7 +103,7 @@ After making changes in the /etc/contrailctl/*.conf files, issue the below comma
     /usr/bin/docker exec contrail-analyticsdb contrailctl config sync -c analyticsdb -F 
  
 ## SECTION 2: Manual steps to provision vrouter in compute node
-   The following packages needs to be installed first
+  1. The following packages needs to be installed first
 
     apt-get install contrail-vrouter-dkms
     apt-get install contrail-vrouter-agent
@@ -112,7 +112,7 @@ After making changes in the /etc/contrailctl/*.conf files, issue the below comma
     apt-get install contrail-vrouter-init
     apt-get install contrail-nodemgr
 
-Run the following command to provision vrouter-kernel mode successfully
+2. Run the following command to provision vrouter-kernel mode successfully
 
     contrail-compute-setup --self_ip 5.5.5.1\
                          --hypervisor libvirt\
@@ -130,15 +130,15 @@ Run the following command to provision vrouter-kernel mode successfully
 
 ## SECTION 3: Manual steps to provision neutron-plugin in the Openstack node (where neutron-server is running)
 
-    apt-get install neutron-plugin-contrail
+    1. apt-get install neutron-plugin-contrail
 
-Point neutron to the contrail neutron plugin config
+2. Point neutron to the contrail neutron plugin config
 
     sed -i 's/^NEUTRON_PLUGIN_CONFIG/#NEUTRON_PLUGIN_CONFIG/g' /etc/default/neutron-server
     echo 'NEUTRON_PLUGIN_CONFIG="/etc/neutron/plugins/opencontrail/ContrailPlugin.ini"' >> /etc/default/neutron-
     server
 
-Configure the /etc/neutron/plugins/opencontrail/ContrailPlugin.ini (sample one below)
+3. Configure the /etc/neutron/plugins/opencontrail/ContrailPlugin.ini (sample one below)
 
     [APISERVER]
     api_server_ip = 192.168.1.16
@@ -159,7 +159,7 @@ Configure the /etc/neutron/plugins/opencontrail/ContrailPlugin.ini (sample one b
     admin_password = password
     admin_tenant_name = admin
 
-Restart the neutron-server
+3. Restart the neutron-server
 
     service neutron-server restart
     
