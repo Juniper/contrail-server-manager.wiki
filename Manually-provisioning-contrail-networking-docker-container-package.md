@@ -114,7 +114,7 @@ After making changes in the /etc/contrailctl/*.conf files, issue the below comma
     apt-get install contrail-vrouter-init
     apt-get install contrail-nodemgr
 
-  2. Run the following 'contrail-compute-setup' command as given in the link to provision vrouter-kernel mode successfully: [contrail-compute-setup command](https://github.com/Juniper/contrail-controller/tree/master/src/vnsw/provisioning)
+  2. Run the 'contrail-compute-setup' command as given in the link to provision vrouter-kernel mode successfully: [contrail-compute-setup command](https://github.com/Juniper/contrail-controller/tree/master/src/vnsw/provisioning)
 
   3. Reboot the node
     
