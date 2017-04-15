@@ -1,14 +1,14 @@
 ### Table of Contents  
 
-1. [Contrail Networking](https://github.com/Juniper/contrail-server-manager/wiki/Docker-Networking-Distribution%3A---Contents-and-Usage/_edit#contrail-networking)  
-2. [Contrail Components](https://github.com/Juniper/contrail-server-manager/wiki/Docker-Networking-Distribution%3A---Contents-and-Usage/_edit#contrail-components)
-3. [Distribution](https://github.com/Juniper/contrail-server-manager/wiki/Docker-Networking-Distribution%3A---Contents-and-Usage/_edit#distribution)
-4. [Contents](https://github.com/Juniper/contrail-server-manager/wiki/Docker-Networking-Distribution%3A---Contents-and-Usage/_edit#contents)
-5. [Contents Explained](https://github.com/Juniper/contrail-server-manager/wiki/Docker-Networking-Distribution%3A---Contents-and-Usage/_edit#contents-explained)
-6. [Setup Environment](https://github.com/Juniper/contrail-server-manager/wiki/Docker-Networking-Distribution%3A---Contents-and-Usage/_edit#usage)  
-[  6.1 > Docker Containers](https://github.com/Juniper/contrail-server-manager/wiki/Docker-Networking-Distribution%3A---Contents-and-Usage/_edit#docker-containers)  
-[  6.2 > Package Repo](https://github.com/Juniper/contrail-server-manager/wiki/Docker-Networking-Distribution%3A---Contents-and-Usage/_edit#package-repo)  
-[  6.3 > Contrail Tools](https://github.com/Juniper/contrail-server-manager/wiki/Docker-Networking-Distribution%3A---Contents-and-Usage/_edit#contrail-tools)    
+1. [Contrail Networking](https://github.com/Juniper/contrail-server-manager/wiki/Docker-Networking-Distribution:---Contents-and-Usage#contrail-networking)  
+2. [Contrail Components](https://github.com/Juniper/contrail-server-manager/wiki/Docker-Networking-Distribution%3A---Contents-and-Usage#contrail-components)
+3. [Distribution](https://github.com/Juniper/contrail-server-manager/wiki/Docker-Networking-Distribution%3A---Contents-and-Usage#distribution)
+4. [Contents](https://github.com/Juniper/contrail-server-manager/wiki/Docker-Networking-Distribution%3A---Contents-and-Usage#contents)
+5. [Contents Explained](https://github.com/Juniper/contrail-server-manager/wiki/Docker-Networking-Distribution%3A---Contents-and-Usage#contents-explained)
+6. [Setup Environment](https://github.com/Juniper/contrail-server-manager/wiki/Docker-Networking-Distribution%3A---Contents-and-Usage#usage)  
+    6.1 > [Docker Containers](https://github.com/Juniper/contrail-server-manager/wiki/Docker-Networking-Distribution%3A---Contents-and-Usage#docker-containers)  
+    6.2 > [Package Repo](https://github.com/Juniper/contrail-server-manager/wiki/Docker-Networking-Distribution%3A---Contents-and-Usage#package-repo)  
+    6.3 > [Contrail Tools](https://github.com/Juniper/contrail-server-manager/wiki/Docker-Networking-Distribution%3A---Contents-and-Usage#contrail-tools)    
 
 
 # Contrail Networking  
@@ -160,7 +160,7 @@ cd /root/contrail-install-repo/ && python -m SimpleHTTPServer 8090 &
 ```
 
 ###### Repo Configuration at the Target Nodes
-Repos Created during [Repo Creation](https://github.com/Juniper/contrail-server-manager/wiki/Docker-Networking-Distribution%3A---Contents-and-Usage/_edit#repo-creation) needs to be configured in Target nodes.
+Repos Created during [Repo Creation](https://github.com/Juniper/contrail-server-manager/wiki/Docker-Networking-Distribution:---Contents-and-Usage#repo-creation) needs to be configured in Target nodes.
 
 ###### Debian  
 Create a repo file under `/etc/apt/sources.list.d/contrail.list` with repo config as shown below and   
@@ -170,7 +170,7 @@ run `apt-get update`
 deb [arch=amd64] <Your Repo Server/<path> <repo-name> <component-name>
 ```
 
-If you followed creation as specified in [Repo Creation](https://github.com/Juniper/contrail-server-manager/wiki/Docker-Networking-Distribution%3A---Contents-and-Usage/_edit#debian-packages) using `reprepro` tool then, your repo config would look like
+If you followed creation as specified in [Repo Creation](https://github.com/Juniper/contrail-server-manager/wiki/Docker-Networking-Distribution:---Contents-and-Usage#repo-creation) using `reprepro` tool then, your repo config would look like
 ```
 deb [arch=amd64] <Your Repo Server>/<release-version> contrail main
 ```
