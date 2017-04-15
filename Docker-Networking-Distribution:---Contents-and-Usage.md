@@ -11,7 +11,7 @@
 [  6.3 > Contrail Tools](https://github.com/Juniper/contrail-server-manager/wiki/Docker-Networking-Distribution%3A---Contents-and-Usage/_edit#contrail-tools)    
 
 
-# Contrail Networking:  
+# Contrail Networking  
 Contrail Networking solution provides all Contrail components excluding orchestrator related enhancements. Customers can use their preferred Orchestrator like Openstack etc to use with Contrail. 
 
 This document explains about how Contrail distributes its networking-only solution and how to use the same to create necessary environment for provisioning it.
@@ -135,23 +135,24 @@ Also refer to [Subscribe a system to the Redhat Customer Portal](https://access.
 
 ##### Steps
 ###### Repo Creation
-1. Untar all four tarfiles into a directory say /root/contrail-install-repo/\<release-version\>/
-2. For Debian packages: Using tools like [reprepro](http://manpages.ubuntu.com/manpages/trusty/man1/reprepro.1.html) or [dpkg-scanpackages](http://manpages.ubuntu.com/manpages/trusty/man1/dpkg-scanpackages.1.html) create the directory /root/contrail-install-repo/\<release-version\> as a debian repo.
+Untar all four tarfiles into a directory say /root/contrail-install-repo/\<release-version\>/
+
+###### Debian Packages  
+Using tools like [reprepro](http://manpages.ubuntu.com/manpages/trusty/man1/reprepro.1.html) create the directory /root/contrail-install-repo/\<release-version\> as a debian repo.
 
 ```
 Example:
 cd /root/contrail-install-repo && reprepro includedeb contrail /root/contrail-install-repo/<release-version>/*.deb 
--or-
-cd /root/contrail-install-repo && dpkg-scanpackages . /dev/null | gzip -9c > Packages.gz
 ```
 
-3. For RPM packages: Using createrepo tool, covert the directory /root/contrail-install-repo/\<release-version\> as an yum repo
+###### RPM Packages  
+Using tools like [createrepo](http://yum.baseurl.org/wiki/RepoCreate) tool, covert the directory /root/contrail-install-repo/\<release-version\> as an yum repo
 ```
 createrepo /root/contrail-install-repo/<release-version>
 ``` 
 
 Note:
-Above repos needs to be hosted in an `HTTP Server` so the target nodes can access them  
+Above repos needs to be hosted in an `HTTP Server` so that the target nodes can access them  
 Refer to [Setup Http Server using nginx](https://wiki.archlinux.org/index.php/nginx) to setup an `HTTP Server`.
 Python provides a simple/quick means to create an `HTTP Server` which can be used if a few target nodes are involved
 ```
@@ -159,7 +160,26 @@ cd /root/contrail-install-repo/ && python -m SimpleHTTPServer 8090 &
 ```
 
 ###### Repo Configuration at the Target Nodes
-**To Be Updated**  
+Repos Created during [Repo Creation](https://github.com/Juniper/contrail-server-manager/wiki/Docker-Networking-Distribution%3A---Contents-and-Usage/_edit#repo-creation) needs to be configured in Target nodes.
+
+###### Debian  
+Create a repo file under `/etc/apt/sources.list.d/contrail.list` with repo config as shown below and   
+run `apt-get update`  
+
+```
+deb [arch=amd64] <Your Repo Server/<path> <repo-name> <component-name>
+```
+
+If you followed creation as specified in [Repo Creation](https://github.com/Juniper/contrail-server-manager/wiki/Docker-Networking-Distribution%3A---Contents-and-Usage/_edit#debian-packages) using `reprepro` tool then, your repo config would look like
+```
+deb [arch=amd64] <Your Repo Server>/<release-version> contrail main
+```
+
+After adding repo config, execute below command so apt will resync packages indexes from sources.  
+```
+apt-get update
+```
+###### Yum
 
 #### Contrail Tools  
 **To Be Updated**
