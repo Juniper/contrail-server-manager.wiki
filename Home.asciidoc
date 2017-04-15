@@ -1,7 +1,0 @@
-Welcome to the contrail-server-manager wiki!
-
-* [https://github.com/Juniper/contrail-server-manager/wiki/Provisioning-using-SM-for-an-all-in-one-single-node-configuration[Provision Contrail 4.0 (Container based version) on a single node all-in-one cluster using Server Manager]]
-
-* [https://github.com/Juniper/contrail-server-manager/wiki/Provision-a-Contrail-Cluster-using-Server-Manager[Provision Contrail 4.0 (Container based version) on a multi node cluster using Server Manager]]
-
-* [https://github.com/Juniper/contrail-server-manager/wiki/Provision-a-Contrail-Cluster-Using-SM-Lite[Provision Contrail 4.0 (Container based version) Cluster using SM Lite]]
