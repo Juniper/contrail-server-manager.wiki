@@ -236,5 +236,7 @@ yum clean all && yum clean expire-cache
 **To Be Updated**
 
 ## Provisioning  
-Please follow below documentation to provision Contrail components  
+Once the package repo is created properly apt/yum should be able to download the contrail packages and its dependencies automatically during installation.   
+Please follow below documentation to install and provision each Contrail components  
+
 [Provision Contrail Components Manually](https://github.com/Juniper/contrail-server-manager/wiki/Manually-provisioning-contrail-networking-docker-container-package)
