@@ -132,10 +132,9 @@ User have to register each target nodes to Redhat Portal subscription and enable
 where `rhosp-release-version` specifies the Redhat Openstack Platform Version.  
 For instance, Repo name for RHOSP10 is `rhel-7-server-openstack-10-rpms`  
 Also refer to [Subscribe a system to the Redhat Customer Portal](https://access.redhat.com/solutions/253273) for further help on registering target nodes with Redhat subscription.  
-
-##### Steps
+  
 ###### Repo Creation
-Untar all four tarfiles into a directory say /root/contrail-install-repo/\<release-version\>/
+Untar all four tarfiles as shown in [Package Repo](https://github.com/Juniper/contrail-server-manager/wiki/Docker-Networking-Distribution%3A---Contents-and-Usage#package-repo) into a directory say /root/contrail-install-repo/\<release-version\>/
 
 ###### Debian Packages  
 Using tools like [reprepro](http://manpages.ubuntu.com/manpages/trusty/man1/reprepro.1.html) create the directory /root/contrail-install-repo/\<release-version\> as a debian repo.
@@ -159,10 +158,10 @@ Python provides a simple/quick means to create an `HTTP Server` which can be use
 cd /root/contrail-install-repo/ && python -m SimpleHTTPServer 8090 &
 ```
 
-###### Repo Configuration at the Target Nodes
+##### Repo Configuration at the Target Nodes
 Repos Created during [Repo Creation](https://github.com/Juniper/contrail-server-manager/wiki/Docker-Networking-Distribution:---Contents-and-Usage#repo-creation) needs to be configured in Target nodes.
 
-###### Debian  
+###### Debian Repo Configuration 
 Create a repo file under `/etc/apt/sources.list.d/contrail.list` with repo config as shown below and   
 run `apt-get update`  
 
@@ -179,7 +178,59 @@ After adding repo config, execute below command so apt will resync packages inde
 ```
 apt-get update
 ```
-###### Yum
+
+###### Debian Repo Pinning
+To ensure packages provided by Contrail to get highest preference, add repo pinning as shown below  
+```
+cat /etc/apt/preferences.d/contrail_repo_preferences
+Package: *
+Pin: release n=contrail
+Pin-Priority: 999
+
+Package: *
+Pin: release o=Debian
+Pin-Priority: -10
+
+where
+contrail specifies the repo name used during creating the repo
+```  
+
+After adding repo pinning, execute below command so apt will resync packages indexes from sources.  
+```
+apt-get update
+```
+
+
+##### RPM
+Create a repo file say `/etc/yum.repos.d/contrail.repo` in each target nodes with below contents
+
+```  
+[contrail_install_repo]
+name=contrail_install_repo
+baseurl=http://<your-repo-server-address>/<release-version>
+enabled=1
+priority=1
+gpgcheck=0
+
+where http://<your-repo-server-address>/<release-version> is just an example and it depends on how the yum repo was setup. 
+Also priority=1 is to ensure Contrail provided packages are given highest preference.
+
+```  
+
+After creating the repo file, execute below command so yum will resync its package indexes  
+```
+yum clean all && yum clean expire-cache
+```
+
+Install `yum-plugin-priorities` package so `priority=1` specified in the repo config is effective.
+```
+yum install -y yum-plugin-priorities
+``` 
+  
+Execute below command to let yum to resync its package indexes once again.
+```
+yum clean all && yum clean expire-cache
+```
 
 #### Contrail Tools  
 **To Be Updated**
