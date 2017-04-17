@@ -43,6 +43,8 @@ contrail-networking-docker_<release-version>.tgz
 where   
     "release" specifies the Contrail Release and   
     "version" specifies the Build-ID.
+eg: contrail-networking-docker_4.0.0.0-1234.tgz
+
 ```
 
 ## Contents
