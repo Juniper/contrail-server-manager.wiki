@@ -190,10 +190,11 @@ Pin-Priority: 999
 Package: *
 Pin: release o=Debian
 Pin-Priority: -10
+```  
 
 where
-contrail specifies the repo name used during creating the repo
-```  
+`contrail` specifies the repo name used during creating the repo
+
 
 After adding repo pinning, execute below command so apt will resync packages indexes from sources.  
 ```
