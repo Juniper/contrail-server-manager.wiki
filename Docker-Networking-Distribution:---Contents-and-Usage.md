@@ -71,11 +71,11 @@ contrail-networking-docker_\<release-version\>.tgz inturn contains below listed 
 Note: For Redhat platform, contrail-networking-dependents is not packaged as the upstream Redhat packages are distributed through Redhat Portal subscription.
 
 ## Contents Explained  
-Contrail Controller, Contrail Analytics, Contrail AnalyticsDB are provided as Docker containers images in `contrail-docker-images_\<release-version\>.tgz`. These Docker Containers images are preinstalled with necessary deb/rpm packages and can be started using docker commands. 
-Apart from the Docker container images, packages needed for `Contral vRouter` and `Contrail Neutron plugin` are provided in `contrail-vrouter-packages_\<release-version\>.tgz` and `contrail-neutron-plugin-packages_\<release-version\>.tgz` respectively along with its upstream package dependencies in `contrail-networking-dependents_\<release-version\>.tgz` for `Ubuntu` platform.
+Contrail Controller, Contrail Analytics, Contrail AnalyticsDB are provided as Docker containers images in `contrail-docker-images_<release-version>.tgz`. These Docker Containers images are preinstalled with necessary deb/rpm packages and can be started using docker commands.  
 
-Refer to [Docker Distribution](https://github.com/Juniper/contrail-docker/wiki/Contrail-Docker-Distribution#contrail-docker-distributions) for details about the each tgz listed above.
+Apart from the Docker container images, packages needed for `Contral vRouter` and `Contrail Neutron plugin` are provided in `contrail-vrouter-packages_<release-version>.tgz` and `contrail-neutron-plugin-packages_<release-version>.tgz` respectively along with its upstream package dependencies in `contrail-networking-dependents_<release-version>.tgz` for `Ubuntu` platform.
 
+Refer to [Docker Distribution](https://github.com/Juniper/contrail-docker/wiki/Contrail-Docker-Distribution#contrail-docker-distributions) for complete information  about the each tgz listed above.
 
 ## Setup Environment
 This section explains about the necessary environment required for provisioning Contrail components.  
@@ -117,104 +117,44 @@ For instance, Repo name for RHOSP10 is `rhel-7-server-openstack-10-rpms`
 Also refer to [Subscribe a system to the Redhat Customer Portal](https://access.redhat.com/solutions/253273) for further help on registering target nodes with Redhat subscription.  
   
 ###### Repo Creation
-Untar all four tarfiles as shown in [Package Repo](https://github.com/Juniper/contrail-server-manager/wiki/Docker-Networking-Distribution%3A---Contents-and-Usage#package-repo) into a directory say /root/contrail-install-repo/\<release-version\>/
-
-###### Debian Packages  
-Using tools like [reprepro](http://manpages.ubuntu.com/manpages/trusty/man1/reprepro.1.html) create the directory /root/contrail-install-repo/\<release-version\> as a debian repo.
-
-```
-Example:
-cd /root/contrail-install-repo && reprepro includedeb contrail /root/contrail-install-repo/<release-version>/*.deb 
-```
-
-###### RPM Packages  
-Using tools like [createrepo](http://yum.baseurl.org/wiki/RepoCreate) tool, covert the directory /root/contrail-install-repo/\<release-version\> as an yum repo
-```
-createrepo /root/contrail-install-repo/<release-version>
-``` 
+Create a debian/yum repo with all tarfiles listed in [Package Repo](https://github.com/Juniper/contrail-server-manager/wiki/Docker-Networking-Distribution%3A---Contents-and-Usage#package-repo)  
+Refer [Creating-Apt-Repository](http://www.linux-admins.net/2012/08/creating-apt-repository-with-reprepro.html) on how to create a debian apt repository  
+Refer [createrepo](http://yum.baseurl.org/wiki/RepoCreate) tool on how to create an yum repo
 
 Note:
 Above repos needs to be hosted in an `HTTP Server` so that the target nodes can access them  
 Refer to [Setup Http Server using nginx](https://wiki.archlinux.org/index.php/nginx) to setup an `HTTP Server`.
-Python provides a simple/quick means to create an `HTTP Server` which can be used if a few target nodes are involved
-```
-cd /root/contrail-install-repo/ && python -m SimpleHTTPServer 8090 &
-```
 
 ##### Repo Configuration at the Target Nodes
 Repos Created during [Repo Creation](https://github.com/Juniper/contrail-server-manager/wiki/Docker-Networking-Distribution:---Contents-and-Usage#repo-creation) needs to be configured in Target nodes.
 
-###### Debian Repo Configuration 
+###### Debian
 Create a repo file under `/etc/apt/sources.list.d/contrail.list` with repo config as shown below and   
-run `apt-get update`  
+run `apt-get update` to resync with package indexes.
 
 ```
+Example:
 deb [arch=amd64] <Your Repo Server/<path> <repo-name> <component-name>
 ```
 
-If you followed creation as specified in [Repo Creation](https://github.com/Juniper/contrail-server-manager/wiki/Docker-Networking-Distribution:---Contents-and-Usage#repo-creation) using `reprepro` tool then, your repo config would look like
-```
-deb [arch=amd64] <Your Repo Server>/<release-version> contrail main
-```
-
-After adding repo config, execute below command so apt will resync packages indexes from sources.  
-```
-apt-get update
-```
-
-###### Debian Repo Pinning
-To ensure packages provided by Contrail to get highest preference, add repo pinning as shown below  
-```
-cat /etc/apt/preferences.d/contrail_repo_preferences
-Package: *
-Pin: release n=contrail
-Pin-Priority: 999
-
-Package: *
-Pin: release o=Debian
-Pin-Priority: -10
-```  
-
-where
-`contrail` specifies the repo name used during creating the repo
-
-
-After adding repo pinning, execute below command so apt will resync packages indexes from sources.  
-```
-apt-get update
-```
-
-
-##### RPM
-Create a repo file say `/etc/yum.repos.d/contrail.repo` in each target nodes with below contents
+###### RPM
+Create a repo file say `/etc/yum.repos.d/contrail.repo` in each target nodes pointing to the yum created created during [Repo Creation](https://github.com/Juniper/contrail-server-manager/wiki/Docker-Networking-Distribution:---Contents-and-Usage#rpm-packages)
 
 ```  
+Example:
 [contrail_install_repo]
 name=contrail_install_repo
-baseurl=http://<your-repo-server-address>/<release-version>
+baseurl=http://<your-repo-server-address>/<path>
 enabled=1
 priority=1
 gpgcheck=0
 
-where http://<your-repo-server-address>/<release-version> is just an example and it depends on how the yum repo was setup. 
-Also priority=1 is to ensure Contrail provided packages are given highest preference.
-
 ```  
 
-After creating the repo file, execute below command so yum will resync its package indexes  
-```
-yum clean all && yum clean expire-cache
-```
-
-Install `yum-plugin-priorities` package so `priority=1` specified in the repo config is effective.
-```
-yum install -y yum-plugin-priorities
-``` 
-  
-Execute below command to let yum to resync its package indexes once again.
-```
-yum clean all && yum clean expire-cache
-```
+Note:
+We'd recommend to set highest preference to Contrail repos so packages provided by contrail gets higher preference.  
+Refer [YumRepoProrities](https://wiki.centos.org/PackageManagement/Yum/Priorities) or 
+[AptPreferences](https://wiki.debian.org/AptPreferences) for further instructions.
 
 #### Contrail Tools  
 **To Be Updated**
