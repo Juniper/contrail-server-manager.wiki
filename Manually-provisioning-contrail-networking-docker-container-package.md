@@ -7,8 +7,8 @@
 4.  [Appendix](https://github.com/Juniper/contrail-server-manager/wiki/Manually-provisioning-contrail-networking-docker-container-package#appendix)
 
 ## Topology
-![](file:///Users/sgurumurthy/Desktop/Screen%20Shot%202017-04-18%20at%2012.51.41%20PM.png)
 
+![](https://github.com/Juniper/contrail-charms/blob/master/specs/Screen%20Shot%202017-04-18%20at%201.15.57%20PM.png)
 
 ##  Manual steps to deploy Contrail containers
 The following are the steps to manually provision the contrail networking docker container package
