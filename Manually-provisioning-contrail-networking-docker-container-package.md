@@ -40,10 +40,8 @@ You need to be in the 'root' user mode in a Ubuntu server to perform the steps g
 
     [GLOBAL]
     cloud_orchestrator = openstack
-    controller_list = ['172.16.70.30']
-    analytics_list = ['172.16.70.30']
-    analytics_ip = 172.16.70.30
-    controller_ip = 172.16.70.30
+    controller_list = ["192.168.1.252","192.168.1.253","192.168.1.254"]
+    analytics_list  = ["192.168.1.252","192.168.1.253","192.168.1.254"]
     [KEYSTONE]
     ip = 172.16.70.30
     admin_password = contrail123
@@ -54,11 +52,9 @@ The full controller.conf sample is here: [controller.conf full sample](https://g
 
     [GLOBAL]
     cloud_orchestrator = openstack
-    controller_list = ['172.16.70.30']
-    analytics_list = ['172.16.70.30']
-    analyticsdb_list = ['172.16.70.30']
-    analytics_ip = 172.16.70.30
-    controller_ip = 172.16.70.30
+    controller_list  = ["192.168.1.252","192.168.1.253","192.168.1.254"]
+    analytics_list   = ["192.168.1.252","192.168.1.253","192.168.1.254"]
+    analyticsdb_list = ["192.168.1.252","192.168.1.253","192.168.1.254"]
     [KEYSTONE]
     ip = 172.16.70.30
     admin_password = contrail123
@@ -68,10 +64,9 @@ The full analytics.conf sample is here: [analytics.conf full sample](https://git
 
     [GLOBAL]
     cloud_orchestrator = openstack
-    controller_list = ['172.16.70.30']
-    analyticsdb_list = ['172.16.70.30']
-    analytics_list = ['172.16.70.30']
-    controller_ip = 172.16.70.30
+    controller_list = ["192.168.1.252","192.168.1.253","192.168.1.254"]
+    analyticsdb_list = ["192.168.1.252","192.168.1.253","192.168.1.254"]
+    analytics_list = ["192.168.1.252","192.168.1.253","192.168.1.254"]
     [KEYSTONE]
     ip = 172.16.70.30
     admin_password = contrail123
