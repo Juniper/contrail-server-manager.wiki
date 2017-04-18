@@ -70,36 +70,17 @@ contrail-networking-docker_\<release-version\>.tgz inturn contains below listed 
 
 Note: For Redhat platform, contrail-networking-dependents is not packaged as the upstream Redhat packages are distributed through Redhat Portal subscription.
 
-## Contents Explained
-#### contrail-docker-images_\<release-version\>.tgz
-Contains Docker containers for each Contrail Component. These Docker containers are preinstalled with required Contrail packages.  
+## Contents Explained  
+Contrail Controller, Contrail Analytics, Contrail AnalyticsDB are provided as Docker containers images in `contrail-docker-images_\<release-version\>.tgz`. These Docker Containers images are preinstalled with necessary deb/rpm packages and can be started using docker commands. 
+Apart from the Docker container images, packages needed for `Contral vRouter` and `Contrail Neutron plugin` are provided in `contrail-vrouter-packages_\<release-version\>.tgz` and `contrail-neutron-plugin-packages_\<release-version\>.tgz` respectively along with its upstream package dependencies in `contrail-networking-dependents_\<release-version\>.tgz` for `Ubuntu` platform.
 
-#### contrail-vrouter-packages_\<release-version\>.tgz
-Contains Contrail packages (deb/rpm) required for installing `Contrail vRouter`.  
+Refer to [Docker Distribution](https://github.com/Juniper/contrail-docker/wiki/Contrail-Docker-Distribution#contrail-docker-distributions) for details about the each tgz listed above.
 
-#### contrail-neutron-plugin-packages_\<release-version\>.tgz
-Contains Contrail packages (deb/rpm) required for installing `Contrail Neutron plugin` in an existing neutron server  
-
-#### contrail-networking-tools_\<release-version\>.tgz  
-Contains Ansible scripts and other tools required for provisioning Contrail Components   
-
-#### contrail-networking-thirdparty_\<release-version\>.tgz
-Contains Contrail built third party packages which are usually not available in the Upstream deb/rpm repos. These includes Contrail patched upstream packages as well. 
-
-#### contrail-networking-dependents_\<release-version\>.tgz  
-Contains deb/rpm upstream packages required to satisfy package decencies of Contrail packages its dependent packages.  
-
-#### contrail-openstack-networking-extras_\<release-version\>.tgz  
-Contains deb/rpm from Openstack packages which are required for Contrail installation. 
-Note:  
-In a typical Networking Only solution these packages are provided by Customer and hence its optional.
-Packages provided in this tarfile could be used as a reference.
 
 ## Setup Environment
 This section explains about the necessary environment required for provisioning Contrail components.  
 #### Docker Containers  
 
-Contrail Controller, Contrail Analytics, Contrail AnalyticsDB are provided as Docker containers images. These Docker Containers images are preinstalled with necessary deb/rpm packages and can be started using docker commands. 
 Copy below tarfile to the target node and provision as explained in the [Provisioning Section](https://github.com/Juniper/contrail-server-manager/wiki/Docker-Networking-Distribution%3A---Contents-and-Usage/_edit#provisioning)  
 ```
 contrail-docker-images_<release-version>.tgz
