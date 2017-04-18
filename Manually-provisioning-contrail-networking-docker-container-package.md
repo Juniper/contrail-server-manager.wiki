@@ -4,7 +4,7 @@
 2.   [Manual steps to deploy Contrail containers](https://github.com/Juniper/contrail-server-manager/wiki/Manually-provisioning-contrail-networking-docker-container-package#manual-steps-to-deploy-contrail-containers)
 2.  [Manual steps to provision vrouter in the compute node](https://github.com/Juniper/contrail-server-manager/wiki/Manually-provisioning-contrail-networking-docker-container-package#manual-steps-to-provision-vrouter-in-the-compute-node)
 3.  [Manual steps to provision neutron-plugin in the Openstack node](https://github.com/Juniper/contrail-server-manager/wiki/Manually-provisioning-contrail-networking-docker-container-package#manual-steps-to-provision-neutron-plugin-in-the-openstack-node-where-neutron-server-is-running)
-4.  [Appendix](https://github.com/Juniper/contrail-server-manager/wiki/Manually-provisioning-contrail-networking-docker-container-package#Appendix)
+4.  [Appendix](https://github.com/Juniper/contrail-server-manager/wiki/Manually-provisioning-contrail-networking-docker-container-package#appendix)
 
 ## Topology
 ![](file:///Users/sgurumurthy/Desktop/Screen%20Shot%202017-04-18%20at%2012.51.41%20PM.png)
