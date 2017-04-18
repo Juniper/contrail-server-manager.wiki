@@ -45,7 +45,7 @@ You need to be in the 'root' user mode to perform the steps given below
     /etc/contrailctl/analytics.conf
     /etc/contrailctl/analyticsdb.conf
 
-## controller.conf sample
+## controller.conf sample (This is sample with 3 controller instance HA)
 
     [GLOBAL]
     cloud_orchestrator = openstack
@@ -57,7 +57,7 @@ You need to be in the 'root' user mode to perform the steps given below
 
 The full controller.conf sample is here: [controller.conf full sample](https://github.com/Juniper/contrail-docker/blob/master/tools/python-contrailctl/examples/configs/controller.conf)
 
-## analytics.conf sample
+## analytics.conf sample (This is sample with 3 analytics instance HA)
 
     [GLOBAL]
     cloud_orchestrator = openstack
@@ -69,7 +69,7 @@ The full controller.conf sample is here: [controller.conf full sample](https://g
     admin_password = contrail123
 
 The full analytics.conf sample is here: [analytics.conf full sample](https://github.com/Juniper/contrail-docker/blob/master/tools/python-contrailctl/examples/configs/analytics.conf)
-## analyticsdb.conf sample
+## analyticsdb.conf sample (This is sample with 3 analyticsdb instance HA)
 
     [GLOBAL]
     cloud_orchestrator = openstack
