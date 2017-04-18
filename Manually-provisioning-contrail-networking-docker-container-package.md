@@ -135,6 +135,7 @@ After making changes in the /etc/contrailctl/*.conf files, issue the below comma
   3. Configure the /etc/neutron/plugins/opencontrail/ContrailPlugin.ini (sample one below)
 
     [APISERVER]
+    #Put the lb server ip
     api_server_ip = 192.168.1.16
     api_server_port = 8082
     multi_tenancy = True
@@ -146,6 +147,7 @@ After making changes in the /etc/contrailctl/*.conf files, issue the below comma
     auth_url = http://192.168.1.241:5000/v2.0
 
     [keystone_authtoken]
+    #This is the ipaddress of keystone vip
     auth_host = 192.168.1.241
     auth_port = 5000
     auth_protocol = http
