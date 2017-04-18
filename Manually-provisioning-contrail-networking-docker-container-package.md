@@ -123,7 +123,7 @@ The full analyticsdb.conf sample is here: [analyticsdb.conf full sample](https:/
     
     reboot
 
-## SECTION 3: Manual steps to provision neutron-plugin in the Openstack node (where neutron-server is running)
+##  Manual steps to provision neutron-plugin in the Openstack node (where neutron-server is running)
 
     1. Install Contrail Neutron plugin packages
        Ubuntu:  
