@@ -2,6 +2,7 @@
 
 1.  [Manually deploying Contrail containers](https://github.com/Juniper/contrail-server-manager/wiki/Manually-provisioning-contrail-networking-docker-container-package#Manually-deploying-Contrail-containers)
 2.  [Manual steps to provision vrouter in the compute node](https://github.com/Juniper/contrail-server-manager/wiki/Manually-provisioning-contrail-networking-docker-container-package#Manual-steps-to-provision-vrouter-in-the-compute-node)
+3.  [Manual steps to provision neutron-plugin in the Openstack node](https://github.com/Juniper/contrail-server-manager/wiki/Manually-provisioning-contrail-networking-docker-container-package#Manual-steps-to-provision-neutron-plugin-in-the-Openstack-node)
 
 
 ## SECTION 1: Manually deploying Contrail containers
