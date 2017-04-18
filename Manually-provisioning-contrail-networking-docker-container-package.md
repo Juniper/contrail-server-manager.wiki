@@ -126,11 +126,9 @@ After making changes in the /etc/contrailctl/*.conf files, issue the below comma
 
     1. apt-get install neutron-plugin-contrail
 
-  2. Point neutron to the contrail neutron plugin config
+  2. Configure the /etc/default/neutron-server configuration file with the following
 
-    sed -i 's/^NEUTRON_PLUGIN_CONFIG/#NEUTRON_PLUGIN_CONFIG/g' /etc/default/neutron-server
-    echo 'NEUTRON_PLUGIN_CONFIG="/etc/neutron/plugins/opencontrail/ContrailPlugin.ini"' >> /etc/default/neutron-
-    server
+    NEUTRON_PLUGIN_CONFIG="/etc/neutron/plugins/opencontrail/ContrailPlugin.ini"
 
   3. Configure the /etc/neutron/plugins/opencontrail/ContrailPlugin.ini (sample one below)
 
