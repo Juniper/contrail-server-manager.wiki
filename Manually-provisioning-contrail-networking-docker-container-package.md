@@ -145,7 +145,7 @@ After making changes in the /etc/contrailctl/*.conf files, issue the below comma
     auth_url = http://192.168.1.241:5000/v2.0
 
     [keystone_authtoken]
-    #This is the ipaddress of keystone vip
+    #Specify keystone vip here
     auth_host = 192.168.1.241
     auth_port = 5000
     auth_protocol = http
