@@ -46,7 +46,7 @@ Option 2: Using Testbed.py and Contrail-docker-cloud tgz
 
 **`/opt/contrail/contrail_server_manager/provision_containers.sh -t <testbed.py path> -c < contrail-cloud-docker tgz path> --cluster-id <Cluster ID>`**
 
-NOTE: SMlite's provisioing logs can be seen at /var/log/contrail-server-manager/debug.log
+NOTE: SMlite's provisioning logs can be seen at /var/log/contrail-server-manager/debug.log
 
 provision_containers.sh tool tasks are -  
 1. Install sm-lite (includes sm client, sm webui, sm monitoring/inventory)  
