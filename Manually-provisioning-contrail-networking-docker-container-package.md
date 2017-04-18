@@ -12,7 +12,8 @@ You need to be in the 'root' user mode in a Ubuntu server to perform the steps g
 
  1. Install the docker-engine package. You can follow the steps given in the following page.
 
-     https://docs.docker.com/engine/installation/linux/ubuntu/#install-using-the-repository
+     Ubuntu: https://docs.docker.com/engine/installation/linux/ubuntu/#install-using-the-repository  
+     Redhat: https://docs.docker.com/engine/installation/linux/rhel/  
 
   2. Get the controller, analytics and analyticsdb container packages by untar'ing the 
     contrail-networking-docker_4.0.0.0-3056.tgz
@@ -98,12 +99,16 @@ The full analyticsdb.conf sample is here: [analyticsdb.conf full sample](https:/
 ## Manual steps to provision vrouter in the compute node
   1. The following packages needs to be installed first
 
-    apt-get install contrail-vrouter-dkms
-    apt-get install contrail-vrouter-agent
-    apt-get install contrail-utils
-    apt-get install contrail-vrouter-common
-    apt-get install contrail-vrouter-init
-    apt-get install contrail-nodemgr
+    Ubuntu:
+        apt-get install contrail-vrouter-dkms
+        apt-get install contrail-vrouter-agent
+        apt-get install contrail-utils
+        apt-get install contrail-vrouter-common
+        apt-get install contrail-vrouter-init
+        apt-get install contrail-nodemgr
+
+    Redhat:
+        yum -y install contrail-vrouter-common
 
   2. Run the 'contrail-compute-setup' command as given in the link to provision vrouter-kernel mode successfully: [contrail-compute-setup command](https://github.com/Juniper/contrail-controller/tree/master/src/vnsw/provisioning)
 
@@ -113,7 +118,12 @@ The full analyticsdb.conf sample is here: [analyticsdb.conf full sample](https:/
 
 ## SECTION 3: Manual steps to provision neutron-plugin in the Openstack node (where neutron-server is running)
 
-    1. apt-get install neutron-plugin-contrail
+    1. Install Contrail Neutron plugin packages
+       Ubuntu:  
+           apt-get install neutron-plugin-contrail  
+
+       Redhat:
+           yum -y install neutron-plugin-contrail python-contrail contrail-heat
 
   2. Configure the /etc/default/neutron-server configuration file with the following
 
