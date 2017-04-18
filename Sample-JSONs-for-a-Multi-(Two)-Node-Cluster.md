@@ -7,6 +7,7 @@ Server level key-value pairs can also be specified by setting them under the "co
 For a comprehensive list of options available under the "contrail_4" section, refer [new-cluster.json](https://github.com/Juniper/contrail-server-manager/blob/master/src/client/new-cluster.json)  
 
 For a comprehensive list of options available for server JSON, to add TOR switch config, IPMI config, Static Routes, etc please refer to [new-server.json](https://github.com/Juniper/contrail-server-manager/blob/master/src/client/new-server.json)
+
 The compute node can be a container or a bare-metal compute based on the value of the role - "contrail-compute" for bare-metal and "contrail-agent" for container. For 4.0, the default recommended and supported mode for the agent is as a bare-metal mode for 14.04 and as a container for ubuntu 16.04.
 
 # Contrail Cluster JSON
