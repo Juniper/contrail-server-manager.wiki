@@ -1,12 +1,12 @@
 ### Table of Contents 
 
 1.  [Manual steps to deploy Contrail containers](https://github.com/Juniper/contrail-server-manager/wiki/Manually-provisioning-contrail-networking-docker-container-package#Manually-deploying-Contrail-containers)
-2.  [Manual steps to provision vrouter in the compute node](https://github.com/Juniper/contrail-server-manager/wiki/Manually-provisioning-contrail-networking-docker-container-package#Manual-steps-to-provision-vrouter-in-the-compute-node)
+2.  [Manual steps to provision vrouter in the compute node](https://github.com/Juniper/contrail-server-manager/wiki/Manually-provisioning-contrail-networking-docker-container-package%3A---Contents-and-Usage#Manual-steps-to-provision-vrouter-in-the-compute-node)
 3.  [Manual steps to provision neutron-plugin in the Openstack node](https://github.com/Juniper/contrail-server-manager/wiki/Manually-provisioning-contrail-networking-docker-container-package#Manual-steps-to-provision-neutron-plugin-in-the-Openstack-node)
 4.  [Appendix](https://github.com/Juniper/contrail-server-manager/wiki/Manually-provisioning-contrail-networking-docker-container-package#Appendix)
 
 
-## SECTION 1: Manually deploying Contrail containers
+##  Manually deploying Contrail containers
 The following are the steps to manually provision the contrail networking docker container package
 You need to be in the 'root' user mode in a Ubuntu server to perform the steps given below
 
@@ -95,7 +95,7 @@ The full analyticsdb.conf sample is here: [analyticsdb.conf full sample](https:/
     7429bc460e75        c2361c35bb56        "/bin/sh -c /entrypoi"   55 seconds ago      Up 54 seconds                           
     contrail-analyticsdb
 
-## SECTION 2: Manual steps to provision vrouter in the compute node
+## Manual steps to provision vrouter in the compute node
   1. The following packages needs to be installed first
 
     apt-get install contrail-vrouter-dkms
