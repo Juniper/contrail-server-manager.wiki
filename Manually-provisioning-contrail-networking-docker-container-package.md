@@ -6,7 +6,7 @@
 4.  [Appendix](https://github.com/Juniper/contrail-server-manager/wiki/Manually-provisioning-contrail-networking-docker-container-package#Appendix)
 
 
-##  Manually deploying Contrail containers
+##  Manual steps to deploy Contrail containers
 The following are the steps to manually provision the contrail networking docker container package
 You need to be in the 'root' user mode in a Ubuntu server to perform the steps given below
 
