@@ -6,10 +6,7 @@
 4.  [Appendix](https://github.com/Juniper/contrail-server-manager/wiki/Manually-provisioning-contrail-networking-docker-container-package#Appendix)
 
 ## Topology
-
-[Image](file:///Users/sgurumurthy/Desktop/Screen%20Shot%202017-04-18%20at%2012.51.41%20PM.png)
-
-
+![](file:///Users/sgurumurthy/Desktop/Screen%20Shot%202017-04-18%20at%2012.51.41%20PM.png)
 
 
 
