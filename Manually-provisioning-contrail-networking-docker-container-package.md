@@ -12,8 +12,11 @@ You need to be in the 'root' user mode in a Ubuntu server to perform the steps g
 
  1. Install the docker-engine package. You can follow the steps given in the following page.
 
-     Ubuntu: https://docs.docker.com/engine/installation/linux/ubuntu/#install-using-the-repository  
-     Redhat: https://docs.docker.com/engine/installation/linux/rhel/  
+     Ubuntu:  
+         https://docs.docker.com/engine/installation/linux/ubuntu/#install-using-the-repository  
+
+     Redhat:  
+         https://docs.docker.com/engine/installation/linux/rhel/  
 
   2. Get the controller, analytics and analyticsdb container packages by untar'ing the 
     contrail-networking-docker_4.0.0.0-3056.tgz
