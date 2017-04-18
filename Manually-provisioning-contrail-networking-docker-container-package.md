@@ -8,6 +8,11 @@
 ## Topology
 
 ![](file:///Users/sgurumurthy/Desktop/Screen%20Shot%202017-04-18%20at%2012.51.41%20PM.png)
+
+
+
+
+
 ##  Manual steps to deploy Contrail containers
 The following are the steps to manually provision the contrail networking docker container package
 You need to be in the 'root' user mode to perform the steps given below
