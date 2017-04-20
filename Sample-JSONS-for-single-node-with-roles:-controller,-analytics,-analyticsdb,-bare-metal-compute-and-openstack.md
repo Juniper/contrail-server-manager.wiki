@@ -27,9 +27,6 @@ The compute node can be a container or a bare-metal compute based on the value o
                         "contrail_4": {
                         },
                         "contrail": {
-                            "config": {
-                                "config_ip_list": ["192.168.10.21"]
-                            }
                         },
                         "openstack":{
                             "openstack_manage_amqp": true
