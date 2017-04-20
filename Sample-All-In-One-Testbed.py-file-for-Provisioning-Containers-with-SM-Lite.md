@@ -48,7 +48,6 @@
     }
 
     env.kernel_upgrade=False
-    config_ip_list=['<Control Data IP Address of Controller>']
     env.openstack = {
         'manage_amqp': "true"
     }
