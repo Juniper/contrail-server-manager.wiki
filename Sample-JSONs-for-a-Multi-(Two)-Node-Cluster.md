@@ -21,11 +21,6 @@ The compute node can be a container or a bare-metal compute based on the value o
                 "subnet_mask": "255.255.255.0",
                 "gateway": "192.168.1.1",
                 "provision": {
-                    "contrail_4": {
-                    },
-                    "contrail": {
-                        "kernel_upgrade": false
-                    },
                     "openstack":{
                         "openstack_manage_amqp": true
                     }
