@@ -19,13 +19,13 @@ Verify that the VM has been setup correctly with the correct hostname/domain det
 
 /etc/hosts has to have a line:
 
-    **<Host non mgmt IP> <server hostname>.<domain_name> <server hostname>**
+    <Host non mgmt IP> <server hostname>.<domain_name> <server hostname>
 
 /etc/resolv.conf has to have a line:
 
-    **search <domain_name>**
+    search <domain_name>
 
-"hostname -f" should return <hostname>.<domain_name>
+"hostname -f" should return < hostname >.< domain_name >
 
 **Before you install the SM lite package please ensure that the sources.list is empty and present and /etc/apt/sources.list.d/ is not pointing to any external or local repos.**
 
