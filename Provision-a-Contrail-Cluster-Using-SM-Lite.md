@@ -13,6 +13,20 @@ The image details will come from the image JSON.
 
 Note:
 
+**If you are installing SM lite on a VM spawned from Horizon or any other VM spawned from Ubuntu cloud image please follow the below steps**
+
+Verify that the VM has been setup correctly with the correct hostname/domain details. For this domain name should be present in /etc/hosts and /etc/resolv.conf. Examples are below:
+
+/etc/hosts has to have a line:
+
+<Host non mgmt IP> <server hostname>.<domain_name> <server hostname>
+
+/etc/resolv.conf has to have a line:
+
+search <domain_name>
+
+"hostname -f" should return <hostname>.<domain_name>
+
 **Before you install the SM lite package please ensure that the sources.list is empty and present and /etc/apt/sources.list.d/ is not pointing to any external or local repos.**
 
 **As of now, SM lite install is only supported on Ubuntu 14.04.5**
