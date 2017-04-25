@@ -1,3 +1,8 @@
+## Build Details for current wiki (its fails in compute, due to mismatch of interface name/mac address, fix in 3060 of Contrail-Cloud-Docker) :
+
+ Server-Manager        : R4.0.0.0-3060
+ Contrail-Cloud-Docker : R4.0.0.0-3057
+
 
 ## Prerequisites:
 
