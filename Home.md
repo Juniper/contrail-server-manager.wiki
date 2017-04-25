@@ -8,5 +8,5 @@ Welcome to the contrail-server-manager wiki!
 
 * [Contrail Networking Docker Distribution: Contents and Usage](https://github.com/Juniper/contrail-server-manager/wiki/Docker-Networking-Distribution:---Contents-and-Usage)
 
-# Xenial-Newton
+## Xenial-Newton
 * [Xenial/newton Provisioning Steps](https://github.com/Juniper/contrail-server-manager/wiki/using-sm-lite-for-xenial-16.04)
