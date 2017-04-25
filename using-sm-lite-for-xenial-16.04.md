@@ -1,10 +1,10 @@
-## Build Details for current wiki (its fails in compute, due to mismatch of interface name/mac address, fix in 3060 of Contrail-Cloud-Docker) :
+## Build Details for current wiki 
 
  Server-Manager        : R4.0.0.0-3060
  Contrail-Cloud-Docker : R4.0.0.0-3057
+Its fails in compute, due to mismatch of interface name/mac address, fix in 3060 of Contrail-Cloud-Docker
 
-
-## Prerequisites:
+## Pre-requisites:
 
 1. Node re-imaged with 16.04 (you may use lab-sm ubuntu-16.04-minimal image), 16.04.2/16.04.1 is not tested as of now. So avoid these.
 2. Use `lsb_release -a` to verify installed version of OS
@@ -23,7 +23,7 @@
 --no-sm-webui` (SM web-ui package has some trouble right now, disabling it)
 6. Above process would take a while to complete.
 7. Once above provision_containers.sh completed, it should print message about check status of provisioning. 
-`----> Check provisioning status using /opt/contrail/contrail_server_manager/provision_status.sh`
+> ----> Check provisioning status using /opt/contrail/contrail_server_manager/provision_status.sh
 8. You may check status using `watch /opt/contrail/contrail_server_manager/provision_status.sh`
 
 ## Debugging/TroubleShooting:
