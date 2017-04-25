@@ -8,8 +8,8 @@ Its fails in compute, due to mismatch of interface name/mac address, fix in 3060
 
 1. Node re-imaged with 16.04 (you may use lab-sm ubuntu-16.04-minimal image), 16.04.2/16.04.1 is not tested as of now. So avoid these.
 2. Use `lsb_release -a` to verify installed version of OS
-3. Download 3060-sm-installer 
-4. Download 3057-xenial cloud images (4.0-3057-newton cloud images are not available yet)
+3. Download 3060-sm-installer (See bottom of page for commands/url)
+4. Download 3057-xenial cloud images (4.0-3057-newton cloud images are last good contrail-cloud for xenial, see url at bottom of page)
 5. Get your testbed.py as [sm-lite installation testbed.py](https://github.com/Juniper/contrail-server-manager/wiki/Sample-All-In-One-Testbed.py-file-for-Provisioning-Containers-with-SM-Lite)
 
 ## Steps:
