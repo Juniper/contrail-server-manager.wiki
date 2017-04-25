@@ -35,7 +35,7 @@ Verify that the VM has been setup correctly with the correct hostname/domain det
 Use regular contrail-server-manager-installer debian package. 
 Example package is contrail-server-manager-installer_2.22~juno_all.deb
 
-**`dpkg –i </github-build/mainline/<build_number>/ubuntu-14-04/mitaka/artifactscontrail-server-manager-installer_4.0.0.0-<build-number>~mitaka_all.deb>`**
+**`dpkg –i </github-build/mainline/<build_number>/ubuntu-14-04/mitaka/artifacts/contrail-server-manager-installer_4.0.0.0-<build-number>~mitaka_all.deb>`**
 
 ### SM-Lite install/provision
 
