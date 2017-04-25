@@ -56,9 +56,9 @@ Option 1 - Using JSONS:
 
 **`/opt/contrail/contrail_server_manager/provision_containers.sh -cj <cluster json path> -sj <server json path> -ij <image json path> --cluster-id <Cluster ID>`**
 
-Option 2: Using Testbed.py and Contrail-docker-cloud tgz
+Option 2: Using testbed.py and contrail-cloud-docker tgz
 
-**`/opt/contrail/contrail_server_manager/provision_containers.sh -t <testbed.py path> -c < contrail-cloud-docker tgz path> --cluster-id <Cluster ID>`**
+**`/opt/contrail/contrail_server_manager/provision_containers.sh -t <testbed.py path> -c </github-build/mainline/<build_number>/ubuntu-14-04/mitaka/artifacts/contrail-cloud-docker_4.0.0.0-<build-number>-mitaka.tgz> --cluster-id <Cluster ID>`**
 
 NOTE: SMlite's provisioning logs can be seen at /var/log/contrail-server-manager/debug.log
 
