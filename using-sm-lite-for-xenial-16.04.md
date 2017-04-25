@@ -1,0 +1,58 @@
+
+## Prerequisites:
+
+1. Node re-imaged with 16.04 (you may use lab-sm ubuntu-16.04-minimal image), 16.04.2/16.04.1 is not tested as of now. So avoid these.
+2. Use `lsb_release -a` to verify installed version of OS
+3. Download 3060-sm-installer 
+4. Download 3057-xenial cloud images (4.0-3057-newton cloud images are not available yet)
+5. Get your testbed.py as [sm-lite installation testbed.py](https://github.com/Juniper/contrail-server-manager/wiki/Sample-All-In-One-Testbed.py-file-for-Provisioning-Containers-with-SM-Lite)
+
+## Steps:
+
+1. Install vlan package (`apt-get install -y vlan`) first on all nodes ( This is temp step for 3060 release, else preconfig.py will fail)
+1. clean-up your sources.list (you may use, `echo > /etc/apt/sources.list`), This step is temporary, and will moved to installation procedure
+2. `apt-get update` to ensure cleaned up repo list 
+3. Install server-manager installer packages ( `dpkg -i contrail-server-manager-installer_4.0.0.0-3060~newton_all.deb` ). 
+4. Above step should create /opt/contrail/contrail_server_manager, go to /opt/contrail/contrail_server_manager
+5. Issue provision_containers.sh with testbed and contrail-cloud image. `./provision_containers.sh --testbed /root/testbed.py.dg-n002 --contrail-package /root/contrail-cloud-docker_4.0.0.0-3057-newton.tgz 
+--no-sm-webui` (SM web-ui package has some trouble right now, disabling it)
+6. Above process would take a while to complete.
+7. Once above provision_containers.sh completed, it should print message about check status of provisioning. 
+`----> Check provisioning status using /opt/contrail/contrail_server_manager/provision_status.sh`
+8. You may check status using `watch /opt/contrail/contrail_server_manager/provision_status.sh`
+
+## Debugging/TroubleShooting:
+
+Debugging is same as 14.04 SM-Lite, no changes.
+1. check for `tailf /var/log/syslog | grep puppet-agent` so check for puppet status. Once puppet completes, ansible provisioning starts.
+2. Openstack provisioning takes some time (may be ~15-20 mins, depends on hardware).
+3. Openstack provisoining may take 2 rounds of puppet run, wait 2nd run should be faster.
+4. Openstack provisoining completed with following message:
+> Apr 25 11:57:15 dg-n006 puppet-agent[14833]: (/Stage[openstack]/Contrail::Profile::Openstack_controller/Contrail::Lib::Report_status[openstack_completed]/Exec[contrail-status-openstack_completed]/returns) executed successfully
+5. Following means openstack provisioning has been completed, This is not a error.
+> Apr 25 11:58:07 dg-n006 puppet-agent[20636]: Could not retrieve catalog from remote server: Error 400 on SERVER: Failed when searching for node dg-n006.englab.juniper.net: Could not find a directory environment named 'TurningOffPuppetAgent__2017_04_25__11_57_43' anywhere in the path: /etc/puppet/environments. Does the directory exist?
+2. `tailf /var/log/contrail-server-manager/debug.log` provides details about ansible provisioning logs.
+
+## Summary of Commands used:
+
+`wget http://10.84.5.120/github-build/mainline/LATEST/ubuntu-16-04/newton/artifacts/contrail-server-manager-installer_4.0.0.0-3060~newton_all.deb`
+
+`wget http://10.84.5.120/github-build/mainline/3057/ubuntu-16-04/newton/artifacts/contrail-cloud-docker_4.0.0.0-3057-newton.tgz`
+
+`apt-get install -y vlan`
+
+`echo > /etc/apt/sources.list`
+
+`apt-get update`
+
+`dpkg -i contrail-server-manager-installer_4.0.0.0-3060~newton_all.deb` 
+
+`cd /opt/contrail/contrail_server_manager`
+
+`./provision_containers.sh --testbed /root/testbed.py --contrail-package /root/contrail-cloud-docker_4.0.0.0-3057-newton.tgz --no-sm-webui`
+
+`watch /opt/contrail/contrail_server_manager/provision_status.sh`
+
+`tailf /var/log/syslog | grep puppet-agent` 
+
+`tailf /var/log/contrail-server-manager/debug.log`
