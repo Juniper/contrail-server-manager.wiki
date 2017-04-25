@@ -26,12 +26,16 @@
 Debugging is same as 14.04 SM-Lite, no changes.
 1. check for `tailf /var/log/syslog | grep puppet-agent` so check for puppet status. Once puppet completes, ansible provisioning starts.
 2. Openstack provisioning takes some time (may be ~15-20 mins, depends on hardware).
-3. Openstack provisoining may take 2 rounds of puppet run, wait 2nd run should be faster.
-4. Openstack provisoining completed with following message:
+3. Openstack provisioning may take 2 rounds of puppet run, wait 2nd run should be faster.
+4. Openstack provisioning should be completed with following message:
 > Apr 25 11:57:15 dg-n006 puppet-agent[14833]: (/Stage[openstack]/Contrail::Profile::Openstack_controller/Contrail::Lib::Report_status[openstack_completed]/Exec[contrail-status-openstack_completed]/returns) executed successfully
 5. Following means openstack provisioning has been completed, This is not a error.
 > Apr 25 11:58:07 dg-n006 puppet-agent[20636]: Could not retrieve catalog from remote server: Error 400 on SERVER: Failed when searching for node dg-n006.englab.juniper.net: Could not find a directory environment named 'TurningOffPuppetAgent__2017_04_25__11_57_43' anywhere in the path: /etc/puppet/environments. Does the directory exist?
-2. `tailf /var/log/contrail-server-manager/debug.log` provides details about ansible provisioning logs.
+6. `tailf /var/log/contrail-server-manager/debug.log` provides details about ansible provisioning logs.
+7. `tailf /var/log/contrail-server-manager/debug.log | grep "sm_ansible_callback.py"` should filter ansible provisioning logs
+> "2017-04-25 12:06:05,901-INFO-sm_ansible_callback.py:43-append():  changed: [10.84.22.136]"
+"2017-04-25 12:06:05,908-INFO-sm_ansible_callback.py:43-append():  TASK [docker : Pin contrail apt repo "contrail" release to priority 999]"
+"2017-04-25 12:06:06,868-INFO-sm_ansible_callback.py:43-append():  changed: [10.84.22.136]"
 
 ## Summary of Commands used:
 
