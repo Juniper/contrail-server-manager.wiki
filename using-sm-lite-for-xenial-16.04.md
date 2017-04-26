@@ -17,6 +17,8 @@ Its fails in compute, due to mismatch of interface name/mac address, fix in 3060
 1. 3057-newton fails for interfaces names
 2. nova services doesn't comes up, needs to start manually
 3. testbed_parser.py may fail because of [bug 1686245](https://bugs.launchpad.net/juniperopenstack/+bug/1686245)
+4. sm-webui installation fails for xenial, so --no-sm-webui
+5. re-provisioning of same nodes, would new cluster and new passwords every time, so it is advisable to use `--cluster-id` during provisioning,
 
 ## Steps:
 
