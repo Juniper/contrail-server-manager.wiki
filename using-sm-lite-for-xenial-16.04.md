@@ -13,19 +13,27 @@ Its fails in compute, due to mismatch of interface name/mac address, fix in 3060
 4. Download 3057-xenial cloud images (4.0-3057-newton cloud images are last good contrail-cloud for xenial, see url at bottom of page)
 5. Get your testbed.py as [sm-lite installation testbed.py](https://github.com/Juniper/contrail-server-manager/wiki/Sample-All-In-One-Testbed.py-file-for-Provisioning-Containers-with-SM-Lite)
 
+## Patches/Known Issues:
+1. 3057-newton fails for interfaces names
+2. nova services doesn't comes up, needs to start manually
+3. testbed_parser.py may fail because of [bug 1686245](https://bugs.launchpad.net/juniperopenstack/+bug/1686245)
+
 ## Steps:
 
+### Steps needs for all nodes:
 1. Install vlan package (`apt-get install -y vlan`) first on ALL NODES ( This is temp step for 3060 release, else preconfig.py will fail)
 1. clean-up your sources.list on ALL NODES (you may use, `echo > /etc/apt/sources.list`), This step is temporary, and will moved to installation procedure.
 2. `apt-get update` to ensure cleaned up repo list 
-3. Install server-manager installer packages ( `dpkg -i contrail-server-manager-installer_4.0.0.0-3060~newton_all.deb` ). 
-4. Above step should create /opt/contrail/contrail_server_manager, go to /opt/contrail/contrail_server_manager
-5. Issue provision_containers.sh with testbed and contrail-cloud image. `./provision_containers.sh --testbed /root/testbed.py.dg-n002 --contrail-package /root/contrail-cloud-docker_4.0.0.0-3057-newton.tgz 
+
+### Steps only for smlite node:
+1. Install server-manager installer packages ( `dpkg -i contrail-server-manager-installer_4.0.0.0-3060~newton_all.deb` ). 
+2. Above step should create /opt/contrail/contrail_server_manager, go to /opt/contrail/contrail_server_manager
+3. Issue provision_containers.sh with testbed and contrail-cloud image. `./provision_containers.sh --testbed /root/testbed.py.dg-n002 --contrail-package /root/contrail-cloud-docker_4.0.0.0-3057-newton.tgz 
 --no-sm-webui` (SM web-ui package has some trouble right now, disabling it)
-6. Above process would take a while to complete.
-7. Once above provision_containers.sh completed, it should print message about check status of provisioning. 
+4. Above process would take a while to complete.
+5. Once above provision_containers.sh completed, it should print message about check status of provisioning. 
 > ----> Check provisioning status using /opt/contrail/contrail_server_manager/provision_status.sh
-8. You may check status using `watch /opt/contrail/contrail_server_manager/provision_status.sh`
+6. You may check status using `watch /opt/contrail/contrail_server_manager/provision_status.sh`
 
 ## Debugging/TroubleShooting:
 
