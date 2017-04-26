@@ -55,7 +55,7 @@ Debugging is same as 14.04 SM-Lite, no changes.
 
 ## Summary of Commands used:
 
-`wget http://10.84.5.120/github-build/mainline/LATEST/ubuntu-16-04/newton/artifacts/contrail-server-manager-installer_4.0.0.0-3060~newton_all.deb`
+`wget http://10.84.5.120/github-build/mainline/3060/ubuntu-16-04/newton/artifacts/contrail-server-manager-installer_4.0.0.0-3060~newton_all.deb`
 
 `wget http://10.84.5.120/github-build/mainline/3057/ubuntu-16-04/newton/artifacts/contrail-cloud-docker_4.0.0.0-3057-newton.tgz`
 
