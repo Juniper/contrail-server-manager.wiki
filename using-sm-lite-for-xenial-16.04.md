@@ -29,7 +29,7 @@ Its fails in compute, due to mismatch of interface name/mac address, fix in 3060
 1. Install server-manager installer packages ( `dpkg -i contrail-server-manager-installer_4.0.0.0-3060~newton_all.deb` ). 
 2. Above step should create /opt/contrail/contrail_server_manager, go to /opt/contrail/contrail_server_manager
 3. Issue provision_containers.sh with testbed and contrail-cloud image. `./provision_containers.sh --testbed /root/testbed.py.dg-n002 --contrail-package /root/contrail-cloud-docker_4.0.0.0-3057-newton.tgz 
---no-sm-webui` (SM web-ui package has some trouble right now, disabling it)
+--no-sm-webui --cluster-id xenial-cluster` (SM web-ui package has some trouble right now, disabling it)
 4. Above process would take a while to complete.
 5. Once above provision_containers.sh completed, it should print message about check status of provisioning. 
 > ----> Check provisioning status using /opt/contrail/contrail_server_manager/provision_status.sh
@@ -67,7 +67,7 @@ Debugging is same as 14.04 SM-Lite, no changes.
 
 `cd /opt/contrail/contrail_server_manager`
 
-`./provision_containers.sh --testbed /root/testbed.py --contrail-package /root/contrail-cloud-docker_4.0.0.0-3057-newton.tgz --no-sm-webui`
+`./provision_containers.sh --testbed /root/testbed.py --contrail-package /root/contrail-cloud-docker_4.0.0.0-3057-newton.tgz --no-sm-webui --cluster-id xenial-cluster`
 
 `watch /opt/contrail/contrail_server_manager/provision_status.sh`
 
