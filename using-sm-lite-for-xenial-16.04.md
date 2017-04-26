@@ -15,8 +15,8 @@ Its fails in compute, due to mismatch of interface name/mac address, fix in 3060
 
 ## Steps:
 
-1. Install vlan package (`apt-get install -y vlan`) first on all nodes ( This is temp step for 3060 release, else preconfig.py will fail)
-1. clean-up your sources.list (you may use, `echo > /etc/apt/sources.list`), This step is temporary, and will moved to installation procedure
+1. Install vlan package (`apt-get install -y vlan`) first on ALL NODES ( This is temp step for 3060 release, else preconfig.py will fail)
+1. clean-up your sources.list on ALL NODES (you may use, `echo > /etc/apt/sources.list`), This step is temporary, and will moved to installation procedure.
 2. `apt-get update` to ensure cleaned up repo list 
 3. Install server-manager installer packages ( `dpkg -i contrail-server-manager-installer_4.0.0.0-3060~newton_all.deb` ). 
 4. Above step should create /opt/contrail/contrail_server_manager, go to /opt/contrail/contrail_server_manager
