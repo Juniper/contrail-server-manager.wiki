@@ -26,7 +26,7 @@ You need to be in the 'root' user mode to perform the steps given below
      Get the   controller, analytics and analyticsdb container packages by untar'ing the 
     contrail-docker-images_4.0.0.0-3056.tgz
 
-    tar -xzvf contrail-networking-docker_4.0.0.0-3056.tgz
+    tar -xzvf contrail-docker-images_4.0.0.0-3056.tgz
    
     You will get the below files after untar'ing
 
