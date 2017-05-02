@@ -85,7 +85,7 @@ The full analyticsdb.conf sample is here: [analyticsdb.conf full sample](https:/
 
   5. Run the docker image
 
-    docker run --net=host --pid=host --cap-add=AUDIT_WRITE --privileged --env='CLOUD_ORCHESTRATOR=openstack' name=contrail-controller --volume=/etc/contrailctl:/etc/contrailctl -itd <docker_image_id>
+    docker run --net=host --pid=host --cap-add=AUDIT_WRITE --privileged --env='CLOUD_ORCHESTRATOR=openstack' --name=contrail-controller --volume=/etc/contrailctl:/etc/contrailctl -itd <docker_image_id>
 
     docker run --net=host --cap-add=AUDIT_WRITE --privileged --env='CLOUD_ORCHESTRATOR=openstack' --name=contrail-analytics --volume=/etc/contrailctl:/etc/contrailctl -itd <docker_image_id>
 
