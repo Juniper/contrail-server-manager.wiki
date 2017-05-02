@@ -22,8 +22,9 @@ You need to be in the 'root' user mode to perform the steps given below
      Redhat:  
          https://docs.docker.com/engine/installation/linux/rhel/  
 
-  2. Get the controller, analytics and analyticsdb container packages by untar'ing the 
-    contrail-networking-docker_4.0.0.0-3056.tgz
+  2. contrail-networking-docker_4.0.0.0-3056.tgz contains contrail-docker-images_4.0.0.0-3056.tgz.   
+     Get the   controller, analytics and analyticsdb container packages by untar'ing the 
+    contrail-docker-images_4.0.0.0-3056.tgz
 
     tar -xzvf contrail-networking-docker_4.0.0.0-3056.tgz
    
