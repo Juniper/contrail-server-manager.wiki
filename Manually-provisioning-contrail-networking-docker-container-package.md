@@ -91,6 +91,8 @@ The full analyticsdb.conf sample is here: [analyticsdb.conf full sample](https:/
 
     docker run --net=host --cap-add=AUDIT_WRITE --privileged --env='CLOUD_ORCHESTRATOR=openstack' --name=contrail-analyticsdb --volume=/etc/contrailctl:/etc/contrailctl -itd <docker_image_id>
 
+Command for listing docker image : docker images
+
   6. Check if the containers are running
     Issue the 'docker ps' command
 
