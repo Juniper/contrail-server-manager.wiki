@@ -27,7 +27,8 @@
 
     #Hostnames
     env.hostnames = {
-        'all': ['<Password value>']
+        # for multi node setup, add comma separated values of hostnames (within quotes)
+        'all': ['<hostname of node>']
     }
 
     # Passwords of each host
