@@ -18,7 +18,8 @@ where <image_id> is the image_id returned in the "server-manager display image" 
         cd /opt/contrail/server-manager/ansible/playbooks/<image_id>/playooks
         ansible-playbook -i inventory/<cluster_id>.inv site.yml
 
-Note:
+**Note:**
+
     * <image_id> is the image id returned from "server-manager display image" command
 
     * <cluster_id> is the cluster id returned from "server-manager display cluster" command 
