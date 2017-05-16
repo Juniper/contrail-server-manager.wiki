@@ -133,7 +133,7 @@ Command for listing docker image : docker images
            apt-get install neutron-plugin-contrail  
 
        Redhat:
-           yum -y install neutron-plugin-contrail python-contrail contrail-heat
+           yum -y install neutron-plugin-contrail python-contrail contrail-heat python-neutron-lbaas
 
   2. Configure the /etc/default/neutron-server configuration file with the following
 
