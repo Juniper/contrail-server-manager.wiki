@@ -24,11 +24,6 @@ The compute node can be a container or a bare-metal compute based on the value o
                     "gateway": "192.168.1.1",
                     "provision": {
                         "contrail_4": {
-                            “controller_config”: {
-                                "external_routers_list": { 
-                                    “r1": “192.168.0.1", “r2": “192.168.0.2", “r3": “192.168.0.3”
-                                }
-                            }
                         },
                         "contrail": {
                             "ha": {
