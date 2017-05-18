@@ -7,7 +7,7 @@
 
 3 Now you can find the contrail-ansible playbook corresponding to the contrail-cloud-docker image you used to provision your cluster in the following directory:
 
-         /opt/contrail/server-manager/ansible/playbooks/<image_id>/playbooks
+         /opt/contrail/server_manager/ansible/playbooks/<image_id>/playbooks
 
 where <image_id> is the image_id returned in the "server-manager display image" command above.
 
