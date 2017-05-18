@@ -40,10 +40,15 @@ Contrail Controller, Contrail Analytics, Contrail AnalyticsDB are distributed as
 Docker Containers, Packages and tools required to provision the Contrail Networking solution is provided as a compressed tarfile named  
 ```
 contrail-networking-docker_<release-version>.tgz 
+
+For Kubernetes:
+contrail-kubernetes-docker_<release-version>.tgz  
+
 where   
     "release" specifies the Contrail Release and   
-    "version" specifies the Build-ID.
-eg: contrail-networking-docker_4.0.0.0-1234.tgz
+    "version" specifies the Build-ID.  
+
+eg: contrail-networking-docker_4.0.0.0-1234.tgz, contrail-kubernetes-docker_4.0.0.0-1234.tgz  
 
 ```
 
@@ -60,31 +65,47 @@ contrail-networking-docker_\<release-version\>.tgz inturn contains below listed 
 6. contrail-networking-dependents_\<release-version\>.tgz
 7. contrail-openstack-networking-extras_\<release-version\>.tgz
 
+##### Kubernetes (Ubuntu 16.04)  
+1. contrail-networking-thirdparty_\<release-version\>.tgz  
+2. contrail-kubernetes-docker-images_\<release-version\>.tgz  
+3. contrail-vrouter-packages_\<release-version\>.tgz  
+4. contrail-networking-tools_\<release-version\>.tgz  
+5. contrail-kubernetes-packages_\<release-version\>.tgz  
+6. contrail-kubernetes-dependents_\<release-version\>.tgz  
+
 ##### Redhat Platform
 1. contrail-docker-images_\<release-version\>.tgz
 2. contrail-vrouter-packages_\<release-version\>.tgz
 3. contrail-neutron-plugin-packages_\<release-version\>.tgz
 4. contrail-networking-tools_\<release-version\>.tgz
 5. contrail-networking-thirdparty_\<release-version\>.tgz
-6. contrail-openstack-networking-extras_\<release-version\>.tgz
+6. contrail-openstack-networking-extras_\<release-version\>.tgz  
 
 Note: For Redhat platform, contrail-networking-dependents is not packaged as the upstream Redhat packages are distributed through Redhat Portal subscription.
 
 ## Contents Explained  
 Contrail Controller, Contrail Analytics, Contrail AnalyticsDB are provided as Docker containers images in `contrail-docker-images_<release-version>.tgz`. These Docker Containers images are preinstalled with necessary deb/rpm packages and can be started using docker commands.  
 
-Apart from the Docker container images, packages needed for `Contral vRouter` and `Contrail Neutron plugin` are provided in `contrail-vrouter-packages_<release-version>.tgz` and `contrail-neutron-plugin-packages_<release-version>.tgz` respectively along with its upstream package dependencies in `contrail-networking-dependents_<release-version>.tgz` for `Ubuntu` platform.
+Apart from the Docker container images, packages needed for `Contral vRouter` and `Contrail Neutron plugin` are provided in `contrail-vrouter-packages_<release-version>.tgz` and `contrail-neutron-plugin-packages_<release-version>.tgz` respectively along with its upstream package dependencies in `contrail-networking-dependents_<release-version>.tgz` for `Ubuntu` platform.  
 
-Refer to [Docker Distribution](https://github.com/Juniper/contrail-docker/wiki/Contrail-Docker-Distribution#contrail-docker-distributions) for complete information  about the each tgz listed above.
+Refer to [Docker Distribution](https://github.com/Juniper/contrail-docker/wiki/Contrail-Docker-Distribution#contrail-docker-distributions) for complete information  about the each tgz listed above.  
 
 ## Setup Environment
 This section explains about the necessary environment required for provisioning Contrail components.  
 #### Docker Containers  
 
 Copy below tarfile to the target node and provision as explained in the [Provisioning Section](https://github.com/Juniper/contrail-server-manager/wiki/Docker-Networking-Distribution%3A---Contents-and-Usage/_edit#provisioning)  
+
 ```
-contrail-docker-images_<release-version>.tgz
+contrail-docker-images_<release-version>.tgz   
+(contrail-kubernetes-docker-images_<release-version>.tgz for kubernetes)  
 ```
+
+#### Docker Registry
+We'd recommend to create a local docker registry to host contrail docker container images.  
+Refer [Deploying a Registry Server](https://docs.docker.com/registry/deploying/) on how to set a local docker registry  
+
+Extract `contrail-docker-images_<release-version>.tgz` (`contrail-kubernetes-docker-images_<release-version>.tgz` for kubernetes) which contains all required docker container images and push them to the registry.
 
 #### Package Repo    
 Since Contrail Networking assumes using Customer provided Orchestrator, Contrail vRouter has to be installed on the pre provisioned `Compute Node` node where nova-compute runs while Contrail Neutron Plugin gets installed in the `Controller Node` where Neutron server runs.  
@@ -97,6 +118,14 @@ contrail-vrouter-packages_<release-version>.tgz
 contrail-neutron-plugin-packages_<release-version>.tgz
 contrail-networking-thirdparty_<release-version>.tgz
 contrail-networking-dependents_<release-version>.tgz
+```  
+
+```
+Kubernetes (Ubuntu 16.04)  
+contrail-networking-thirdparty_<release-version>.tgz  
+contrail-vrouter-packages_<release-version>.tgz  
+contrail-kubernetes-packages_<release-version>.tgz  
+contrail-kubernetes-dependents_<release-version>.tgz  
 ```
 
 ```
@@ -106,7 +135,7 @@ contrail-neutron-plugin-packages_<release-version>.tgz
 contrail-networking-thirdparty_<release-version>.tgz
 
 Note:  
-contrail-networking-dependents_<release-version>.tgz is not distributed by Contrail.  
+For Redhat platforms, contrail-networking-dependents_<release-version>.tgz is not distributed by Contrail.
 User have to register each target nodes to Redhat Portal subscription and enable below listed Redhat Repos.
 * rhel-7-server-rpms
 * rhel-7-server-extras-rpms
@@ -115,7 +144,9 @@ User have to register each target nodes to Redhat Portal subscription and enable
 where `rhosp-release-version` specifies the Redhat Openstack Platform Version.  
 For instance, Repo name for RHOSP10 is `rhel-7-server-openstack-10-rpms`  
 Also refer to [Subscribe a system to the Redhat Customer Portal](https://access.redhat.com/solutions/253273) for further help on registering target nodes with Redhat subscription.  
-  
+
+Also `contrail-networking-openstack-extra_<release-version>.tgz` contains openstack packages that contrail recommends. Its an optional package and can used for reference. It also contains openstack packages which are rebuilt by contrail with patches and  additional features which are not in upstream openstack distribution and they can be installed optionally 
+
 ###### Repo Creation
 Create a debian/yum repo with all tarfiles listed in [Package Repo](https://github.com/Juniper/contrail-server-manager/wiki/Docker-Networking-Distribution%3A---Contents-and-Usage#package-repo)  
 Refer [Creating-Apt-Repository](http://www.linux-admins.net/2012/08/creating-apt-repository-with-reprepro.html) on how to create a debian apt repository  
@@ -156,8 +187,21 @@ We'd recommend to set highest preference to Contrail repos so packages provided 
 Refer [YumRepoProrities](https://wiki.centos.org/PackageManagement/Yum/Priorities) or 
 [AptPreferences](https://wiki.debian.org/AptPreferences) for further instructions.
 
+
 #### Contrail Tools  
-**To Be Updated**
+Contrail provides utilities and install/upgrade tools as `contrail-networking-tools_<release-version>.tgz` and it contains below packages/tgz
+
+```
+contrail-docker-tools_<release-version>_all.deb  
+contrail-ansible-4.0.0.0-6.tar.gz  
+
+where
+contrail-docker-tools_<release-version>_all.deb contains utilities to check logs, status and upgrade tools  
+contrail-ansible-4.0.0.0-6.tar.gz provides ansible playbooks and related code to   
+install/provision contrail setup.  
+
+```  
+
 
 ## Provisioning  
 Once the package repo is created properly apt/yum should be able to download the contrail packages and its dependencies automatically during installation.   
