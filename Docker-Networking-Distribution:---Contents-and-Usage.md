@@ -48,7 +48,8 @@ where
     "release" specifies the Contrail Release and   
     "version" specifies the Build-ID.  
 
-eg: contrail-networking-docker_4.0.0.0-1234.tgz, contrail-kubernetes-docker_4.0.0.0-1234.tgz  
+eg: contrail-networking-docker_4.0.0.0-1234.tgz,   
+contrail-kubernetes-docker_4.0.0.0-1234.tgz  
 
 ```
 
@@ -135,8 +136,10 @@ contrail-neutron-plugin-packages_<release-version>.tgz
 contrail-networking-thirdparty_<release-version>.tgz
 
 Note:  
-For Redhat platforms, contrail-networking-dependents_<release-version>.tgz is not distributed by Contrail.
-User have to register each target nodes to Redhat Portal subscription and enable below listed Redhat Repos.
+For Redhat platforms, contrail-networking-dependents_<release-version>.tgz is not   
+distributed by Contrail.
+User have to register each target nodes to Redhat Portal subscription and enable  
+below listed Redhat Repos.
 * rhel-7-server-rpms
 * rhel-7-server-extras-rpms
 * rhel-7-server-openstack-<rhosp-release-version>-rpms
@@ -196,9 +199,10 @@ contrail-docker-tools_<release-version>_all.deb
 contrail-ansible-4.0.0.0-6.tar.gz  
 
 where
-contrail-docker-tools_<release-version>_all.deb contains utilities to check logs, status and upgrade tools  
-contrail-ansible-4.0.0.0-6.tar.gz provides ansible playbooks and related code to   
-install/provision contrail setup.  
+contrail-docker-tools_<release-version>_all.deb contains utilities to   
+check logs, status and upgrade tools  
+contrail-ansible-4.0.0.0-6.tar.gz provides ansible playbooks and   
+related code to install/provision contrail setup.  
 
 ```  
 
