@@ -89,7 +89,7 @@ Contrail Controller, Contrail Analytics, Contrail AnalyticsDB are provided as Do
 
 Apart from the Docker container images, packages needed for `Contral vRouter` and `Contrail Neutron plugin` are provided in `contrail-vrouter-packages_<release-version>.tgz` and `contrail-neutron-plugin-packages_<release-version>.tgz` respectively along with its upstream package dependencies in `contrail-networking-dependents_<release-version>.tgz` for `Ubuntu` platform.  
 
-Refer to [Docker Distribution](https://github.com/Juniper/contrail-docker/wiki/Contrail-Docker-Distribution#contrail-docker-distributions) for complete information  about the each tgz listed above.  
+Refer to [Docker Distribution](https://github.com/Juniper/contrail-controller/wiki/Contrail-Docker-Distribution#contrail-docker-distributions) for complete information  about the each tgz listed above.  
 
 ## Setup Environment
 This section explains about the necessary environment required for provisioning Contrail components.  
