@@ -15,7 +15,7 @@ where <image_id> is the image_id returned in the "server-manager display image" 
 
 5 To test the changes done to the playbooks, execute the following command:
 
-        cd /opt/contrail/server-manager/ansible/playbooks/<image_id>/playbooks
+        cd /opt/contrail/server_manager/ansible/playbooks/<image_id>/playbooks
         ansible-playbook -i inventory/<cluster_id>.inv site.yml
 
 **Note:**
