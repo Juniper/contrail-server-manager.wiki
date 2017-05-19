@@ -87,17 +87,7 @@ The compute node can be a container or a bare-metal compute based on the value o
             "domain": "sm-domain.com",
             "id": "server1",
             "parameters" : {
-                "partition": "/dev/vda",
-                "provision": {
-                    "contrail": {
-                        "compute": {
-                            "dpdk": {
-                                "core_mask": "",
-                                "huge_pages": ""
-                            }
-                        }
-                    }
-                }
+                "partition": "/dev/vda"
             },
             "contrail": {
                 "control_data_interface": "eth2"
@@ -134,17 +124,7 @@ The compute node can be a container or a bare-metal compute based on the value o
             "domain": "sm-domain.com",
             "id": "server2",
             "parameters" : {
-                "partition": "/dev/vda",
-                "provision": {
-                    "contrail": {
-                        "compute": {
-                            "dpdk": {
-                                "core_mask": "",
-                                "huge_pages": ""
-                            }
-                        }
-                    }
-                }
+                "partition": "/dev/vda"
             },
             "contrail": {
                 "control_data_interface": "eth2"
@@ -181,17 +161,7 @@ The compute node can be a container or a bare-metal compute based on the value o
             "domain": "sm-domain.com",
             "id": "server3",
             "parameters" : {
-                "partition": "/dev/vda",
-                "provision": {
-                    "contrail": {
-                        "compute": {
-                            "dpdk": {
-                                "core_mask": "",
-                                "huge_pages": ""
-                            }
-                        }
-                    }
-                }
+                "partition": "/dev/vda"
             },
             "contrail": {
                 "control_data_interface": "eth2"
@@ -228,17 +198,7 @@ The compute node can be a container or a bare-metal compute based on the value o
             "domain": "sm-domain.com",
             "id": "server4",
             "parameters" : {
-                "partition": "/dev/vda",
-                "provision": {
-                    "contrail": {
-                        "compute": {
-                            "dpdk": {
-                                "core_mask": "",
-                                "huge_pages": ""
-                            }
-                        }
-                    }
-                }
+                "partition": "/dev/vda"
             },
             "contrail": {
                 "control_data_interface": "eth2"
@@ -273,17 +233,7 @@ The compute node can be a container or a bare-metal compute based on the value o
             "domain": "sm-domain.com",
             "id": "server5",
             "parameters" : {
-                "partition": "/dev/vda",
-                "provision": {
-                    "contrail": {
-                        "compute": {
-                            "dpdk": {
-                                "core_mask": "",
-                                "huge_pages": ""
-                            }
-                        }
-                    }
-                }
+                "partition": "/dev/vda"
             },
             "contrail": {
                 "control_data_interface": "eth2"
@@ -317,17 +267,7 @@ The compute node can be a container or a bare-metal compute based on the value o
             "domain": "sm-domain.com",
             "id": "server6",
             "parameters" : {
-                "partition": "/dev/vda",
-                "provision": {
-                    "contrail": {
-                        "compute": {
-                            "dpdk": {
-                                "core_mask": "",
-                                "huge_pages": ""
-                            }
-                        }
-                    }
-                }
+                "partition": "/dev/vda"
             },
             "contrail": {
                 "control_data_interface": "eth2"
@@ -361,17 +301,7 @@ The compute node can be a container or a bare-metal compute based on the value o
             "domain": "sm-domain.com",
             "id": "server7",
             "parameters" : {
-                "partition": "/dev/vda",
-                "provision": {
-                    "contrail": {
-                        "compute": {
-                            "dpdk": {
-                                "core_mask": "",
-                                "huge_pages": ""
-                            }
-                        }
-                    }
-                }
+                "partition": "/dev/vda"
             },
             "contrail": {
                 "control_data_interface": "eth2"
@@ -405,17 +335,7 @@ The compute node can be a container or a bare-metal compute based on the value o
             "domain": "sm-domain.com",
             "id": "server8",
             "parameters" : {
-                "partition": "/dev/vda",
-                "provision": {
-                    "contrail": {
-                        "compute": {
-                            "dpdk": {
-                                "core_mask": "",
-                                "huge_pages": ""
-                            }
-                        }
-                    }
-                }
+                "partition": "/dev/vda"
             },
             "contrail": {
                 "control_data_interface": "eth2"
@@ -449,17 +369,7 @@ The compute node can be a container or a bare-metal compute based on the value o
             "domain": "sm-domain.com",
             "id": "server9",
             "parameters" : {
-                "partition": "/dev/vda",
-                "provision": {
-                    "contrail": {
-                        "compute": {
-                            "dpdk": {
-                                "core_mask": "",
-                                "huge_pages": ""
-                            }
-                        }
-                    }
-                }
+                "partition": "/dev/vda"
             },
             "contrail": {
                 "control_data_interface": "eth2"
