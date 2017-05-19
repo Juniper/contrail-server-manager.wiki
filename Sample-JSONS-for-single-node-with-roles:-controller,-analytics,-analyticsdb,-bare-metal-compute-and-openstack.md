@@ -82,14 +82,6 @@ The compute node can be a container or a bare-metal compute based on the value o
                     "partition": "/dev/vda",
                     "provision": {
                         "contrail_4": {
-                        },
-                        "contrail": {
-                            "compute": {
-                                "dpdk": {
-                                    "core_mask": "",
-                                    "huge_pages": ""
-                                }
-                            }
                         }
                     }
                 },
