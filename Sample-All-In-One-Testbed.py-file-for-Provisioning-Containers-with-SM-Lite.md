@@ -38,6 +38,11 @@
         host1: '<Password value>',
         host_build: '<Password value>',
     }
+    # The default WebUI password is the same as keystone admin password
+    # You can modify it as follows:
+    # env.keystone = {
+    #     'admin_password': <Password>
+    # }
 
     # SSH Public key file path for passwordless logins
     # if env.passwords is not specified.
