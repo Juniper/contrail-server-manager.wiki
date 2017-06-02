@@ -66,13 +66,11 @@ contrail-networking-docker_\<release-version\>.tgz inturn contains below listed 
 6. contrail-networking-dependents_\<release-version\>.tgz
 7. contrail-openstack-networking-extras_\<release-version\>.tgz
 
-##### Kubernetes (Ubuntu 16.04)  
-1. contrail-networking-thirdparty_\<release-version\>.tgz  
-2. contrail-kubernetes-docker-images_\<release-version\>.tgz  
-3. contrail-vrouter-packages_\<release-version\>.tgz  
-4. contrail-networking-tools_\<release-version\>.tgz  
-5. contrail-kubernetes-packages_\<release-version\>.tgz  
-6. contrail-kubernetes-dependents_\<release-version\>.tgz  
+##### Kubernetes
+1. contrail-kubernetes-docker-images_\<release-version\>.tgz  
+2. contrail-networking-tools_\<release-version\>.tgz  
+3. contrail-networking-thirdparty_\<release-version\>.tgz
+4. contrail-networking-dependents_\<release-version\>.tgz 
 
 ##### Redhat Platform
 1. contrail-docker-images_\<release-version\>.tgz
