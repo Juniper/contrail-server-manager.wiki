@@ -14,6 +14,9 @@ The following are things that needs to be done for provisioning the contrail-net
                 "path": "< Path to contrail-networking-docker tgz>",
                 "type": "contrail-ubuntu-package",
                 "version": "mainline",
+                "parameters": {
+                "openstack_sku": "mitaka"
+                }
             }
         ]
     }
