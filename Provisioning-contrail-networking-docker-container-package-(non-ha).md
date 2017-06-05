@@ -15,7 +15,7 @@ The following are things that needs to be done for provisioning the contrail-net
                 "type": "contrail-ubuntu-package",
                 "version": "mainline",
                 "parameters": {
-                "openstack_sku": "mitaka"
+                    "openstack_sku": "mitaka"
                 }
             }
         ]
