@@ -29,7 +29,7 @@ Verify that the VM has been setup correctly with the correct hostname/domain det
 
 **Before you install the SM lite package please ensure that the sources.list is empty and present and /etc/apt/sources.list.d/ is not pointing to any external or local repos.**
 
-**As of now, SM lite install is only supported on Ubuntu 14.04.5**
+**As of now, SM lite install is only supported on Ubuntu 14.04.5 and 16.04.2 **
 
 ## SM installer
 Use regular contrail-server-manager-installer debian package. 
