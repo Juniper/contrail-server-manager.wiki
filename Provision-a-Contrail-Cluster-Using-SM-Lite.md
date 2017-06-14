@@ -84,4 +84,7 @@ The sample JSONS are provided below:
 [Sample JSONs for a Multi-Node Contrail-HA and OpenStack-HA cluster](https://github.com/Juniper/contrail-server-manager/wiki/Sample-JSONs-for-a-Six-Node-Contrail-HA-and-OpenStack-HA-Cluster)
 
 [Sample Tested.py file](https://github.com/Juniper/contrail-server-manager/wiki/Sample-All-In-One-Testbed.py-file-for-Provisioning-Containers-with-SM-Lite)
+
+[Sample Combined JSON for all in one node](https://github.com/Juniper/contrail-server-manager/wiki/Sample-Combined-JSON-for-single-node-with-roles:-controller,-analytics,-analyticsdb,-bare-metal-compute-and-openstack)
+
 ### Known issues:
