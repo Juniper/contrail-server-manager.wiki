@@ -4,7 +4,7 @@ Server Manager Lite is a "no-frills" version of Server Manager. Except for reima
 User can choose any server/node to install SM Lite. There are multiple options to run SM Lite as given below.  
 
 * a single node (or VM) to provision contrail, then user might install SM Lite on the same node and perform contrail provisioning.
-* a seperate node (or VM) to install SM Lite, and provision contrail with the rest of nodes.
+* a separate node (or VM) to install SM Lite, and provision contrail with the rest of nodes.
 * choose a node (or VM) which might have contrail roles to install SM Lite (typically config node)  
 
 testbed.py or the same sample JSONs used with regular Server Manager can be used to specify servers and associated contrail roles along with cluster details.
@@ -53,8 +53,11 @@ Example package is contrail-server-manager-installer_2.22~juno_all.deb
 _-ni option is used to reprovision an existing cluster, create a new cluster, or upgrade an existing cluster with a different version._
 
 Option 1 - Using JSONS:
-
+a) If you are using R4.0 release package, then use the following command
 **`/opt/contrail/contrail_server_manager/provision_containers.sh -cj <cluster json path> -sj <server json path> -ij <image json path> --cluster-id <any_name_you_want>`**
+
+b) If you are using post R4.0 release packages, then use the following command
+**`/opt/contrail/contrail_server_manager/provision_containers.sh -j<combined json path>`**
 
 Option 2: Using testbed.py and contrail-cloud-docker tgz
 
