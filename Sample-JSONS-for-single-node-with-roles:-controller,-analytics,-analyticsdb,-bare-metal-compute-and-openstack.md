@@ -22,7 +22,7 @@ The compute node can be a container or a bare-metal compute based on the value o
                 "parameters" : {
                     "domain": "sm-domain.com",                                                
                     "subnet_mask": "255.255.255.0",
-                    "gateway": "192.168.1.1",
+                    "gateway": "<Gateway address of Cluster>",
                     "provision": {
                         "contrail_4": {
                         },
@@ -93,21 +93,21 @@ The compute node can be a container or a bare-metal compute based on the value o
                         {
                             "name": "eth1",
                             "dhcp": false,
-                            "mac_address": "52:54:00:00:01:21",
-                            "ip_address": "192.168.1.21/24",
-                            "default_gateway": "192.168.1.1"
+                            "mac_address": "<MAC address of Server>",
+                            "ip_address": "<IP address of Server>",
+                            "default_gateway": "<Gateway address of Server>"
                         },
                         {
                             "name": "eth2",
-                            "mac_address": "52:54:00:00:10:21",
-                            "ip_address": "192.168.10.21/24",
-                            "default_gateway": "192.168.10.1"
+                            "mac_address": "<MAC address of Server>",
+                            "ip_address": "<IP address of Server>",
+                            "default_gateway": "<Gateway address of Server>"
                         }
                     ],
                     "management_interface": "eth1",
                     "provisioning": "kickstart"
                 },
-                "password": "c0ntrail123",
+                "password": "<password>",
                 "ipmi_address": "",
                 "roles": [
                          "contrail-controller",
