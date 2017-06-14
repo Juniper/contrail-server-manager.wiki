@@ -55,10 +55,10 @@ _-ni option is used to reprovision an existing cluster, create a new cluster, or
 Option 1: Using JSONS
 
 a) If you are using R4.0 release package, then use the following command
-**`/opt/contrail/contrail_server_manager/provision_containers.sh -cj <cluster json path> -sj <server json path> -ij <image json path> --cluster-id <any_name_you_want>`**
+**`/opt/contrail/contrail_server_manager/provision_containers.sh -cj <cluster json path> -sj <server json path> -ij <image json path>`**
 
 b) If you are using post R4.0 release packages, then use the following command
-**`/opt/contrail/contrail_server_manager/provision_containers.sh -j<combined json path>`**
+**`/opt/contrail/contrail_server_manager/provision_containers.sh -j <combined json path>`**
 
 Option 2: Using testbed.py and contrail-cloud-docker tgz
 
