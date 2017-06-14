@@ -26,22 +26,22 @@ The sample combined JSON to be used for provisioning Contrail Cluster using SM L
                 "cluster_id": "cluster1",
                 "domain": "sm-domain.com",
                 "id": "<Hostname of the server>",
-                "ipmi_address": "10.84.6.62",
-                "ipmi_username": "ADMIN",
-                "ipmi_password": "ADMIN",
+                "ipmi_address": "<IPMI Address of server>",
+                "ipmi_username": "<username>",
+                "ipmi_password": "<password>",
                 "network": {
                     "interfaces": [
                         {
-                            "default_gateway": "10.84.51.254",
-                            "ip_address": "10.84.51.12/24",
-                            "mac_address": "00:25:90:a9:1b:6c",
+                            "default_gateway": "<Gateway address of Server>",
+                            "ip_address": "<IP address of Server>",
+                            "mac_address": "<MAC address of Server>",
                             "name": "p4p1"
                         }
                     ],
                     "management_interface": "p4p1",
                     "provisioning": "kickstart"
                 },
-                "password": "c0ntrail123",
+                "password": "<password>",
                 "roles": [
                     "openstack", "contrail-controller", "contrail-analytics", "contrail-analyticsdb", "contrail-
     compute"
