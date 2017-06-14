@@ -1,4 +1,4 @@
-The sample combined json has been placed below
+The sample combined JSON to be used for provisioning Contrail Cluster using SM Lite by single JSON file is placed below 
 
 # Combined JSON
 
