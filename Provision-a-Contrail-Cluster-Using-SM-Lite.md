@@ -52,7 +52,7 @@ Example package is contrail-server-manager-installer_2.22~juno_all.deb
 
 _-ni option is used to reprovision an existing cluster, create a new cluster, or upgrade an existing cluster with a different version._
 
-Option 1 - Using JSONS:
+Option 1: Using JSONS
 
 a) If you are using R4.0 release package, then use the following command
 **`/opt/contrail/contrail_server_manager/provision_containers.sh -cj <cluster json path> -sj <server json path> -ij <image json path> --cluster-id <any_name_you_want>`**
