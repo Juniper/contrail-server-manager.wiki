@@ -7,7 +7,7 @@ The sample combined json has been placed below
     {
          "cluster": [
             {
-                "id": "all_in_one_cluster",
+                "id": "cluster1",
                 "parameters": {
                     "provision": {
                         "contrail_4": {
@@ -23,9 +23,9 @@ The sample combined json has been placed below
         ],
         "server": [
             {
-                "cluster_id": "all_in_one_cluster",
-                "domain": "contrail.juniper.net",
-                "id": "server12",
+                "cluster_id": "cluster1",
+                "domain": "sm-domain.com",
+                "id": "<Hostname of the server>",
                 "ipmi_address": "10.84.6.62",
                 "ipmi_username": "ADMIN",
                 "ipmi_password": "ADMIN",
@@ -53,8 +53,8 @@ The sample combined json has been placed below
         "image": [
             {
                 "category": "package",
-                "id": "test_docker_cloud_package_4_20",
-                "path": "/root/rdravid/contrail-cloud-docker_4.0.0.0-20-mitaka_trusty.tgz",
+                "id": "<ID>",
+                "path": "< Path to contrail-cloud-docker tgz>",
                 "type": "contrail-ubuntu-package",
                 "version": "mainline"
             }
