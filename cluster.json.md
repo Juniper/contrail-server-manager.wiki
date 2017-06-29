@@ -62,7 +62,7 @@
                             "bgp_port": 179,
                             "introspect_port": 8083,
                             "xmpp_server_port": 5269,
-                            "log_level": "SYS_NOTICE",
+                            "log_level": "SYS_NOTICE"
                         },
                         "dns_config": {
                             "introspect_port": 8092,
