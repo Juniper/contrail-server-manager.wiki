@@ -118,7 +118,7 @@ Command for listing docker image : docker images
         apt-get install contrail-nodemgr
 
     Redhat:
-        yum -y install contrail-vrouter-common
+        yum -y install contrail-vrouter-common contrail-vrouter contrail-vrouter-init
 
   2. Run the 'contrail-compute-setup' command as given in the link to provision vrouter-kernel mode successfully: [contrail-compute-setup command](https://github.com/Juniper/contrail-controller/tree/master/src/vnsw/provisioning)
 
