@@ -11,9 +11,6 @@
     #Autonomous system number
     router_asn = 64512
 
-    #Host from which the fab commands are triggered to install and provision
-    host_build = 'root@<Mgmt IP Address>'
-
     #Role definition of the hosts.
     env.roledefs = {
         'all': [host1],
@@ -22,7 +19,6 @@
         'contrail-compute': [host1],
         'contrail-analytics': [host1],
         'contrail-analyticsdb': [host1],
-        'build': [host_build],
     }
 
     #Hostnames
@@ -36,7 +32,6 @@
     # instead populate env.key_filename in testbed.py with public key.
     env.passwords = {
         host1: '<Password value>',
-        host_build: '<Password value>',
     }
     # The default WebUI password is the same as keystone admin password
     # You can modify it as follows:
