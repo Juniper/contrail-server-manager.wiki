@@ -75,7 +75,7 @@ This would involve reimaging the target systems (both openstack server and contr
 <pre>
         Use following command to start the provisioning.
 
-        i. <b>server-manager provision —cluster_id all_in_one_cluster combined_image_mainline</b>
+        i. <b>server-manager provision —-cluster_id all_in_one_cluster combined_image_mainline</b>
    
         After this step, SM will first provision the "openstack" role using the traditional
         SM model involving puppet manifests and following that, it will start provisioning 
