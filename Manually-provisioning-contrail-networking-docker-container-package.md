@@ -161,8 +161,14 @@ Command for listing docker image : docker images
     admin_user = admin
     admin_password = password
     admin_tenant_name = admin
+ 
+  4.  Configure the following configurations in the /etc/neutron/neutron.conf 
+      api_extensions_path=extensions:/usr/lib/python2.7/site-packages/neutron_plugin_contrail/extensions:/usr/lib/python2.7/site-packages/neutron_lbaas/extensions 
+      core_plugin=neutron_plugin_contrail.plugins.opencontrail.contrail_plugin.NeutronPluginContrailCoreV2
+      service_plugins=neutron_plugin_contrail.plugins.opencontrail.loadbalancer.v2.plugin.LoadBalancerPluginV2
+      contrail_extensions = ipam:neutron_plugin_contrail.plugins.opencontrail.contrail_plugin_ipam.NeutronPluginContrailIpam,policy:neutron_plugin_contrail.plugins.opencontrail.contrail_plugin_policy.NeutronPluginContrailPolicy,route-table:neutron_plugin_contrail.plugins.opencontrail.contrail_plugin_vpc.NeutronPluginContrailVpc,contrail:None
 
-  3. Restart the neutron-server
+  5. Restart the neutron-server
 
     service neutron-server restart
 
