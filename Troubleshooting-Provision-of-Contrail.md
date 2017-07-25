@@ -9,6 +9,10 @@ Section 3: Provisioning a Node
 Section 4: Monitoring and Inventory 
 
 
+
+********************************************
+
+
 Section 1: Setup of Server Manager
 
 1. Removing Existing Server Manager
@@ -57,9 +61,16 @@ Issue ./setup.sh --host-ip=<IP Address of Server Manager> during install
 12. The file /etc/bind/named.conf.options must also be checked if you see an error in cobbler DNS bring-up
 
 
+********************************************
+
+
 Section 2: Reimaging a Node
 
 1. If user sees issue where reimage stops to ask for input on ubuntu mirror to use, it is mostly a kickstart/kickseed issue. Please use the sample kickstarts/kickseeds in the /etc/contrail_smgr/kickstarts folder while adding image parameters.
+
+
+********************************************
+
 
 
 Section 3: Provisioning a Node
@@ -73,6 +84,9 @@ Puppetmaster sends a server certificate,The target verifies this certificate for
 · Cannot verify SSL certs
 
 The NTP of target servers is probably not in sync with the Server Manager node
+
+
+********************************************
 
 
 Section 4: Monitoring and Inventory
