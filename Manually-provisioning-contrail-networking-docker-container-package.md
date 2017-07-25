@@ -152,15 +152,6 @@ Command for listing docker image : docker images
     admin_password = password
     admin_tenant_name = admin
     auth_url = http://192.168.1.241:5000/v2.0
-
-    [keystone_authtoken]
-    #Specify keystone vip here
-    auth_host = 192.168.1.241
-    auth_port = 5000
-    auth_protocol = http
-    admin_user = admin
-    admin_password = password
-    admin_tenant_name = admin
  
   4.  Configure the following configurations in the /etc/neutron/neutron.conf 
 
