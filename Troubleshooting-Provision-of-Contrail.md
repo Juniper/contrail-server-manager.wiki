@@ -1,7 +1,11 @@
 Table of Contents 
+
 Section 1: Setup of Server Manager
+
 Section 2: Reimaging a Node
-Section 3: Upgrading Server Manager 
+
+Section 3: Provisioning a Node
+
 Section 4: Monitoring and Inventory 
 
 
@@ -44,9 +48,7 @@ Ensure that /etc/hosts file has an entry for <IP Address of SMgr> <hostname>
 
 Issue ./setup.sh --host-ip=<IP Address of Server Manager> during install
 
-4. Issue: AH00526: Syntax error on line 9 of /etc/apache2/sites-enabled/puppetmaster.conf: Invalid command 'PassengerHighPerformance', perhaps misspelled or defined by a module not included in the server configuration Action 'configtest' failed. During install, ./setup.sh fails due to this error during puppetmaster-passenger install. Please check if passenger.conf and passenger.load and present in /etc/apache2/mods-
-
-available and /etc/apache2/mods-enabled. If yes, please issue a2enmod passenger.
+4. Issue: AH00526: Syntax error on line 9 of /etc/apache2/sites-enabled/puppetmaster.conf: Invalid command 'PassengerHighPerformance', perhaps misspelled or defined by a module not included in the server configuration Action 'configtest' failed. During install, ./setup.sh fails due to this error during puppetmaster-passenger install. Please check if passenger.conf and passenger.load and present in /etc/apache2/mods-available and /etc/apache2/mods-enabled. If yes, please issue a2enmod passenger.
 
 5. If SM fails in image add during first image add, it is most likely cobbler issue. Please check the dhcp.template and named.template.
 
@@ -54,9 +56,11 @@ available and /etc/apache2/mods-enabled. If yes, please issue a2enmod passenger.
 
 12. The file /etc/bind/named.conf.options must also be checked if you see an error in cobbler DNS bring-up
 
+
 Section 2: Reimaging a Node
 
 1. If user sees issue where reimage stops to ask for input on ubuntu mirror to use, it is mostly a kickstart/kickseed issue. Please use the sample kickstarts/kickseeds in the /etc/contrail_smgr/kickstarts folder while adding image parameters.
+
 
 Section 3: Provisioning a Node
 
@@ -70,7 +74,8 @@ Puppetmaster sends a server certificate,The target verifies this certificate for
 
 The NTP of target servers is probably not in sync with the Server Manager node
 
-Section 5: Monitoring and Inventory
+
+Section 4: Monitoring and Inventory
 
 1. I find that Monitoring and Inventory features are not showing any data. Why?
 
