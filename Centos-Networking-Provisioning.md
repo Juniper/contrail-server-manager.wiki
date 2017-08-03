@@ -1,0 +1,62 @@
+This page describes provisioning of Contrail networking on Centos. 
+
+# Prerequisites
+* Centos 7.3 (1611)
+* 3 nodes with centos-minimal (openstack, compute, contrail network node)
+* Contrail-Networking-Docker for centos
+* Contrail-Openstack-Packages.tgz (for nova compute packages)
+
+# Bringing up openstack (via FAB)
+* Download contrail-install-packages rpm from github-build or continuous build server (centos71 is the OS name).
+* install the rpm (`yum install contrail-install-packages-4.0.1.0-25~mitaka.el7.centos.noarch.rpm`)
+* run  `/opt/contrail/contrail_packages/setup.sh`
+* goto ` cd /opt/contrail/utils`
+* Copy your testbed.py to `fabfile/testbeds/`. Ensure to cfgm role as fab if openstack has its own rabbitmq cluster. It would be better if keystone_password is explicitly configured.
+* Install Openstack packages ( `fab install_orchestrator` )
+* Configure Openstack now ( `fab setup_orchestrator` )
+* Setup the rabbitmq_cluster ( `fab setup_rabbitmq_cluster` )
+* Install Neutron-Server on openstack node (`yum install openstack-neutron`)
+* Edit  `/opt/contrail/bin/quantum-server-setup.sh` and remove all contrail-plugin configurations. Else this will configure contrail-plugin as well.
+* Run `/opt/contrail/bin/quantum-server-setup.sh`
+* Configure neutron server endpoints : 
+>     /opt/contrail/bin/setup-quantum-in-keystone \
+>      --ks_server_ip  <keystone-ctrl-data-ip> \
+>      --quant_server_ip  <keystone-control-data-ip> \
+>      --tenant  admin \
+>      --user admin \
+>      --password <keystone-password> \
+>      --svc_password <keystone-password> \
+>      --svc_tenant_name  service \
+>      --root_password None \
+>      --region_name RegionOne
+
+* Verify `glance image-list`, `nova list`, `keystone endpoint-list` are working
+* edit `/etc/neutron/neutron.conf` keystone_authtoken/admin_tenant_name to service
+
+# Provisioning Contrail-Networking
+* Add cluster with keystone password same above
+* Add external keystone server.
+* Configure about openstack_manage_amqp flag and external_rabbitmq_servers under contrail_4 )
+* To configure neutron-plugin on openstack (provide external_openstack_servers under contrail_4 )
+* Add at-least 2 servers to Server-Manager. (1 with contrail-compute and another with contrail-controller, contrail-analytics, contrail-analyticsdb)
+* Variable names:
+>            "parameters": {
+>                "provision": {
+>                    "contrail_4": {
+>                        "global_config": {
+>                            "external_openstack_servers": "<openstack-mgmt-ip>",
+>                            "external_rabbitmq_servers": "<rabbitmq-host>"
+>                        }
+>                    "openstack": {
+>                        "external_openstack_ip": "<openstack-ctrl-data-ip>",
+>                        "openstack_manage_amqp": false
+>                        },
+>                        "keystone": {
+>                            "admin_password": "<keystone-admin-password>"
+>                        }
+>                    }
+>                },
+
+# Known Behavior
+
+# Limitations
