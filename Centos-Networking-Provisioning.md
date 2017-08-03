@@ -1,7 +1,7 @@
 This page describes provisioning of Contrail networking on Centos. 
 
 # Prerequisites
-* Centos 7.3 (1611)
+* Centos 7.3 (CentOS-7-x86_64-Minimal-1611.iso)
 * 3 nodes with centos-minimal (openstack, compute, contrail network node)
 * Contrail-Networking-Docker for centos
 * Contrail-Openstack-Packages.tgz (for nova compute packages)
@@ -48,7 +48,7 @@ This page describes provisioning of Contrail networking on Centos.
 * To configure neutron-plugin on openstack (provide external_openstack_servers under contrail_4 )
 * Add at-least 2 servers to Server-Manager. (1 with contrail-compute and another with contrail-controller, contrail-analytics, contrail-analyticsdb)
 * Ensure target centos nodes have internet connectivity.
-* Issue provisioning
+* Issue provisioning.
 * Variable names for cluster configuration:
 >            "parameters": {
 >                "provision": {
@@ -69,5 +69,8 @@ This page describes provisioning of Contrail networking on Centos.
 
 
 # Known Behavior
+* default tenant_name should be same compute and openstack. ansible provisioning configures `services` but openstack configured with above steps will have `service`
 
 # Limitations
+* contrail-compute and other contrail-roles can't be on same node. This was causing failure for analytics container to fail. and nova-compute may fail to come
+* Internet connectivity is needed for provisioning (this is old requirement of centos provisioning via SM)
