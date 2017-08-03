@@ -33,13 +33,23 @@ This page describes provisioning of Contrail networking on Centos.
 * Verify `glance image-list`, `nova list`, `keystone endpoint-list` are working
 * edit `/etc/neutron/neutron.conf` keystone_authtoken/admin_tenant_name to service
 
+# Add packages for nova-compute (to be followed after adding contrail-networking-docker image)
+* download contrail-openstack-packages.tgz
+* untar contrail-openstack-packages.tgz at a folder (e.g /tmp/cento-os-packages/ )
+* copy rpm from above to SM image repo location ( cp *.rpm /var/www/html/contrail/repo/<centos-networking-image-id>/contrail-repo )
+* `cd /var/www/html/contrail/repo/<centos-networking-image-id>/contrail-repo`
+* `createrepo .`
+* `cobbler reposync --only=<centos-networking-image-id>`
+
 # Provisioning Contrail-Networking
 * Add cluster with keystone password same above
 * Add external keystone server.
 * Configure about openstack_manage_amqp flag and external_rabbitmq_servers under contrail_4 )
 * To configure neutron-plugin on openstack (provide external_openstack_servers under contrail_4 )
 * Add at-least 2 servers to Server-Manager. (1 with contrail-compute and another with contrail-controller, contrail-analytics, contrail-analyticsdb)
-* Variable names:
+* Ensure target centos nodes have internet connectivity.
+* Issue provisioning
+* Variable names for cluster configuration:
 >            "parameters": {
 >                "provision": {
 >                    "contrail_4": {
@@ -56,6 +66,7 @@ This page describes provisioning of Contrail networking on Centos.
 >                        }
 >                    }
 >                },
+
 
 # Known Behavior
 
