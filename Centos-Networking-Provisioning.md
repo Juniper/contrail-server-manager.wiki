@@ -31,7 +31,7 @@ This page describes provisioning of Contrail networking on Centos.
 >      --region_name RegionOne
 
 * Verify `glance image-list`, `nova list`, `keystone endpoint-list` are working
-* edit `/etc/neutron/neutron.conf` keystone_authtoken/admin_tenant_name to service
+* edit `/etc/neutron/neutron.conf` keystone_authtoken/admin_tenant_name to service. by default it is empty. for RBAC, it is needed, else use no-auth for aaa-mode.
 
 # Add packages for nova-compute (to be followed after adding contrail-networking-docker image)
 * download contrail-openstack-packages.tgz
@@ -69,7 +69,8 @@ This page describes provisioning of Contrail networking on Centos.
 
 
 # Known Behavior
-* default tenant_name should be same compute and openstack. ansible provisioning configures `services` but openstack configured with above steps will have `service`
+* default tenant_name should be same compute and openstack. ansible provisioning configures `services` but openstack configured with above steps will have `service`.
+* Change /etc/nova/nova.conf (compute node), change `services` to `service` and restart openstack-nova-compute service, else launching VM will fail.
 
 # Limitations
 * contrail-compute and other contrail-roles can't be on same node. This was causing failure for analytics container to fail. and nova-compute may fail to come
