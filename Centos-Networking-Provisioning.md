@@ -16,6 +16,7 @@ This page describes provisioning of Contrail networking on Centos.
 * Configure Openstack now ( `fab setup_orchestrator` )
 * Setup the rabbitmq_cluster ( `fab setup_rabbitmq_cluster` )
 * Install Neutron-Server on openstack node (`yum install openstack-neutron`)
+* yum install neutron-plugin-contrail python-neutron-lbaas contrail-heat
 * Edit  `/opt/contrail/bin/quantum-server-setup.sh` and remove all contrail-plugin configurations. Else this will configure contrail-plugin as well.
 * Run `/opt/contrail/bin/quantum-server-setup.sh`
 * Configure neutron server endpoints : 
