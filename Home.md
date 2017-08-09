@@ -11,5 +11,5 @@ Welcome to the contrail-server-manager wiki!
 ## Xenial-Newton
 * [Xenial/newton Provisioning Steps](https://github.com/Juniper/contrail-server-manager/wiki/using-sm-lite-for-xenial-16.04)
 
-## Centos-Netoworking
+## Centos-Networking
 * https://github.com/Juniper/contrail-server-manager/wiki/Centos-Networking-Provisioning
