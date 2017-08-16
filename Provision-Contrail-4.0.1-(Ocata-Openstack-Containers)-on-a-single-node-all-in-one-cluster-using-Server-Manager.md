@@ -1,5 +1,14 @@
 # Introduction
 
+This Wiki describes the process involved in bringing up an All-in-One Contrail Cluster based on Openstack Docker Containers (Ocata).
+
+The steps involved is exactly same as described in [this page ](https://github.com/Juniper/contrail-server-manager/wiki/Provisioning-using-SM-for-an-all-in-one-single-node-configuration). The only change will be in the contents of the cluster JSON which now also holds parameters relevant to the Ocata Openstack provisioning in addition to the Contrail parameters.
+
+
+# Known Issues
+[Bug 1711236](https://launchpad.net/bugs/1711236)
+%<------------------------- WORK IN PROGRESS 
+
 This documents describes step by step instructions to provision contrail docker containers using server manager.
 This WIKI describes provisioning all roles in one target node. A separate WIKI will cover the provisioning of roles across multiple nodes and including HA. The following steps are covered as part of the end-to-end deployment process. Some of the steps are needed to be done only once, some other steps would need to be repeated for every new provisioning and there are certain manual steps described below, which are primarily to work around issues present, which would be addressed either as part of bug fixes available in later builds or changes to the deployment process itself.
 
@@ -87,5 +96,4 @@ This would involve reimaging the target systems (both openstack server and contr
 </pre>
 Provisioning is now complete. You can confirm this by creating VN and spawning VMs from the 
 openstack node.
-
-# Known Issues
+------------------------>%
