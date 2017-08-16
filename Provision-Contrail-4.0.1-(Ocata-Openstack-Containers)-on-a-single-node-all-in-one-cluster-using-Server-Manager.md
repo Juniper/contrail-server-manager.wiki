@@ -8,27 +8,74 @@ The steps involved is exactly same as described in [this page ](https://github.c
 # Contrail (Container) Cluster JSON
 
     {
-        "cluster" : [
-            {
-                "id": "cluster1",
-                "parameters" : {
-                    "domain": "sm-domain.com",                                                
-                    "subnet_mask": "255.255.255.0",
-                    "gateway": "<Gateway address of Cluster>",
-                    "provision": {
-                        "contrail_4": {
+    "cluster" : [
+        {
+            "id": "single_node_kolla",
+            "email": "ramprackash@gmail.com",
+            "parameters" : {
+                "domain": "sm-domain.com",
+                "subnet_mask": "255.255.255.0",
+                "gateway": "192.168.121.1",
+                "provision": {
+                    "contrail": {
+                        "kernel_upgrade": false
+                    },
+                    "openstack":{
+                        "region": "RegionOne",
+                        "multi_tenancy": true,
+                        "openstack_manage_amqp": true,
+                        "enable_ceilometer": false,
+                        "keystone" : {
+                            "ip": "192.168.1.23",
+                            "version": "v2.0",
+                            "admin_password": "c0ntrail123",
+                            "admin_token": "c0ntrail123",
+                            "admin_user": "admin",
+                            "admin_tenant": "admin",
+                            "auth_protocol": "http",
+                            "mysql_service_password": "c0ntrail123",
+                            "auth_port": 35357
                         },
-                        "contrail": {
+                        "neutron": {
+                            "shared_secret": "c0ntrail123"
                         },
-                        "openstack":{
-                            "openstack_manage_amqp": true
+                        "ha": {
+                            "internal_vip": "192.168.1.23",
+                            "external_vip": "192.168.1.23"
                         }
+                    },
+                    "contrail_4": {
+                        "global_config": {
+                            "external_rabbitmq_servers": "192.168.1.23"
+                        },
+                        "rabbitmq_config": {
+                            "user": "openstack",
+                            "password": "c0ntrail123"
+                        }
+                    },
+                    "kolla_globals": {
+                        "metadata_secret": "c0ntrail123",
+                        "keystone_admin_url": "{{ admin_protocol }}://{{ kolla_internal_fqdn }}:{{ keystone_admin_port }}",
+                        "keystone_internal_url": "{{ internal_protocol }}://{{ kolla_internal_fqdn }}:{{ keystone_public_port }}",
+                        "keystone_public_url": "{{ public_protocol }}://{{ kolla_external_fqdn }}:{{ keystone_public_port }}",
+                        "kolla_base_distro": "ubuntu",
+                        "openstack_release": "4.0.0",
+                        "kolla_internal_vip_address": "192.168.1.23",
+                        "enable_haproxy": "no",
+                        "docker_registry": "192.168.1.1:4000",
+                        "enable_nova": "yes",
+                        "enable_nova_compute": "no",
+                        "network_interface": "eth1",
+                        "neutron_external_interface": "eth2",
+                        "neutron_plugin_agent": "openvswitch",
+                        "enable_neutron_opencontrail": "yes",
+                        "contrail_api_interface_address": "192.168.1.23"
                     }
                 }
             }
-        ]
-    }
-
+        }
+    ]
+}
 
 
 # Known Issues
