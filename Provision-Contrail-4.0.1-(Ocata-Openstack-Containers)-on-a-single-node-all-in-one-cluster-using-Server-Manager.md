@@ -2,11 +2,39 @@
 
 This Wiki describes the process involved in bringing up an All-in-One Contrail Cluster based on Openstack Docker Containers (Ocata).
 
-The steps involved is exactly same as described in [this page ](https://github.com/Juniper/contrail-server-manager/wiki/Provisioning-using-SM-for-an-all-in-one-single-node-configuration). The only change will be in the contents of the cluster JSON which now also holds parameters relevant to the Ocata Openstack provisioning in addition to the Contrail parameters.
+The steps involved is exactly same as described in [this page ](https://github.com/Juniper/contrail-server-manager/wiki/Provisioning-using-SM-for-an-all-in-one-single-node-configuration). The only change will be in the contents of the cluster JSON which now also holds parameters relevant to the Ocata Openstack provisioning in addition to the Contrail parameters. A sample cluster JSON is given below:
+
+
+# Contrail (Container) Cluster JSON
+
+    {
+        "cluster" : [
+            {
+                "id": "cluster1",
+                "parameters" : {
+                    "domain": "sm-domain.com",                                                
+                    "subnet_mask": "255.255.255.0",
+                    "gateway": "<Gateway address of Cluster>",
+                    "provision": {
+                        "contrail_4": {
+                        },
+                        "contrail": {
+                        },
+                        "openstack":{
+                            "openstack_manage_amqp": true
+                        }
+                    }
+                }
+            }
+        ]
+    }
+
 
 
 # Known Issues
 [Bug 1711236](https://launchpad.net/bugs/1711236)
+
+
 %<------------------------- WORK IN PROGRESS 
 
 This documents describes step by step instructions to provision contrail docker containers using server manager.
