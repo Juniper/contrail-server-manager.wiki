@@ -2,6 +2,11 @@
 
 This Wiki describes the process involved in bringing up an All-in-One Contrail Cluster based on Openstack Docker Containers (Ocata). This Wiki is based on build 28 of Server Manager.
 
+## Target Requirements for Ocata Containers
+* Ubuntu 16.04.2
+* /etc/apt/sources.list should contain the default upstream repositories for Ubuntu Xenial.
+  If the node was re-imaged using SM or if "preconfig.py" was run for any reason, please revert the sources.list file manually and do "apt-get update" before continuing.
+ 
 The steps involved is exactly same as described in [this page ](https://github.com/Juniper/contrail-server-manager/wiki/Provisioning-using-SM-for-an-all-in-one-single-node-configuration). The only change will be in the contents of the cluster JSON which now also holds parameters relevant to the Ocata Openstack provisioning in addition to the Contrail parameters. A sample cluster JSON is given below:
 
 
