@@ -13,7 +13,7 @@ This Wiki describes the process involved in bringing up an All-in-One Contrail C
 The steps involved is exactly same as described in [this page ](https://github.com/Juniper/contrail-server-manager/wiki/Provisioning-using-SM-for-an-all-in-one-single-node-configuration). The only change will be in the contents of the cluster JSON which now also holds parameters relevant to the Ocata Openstack provisioning in addition to the Contrail parameters. A sample cluster JSON is given below:
 
 
-# Contrail (Container) Cluster JSON
+### Contrail (Container) Cluster JSON
 
     {
     "cluster" : [
