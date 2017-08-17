@@ -1,6 +1,6 @@
 # Introduction
 
-This Wiki describes the process involved in bringing up an All-in-One Contrail Cluster based on Openstack Docker Containers (Ocata).
+This Wiki describes the process involved in bringing up an All-in-One Contrail Cluster based on Openstack Docker Containers (Ocata). This Wiki is based on build 28 of Server Manager.
 
 The steps involved is exactly same as described in [this page ](https://github.com/Juniper/contrail-server-manager/wiki/Provisioning-using-SM-for-an-all-in-one-single-node-configuration). The only change will be in the contents of the cluster JSON which now also holds parameters relevant to the Ocata Openstack provisioning in addition to the Contrail parameters. A sample cluster JSON is given below:
 
@@ -11,7 +11,6 @@ The steps involved is exactly same as described in [this page ](https://github.c
     "cluster" : [
         {
             "id": "single_node_kolla",
-            "email": "ramprackash@gmail.com",
             "parameters" : {
                 "domain": "sm-domain.com",
                 "subnet_mask": "255.255.255.0",
@@ -77,6 +76,8 @@ The steps involved is exactly same as described in [this page ](https://github.c
     ]
 }
 
+
+For details on the parameters inside the "kolla_globals" section, please refer to [descriptions for each parameter in this file](https://github.com/Juniper/contrail-ansible/blob/master/kolla-ansible/etc/kolla/globals.yml.original)
 
 # Known Issues
 [Bug 1711236](https://launchpad.net/bugs/1711236)
