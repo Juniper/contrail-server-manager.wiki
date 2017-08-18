@@ -82,7 +82,7 @@ The steps involved is exactly same as described in [this page ](https://github.c
             }
         }
     ]
-}
+    }
 
 
 For details on the parameters inside the "kolla_globals" section, please refer to [descriptions for each parameter in this file](https://github.com/Juniper/contrail-ansible/blob/master/kolla-ansible/etc/kolla/globals.yml.original)
