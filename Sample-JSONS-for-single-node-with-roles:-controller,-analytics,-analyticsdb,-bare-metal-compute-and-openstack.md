@@ -18,10 +18,10 @@ The compute node can be a container or a bare-metal compute based on the value o
     {
         "cluster" : [
             {
-                "id": "cluster1",
+                "id": "<Cluster name>",
                 "parameters" : {
-                    "domain": "sm-domain.com",                                                
-                    "subnet_mask": "255.255.255.0",
+                    "domain": "<Domain name>",                                                
+                    "subnet_mask": "<Subnet mask>",
                     "gateway": "<Gateway address of Cluster>",
                     "provision": {
                         "contrail_4": {
@@ -29,7 +29,10 @@ The compute node can be a container or a bare-metal compute based on the value o
                         "contrail": {
                         },
                         "openstack":{
-                            "openstack_manage_amqp": true
+                            "openstack_manage_amqp": true,
+                            "keystone": {
+                                "admin_password": <WebUI Login Password>
+                            }
                         }
                     }
                 }
