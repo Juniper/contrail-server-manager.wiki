@@ -46,7 +46,7 @@ The compute node can be a container or a bare-metal compute based on the value o
         "image": [
             {
                 "category": "image",
-                "id": "ubuntu-14.04.04",
+                "id": "ubuntu-14_04_04",
                 "parameters": {
                     "kickseed": "/etc/contrail_smgr/kickstarts/contrail-ubuntu_trusty.seed",
                     "kickstart": "/etc/contrail_smgr/kickstarts/contrail-ubuntu_trusty.ks"
@@ -64,7 +64,7 @@ The compute node can be a container or a bare-metal compute based on the value o
         "image": [
             {
                 "category": "package",
-                "id": "<ID>",
+                "id": "<ID.The image id cannot begin with a number and can contain only alphanumeric and _ characters in it>",
                 "path": "< Path to contrail-cloud-docker tgz>",
                 "type": "contrail-ubuntu-package",
                 "version": "mainline"
