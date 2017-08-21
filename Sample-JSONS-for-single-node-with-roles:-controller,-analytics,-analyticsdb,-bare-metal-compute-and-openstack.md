@@ -31,7 +31,7 @@ The compute node can be a container or a bare-metal compute based on the value o
                         "openstack":{
                             "openstack_manage_amqp": true,
                             "keystone": {
-                                "admin_password": <WebUI Login Password>
+                                "admin_password": <Contrail WebUI Login Password>
                             }
                         }
                     }
