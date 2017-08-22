@@ -2,7 +2,7 @@ Below is a sample cluster json file.
 There is provision for using standard switch or DVS for control_data, interface, mgmt interface. Standard switch config is specified at the server level. 
 
     {
-    "cluster": [
+      "cluster": [
         {
             "id": "vcenter_five_node", 
             "parameters": {
@@ -61,7 +61,7 @@ There is provision for using standard switch or DVS for control_data, interface,
                 }
             }
         }
-    ]
+      ]
     }
 
 Below is the sample server json. The contrail-vcenter-plugin and contrail-vcenter-compute are additional roles in the clsuter. The vcenter-plugin runs in container.
