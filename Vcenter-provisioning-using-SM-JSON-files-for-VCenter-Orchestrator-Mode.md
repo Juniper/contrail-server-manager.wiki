@@ -75,3 +75,94 @@ Below is the cluster json sample
         }
     ]
     }
+
+Below is the server json
+
+    {
+    "server": [
+        {
+            "cluster_id": "cluster-esxi-new", 
+            "contrail": {
+                "control_data_interface": "eth1"
+            }, 
+            "domain": "contrail.juniper.net", 
+            "host_name": "controller1-b7s28", 
+            "id": "controller1-b7s28", 
+            "network": {
+                "interfaces": [
+                    {
+                        "dhcp": true, 
+                        "ip_address": "10.84.29.59", 
+                        "mac_address": "00:50:56:a6:47:72", 
+                        "name": "eth0"
+                    }, 
+                    {
+                        "default_gateway": "10.84.5.254", 
+                        "dhcp": false, 
+                        "ip_address": "192.168.100.101/24", 
+                        "mac_address": "00:50:56:a6:4d:38", 
+                        "name": "eth1"
+                    }
+                ], 
+                "management_interface": "eth0"
+            }, 
+            "password": "c0ntrail123", 
+            "roles": [
+                "contrail-controller", 
+                "contrail-analytics", 
+                "contrail-analyticsdb", 
+                "contrail-vcenter-plugin"
+            ]
+        }, 
+        {
+            "cluster_id": "cluster-esxi-new", 
+            "contrail": {
+                "control_data_interface": "eth1"
+            }, 
+            "domain": "contrail.juniper.net", 
+            "host_name": "computevm-b7s28", 
+            "id": "computevm-b7s28", 
+            "ip_address": "10.84.29.54", 
+            "network": {
+                "interfaces": [
+                    {
+                        "dhcp": true, 
+                        "ip_address": "10.84.29.54", 
+                        "mac_address": "00:50:56:05:ba:ba", 
+                        "name": "eth0"
+                    }, 
+                    {
+                        "default_gateway": "10.84.5.254", 
+                        "dhcp": false, 
+                        "ip_address": "192.168.100.28/24", 
+                        "mac_address": "00:50:56:05:bb:bb", 
+                        "name": "eth1"
+                    }
+                ], 
+                "management_interface": "eth0"
+            }, 
+            "parameters": {
+                "esxi_parameters": {
+                    "cluster": "kp_cluster11", 
+                    "contrail_vm": {
+                        "control_data_pg": "control_data", 
+                        "control_data_switch": "vSwitch1", 
+                        "mgmt_pg": "mgmt-pg", 
+                        "vmdk": "/root/vmdk/vmdk.tar"
+                    }, 
+                    "datacenter": "kp_datacenter11", 
+                    "datastore": "/vmfs/volumes/datastore1", 
+                    "name": "10.84.29.28", 
+                    "password": "c0ntrail123", 
+                    "username": "root", 
+                    "validate_certs": false, 
+                    "vcenter_server": "server1"
+                }
+            }, 
+            "password": "c0ntrail123", 
+            "roles": [
+                "contrail-compute"
+            ]
+        }
+    ]
+    }
