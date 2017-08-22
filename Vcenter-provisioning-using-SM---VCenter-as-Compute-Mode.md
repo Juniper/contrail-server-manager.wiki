@@ -1,3 +1,17 @@
+Below is image.json file to add contrail package for vcenter-compute mode provisioning:
+
+{
+"image": [
+    {   
+        "category": "package",
+        "id": "contrail_vc_compute",
+        "path": "/root/contrail-cloud-docker_4.0.1.0-39-mitaka_trusty.tgz",
+        "type": "contrail-ubuntu-package",
+        "version": "4.0.1-39"                     
+    }
+]
+}
+
 Below is a sample cluster json file. 
 There is provision for using standard switch or DVS for control_data, interface, mgmt interface. Standard switch config is specified at the server level. 
 Copy the vmdk ovf from xxxxlocation? to SM, create ovf tar. Update the tar path in server.json for contrail-compute role.
@@ -198,6 +212,3 @@ Below is the sample server json. The contrail-vcenter-plugin and contrail-vcente
         }
     ]
     }
-
-Below is the image json for vcenter compute mode:
-
