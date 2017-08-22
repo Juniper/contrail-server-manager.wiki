@@ -1,6 +1,6 @@
 Below is image.json file to add contrail package for vcenter-compute mode provisioning:
 
-{
+    {
 "image": [
     {   
         "category": "package",
@@ -10,7 +10,7 @@ Below is image.json file to add contrail package for vcenter-compute mode provis
         "version": "4.0.1-39"                     
     }
 ]
-}
+    }
 
 Below is a sample cluster json file. 
 There is provision for using standard switch or DVS for control_data, interface, mgmt interface. Standard switch config is specified at the server level. 
