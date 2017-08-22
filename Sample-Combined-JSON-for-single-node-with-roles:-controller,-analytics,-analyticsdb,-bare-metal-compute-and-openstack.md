@@ -15,7 +15,10 @@ The sample combined JSON to be used for provisioning Contrail Cluster using SM L
                         "contrail": {
                         },
                         "openstack": {
-                            "openstack_manage_amqp": true
+                            "openstack_manage_amqp": true,
+                            "keystone": {
+                                "admin_password": <Contrail WebUI Login Password>
+                            }
                         }
                     }
                 }
