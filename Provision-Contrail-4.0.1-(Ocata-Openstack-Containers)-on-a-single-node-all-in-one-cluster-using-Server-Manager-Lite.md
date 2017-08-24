@@ -52,9 +52,9 @@ Example package is contrail-server-manager-installer_4.0.1.0-13~ocata_all.deb
         -cid|--cluster-id <cluster-id>
         -sku|--sku <openstack-sku>
 
-_-ni option is used to reprovision an existing cluster, create a new cluster, or upgrade an existing cluster with a different version.
+_-ni option is used to reprovision an existing cluster, create a new cluster, or upgrade an existing cluster with a different version._
 
--sku option MUST be used to provision Ocata containers_
+_-sku option MUST be used to provision Ocata containers_
 
 ** NOTE: There is no testbed.py support to provision Ocata
 
@@ -76,8 +76,7 @@ For details on the parameters inside the "kolla_globals" section, please refer t
 
 [Sample JSONs for all in one node](https://github.com/Juniper/contrail-server-manager/wiki/Sample-Combined-JSON-for-provisioning-Ocata-Openstack-based-All-in-One-Node-for-SM-Lite)
 
- - Coming Soon -
-[Sample Combined JSON for all in one node](https://github.com/Juniper/contrail-server-manager/wiki/Sample-Combined-JSON-for-single-node-with-roles:-controller,-analytics,-analyticsdb,-bare-metal-compute-and-openstack)
+ *Coming Soon:*
 
 [Sample JSONs for a Multi-Node Contrail-HA cluster](https://github.com/Juniper/contrail-server-manager/wiki/Sample-JSONs-for-a-Multi-(Seven)-Node-Contrail-HA-Cluster)
 
