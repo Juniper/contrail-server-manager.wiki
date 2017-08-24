@@ -1,5 +1,3 @@
-## !! WORK IN PROGRESS - DO NOT USE !!
-
 ## Server Manager Lite Overview
 Server Manager Lite is a "no-frills" version of Server Manager. Except for reimage, rest of the functionality is same as Server Manager.
 
@@ -54,8 +52,9 @@ Example package is contrail-server-manager-installer_4.0.1.0-13~ocata_all.deb
         -cid|--cluster-id <cluster-id>
         -sku|--sku <openstack-sku>
 
-_-ni option is used to reprovision an existing cluster, create a new cluster, or upgrade an existing cluster with a different version._
-_-sku option MUST be used to provision Ocata containers
+_-ni option is used to reprovision an existing cluster, create a new cluster, or upgrade an existing cluster with a different version.
+
+-sku option MUST be used to provision Ocata containers_
 
 ** NOTE: There is no testbed.py support to provision Ocata
 
