@@ -98,6 +98,7 @@
                         "keystone_admin_url": "{{ admin_protocol }}://{{ kolla_internal_fqdn }}:{{ keystone_admin_port }}",
                         "keystone_internal_url": "{{ internal_protocol }}://{{ kolla_internal_fqdn }}:{{ keystone_public_port }}",
                         "keystone_public_url": "{{ public_protocol }}://{{ kolla_external_fqdn }}:{{ keystone_public_port }}",
+                        "horizon_port": 8898,
                         "kolla_base_distro": "ubuntu",
                         "openstack_release": "4.0.0",
                         "kolla_internal_vip_address": "192.168.1.23",
