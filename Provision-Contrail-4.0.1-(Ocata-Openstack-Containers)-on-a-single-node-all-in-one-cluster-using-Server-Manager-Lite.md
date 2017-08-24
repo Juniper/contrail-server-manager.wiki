@@ -78,9 +78,9 @@ For details on the parameters inside the "kolla_globals" section, please refer t
 
  *Coming Soon:*
 
-[Sample JSONs for a Multi-Node Contrail-HA cluster](https://github.com/Juniper/contrail-server-manager/wiki/Sample-JSONs-for-a-Multi-(Seven)-Node-Contrail-HA-Cluster)
+[Sample JSONs for a Multi-Node Contrail-HA cluster](https://github.com/Juniper/contrail-server-manager/wiki/Sample-JSONs-for-Multi-node)
 
-[Sample JSONs for a Multi-Node Contrail-HA and OpenStack-HA cluster](https://github.com/Juniper/contrail-server-manager/wiki/Sample-JSONs-for-a-Six-Node-Contrail-HA-and-OpenStack-HA-Cluster)
+[Sample JSONs for a Multi-Node Contrail-HA and OpenStack-HA cluster](https://github.com/Juniper/contrail-server-manager/wiki/Sample-JSONs-for-Multi-node)
 
-[Sample Tested.py file](https://github.com/Juniper/contrail-server-manager/wiki/Sample-All-In-One-Testbed.py-file-for-Provisioning-Containers-with-SM-Lite)
+
 ### Known issues:
