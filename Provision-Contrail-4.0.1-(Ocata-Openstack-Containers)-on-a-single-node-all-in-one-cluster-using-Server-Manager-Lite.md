@@ -26,15 +26,17 @@ Verify that the VM has been setup correctly with the correct hostname/domain det
 
 "hostname -f" should return < hostname >.< domain_name >
 
-**Before you install the SM lite package please ensure that the sources.list is empty and present and /etc/apt/sources.list.d/ is not pointing to any external or local repos.**
-
-**As of now, SM lite install is only supported on Ubuntu 14.04.5 and 16.04.2 **
+### SM Lite Node Requirements for Ocata Containers
+* Ubuntu 16.04.2
+* Two or more interfaces - neutron_server hijacks the interface that is given as neutron_external_interface.
+* /etc/apt/sources.list should contain the default upstream repositories for Ubuntu Xenial.
+  If the node was re-imaged using SM or if "preconfig.py" was run for any reason, please revert the sources.list file manually and do "apt-get update" before continuing.
 
 ## SM installer
 Use regular contrail-server-manager-installer debian package. 
-Example package is contrail-server-manager-installer_2.22~juno_all.deb
+Example package is contrail-server-manager-installer_4.0.1.0-13~ocata_all.deb
 
-**`dpkg –i </github-build/mainline/<build_number>/ubuntu-14-04/mitaka/artifacts/contrail-server-manager-installer_4.0.0.0-<build-number>~mitaka_all.deb>`**
+**`dpkg –i </github-build/R4.0/<build_number>/ubuntu-16-04/ocata/artifacts/contrail-server-manager-installer_4.0.1.0-<build-number>~ocataa_all.deb>`**
 
 ### SM-Lite install/provision
 
@@ -53,20 +55,12 @@ Example package is contrail-server-manager-installer_2.22~juno_all.deb
         -sku|--sku <openstack-sku>
 
 _-ni option is used to reprovision an existing cluster, create a new cluster, or upgrade an existing cluster with a different version._
+_-sku option MUST be used to provision Ocata containers
 
-Option 1: Using JSONS
+** NOTE: There is no testbed.py support to provision Ocata
 
-a) If you are using R4.0 release package, then use the following command
-**`/opt/contrail/contrail_server_manager/provision_containers.sh -cj <cluster json path> -sj <server json path> -ij <image json path>`**
-
-b) If you are using post R4.0 release packages, then use the following command
-**`/opt/contrail/contrail_server_manager/provision_containers.sh -j <combined json path>`**
-
-Option 2: Using testbed.py and contrail-cloud-docker tgz
-
-REMEMBER TO CHANGE ROLES as per [this file](https://github.com/Juniper/contrail-server-manager/wiki/Sample-All-In-One-Testbed.py-file-for-Provisioning-Containers-with-SM-Lite)
-
-**`/opt/contrail/contrail_server_manager/provision_containers.sh -t <testbed.py path> -c </github-build/mainline/<build_number>/ubuntu-14-04/mitaka/artifacts/contrail-cloud-docker_4.0.0.0-<build-number>-mitaka.tgz> --cluster-id <any_name_you_want>`**
+Use the following command to begin provisioning
+**`/opt/contrail/contrail_server_manager/provision_containers.sh -j <json_file> -ip <server_manager_ip> -sku ocata`**
 
 NOTE: SMlite's provisioning logs can be seen at /var/log/contrail-server-manager/debug.log
 
@@ -79,8 +73,11 @@ provision_containers.sh tool tasks are -
 
 The sample JSONS are provided below:
 
-[Sample JSONs for all in one node](https://github.com/Juniper/contrail-server-manager/wiki/Sample-JSONS-for-single-node-with-roles:-controller,-analytics,-analyticsdb,-bare-metal-compute-and-openstack)
+For details on the parameters inside the "kolla_globals" section, please refer to [descriptions for each parameter in this file](https://github.com/Juniper/contrail-ansible/blob/master/kolla-ansible/etc/kolla/globals.yml.original)
 
+[Sample JSONs for all in one node](https://github.com/Juniper/contrail-server-manager/wiki/Sample-Combined-JSON-for-provisioning-Ocata-Openstack-based-All-in-One-Node-for-SM-Lite)
+
+ - Coming Soon -
 [Sample Combined JSON for all in one node](https://github.com/Juniper/contrail-server-manager/wiki/Sample-Combined-JSON-for-single-node-with-roles:-controller,-analytics,-analyticsdb,-bare-metal-compute-and-openstack)
 
 [Sample JSONs for a Multi-Node Contrail-HA cluster](https://github.com/Juniper/contrail-server-manager/wiki/Sample-JSONs-for-a-Multi-(Seven)-Node-Contrail-HA-Cluster)
