@@ -88,6 +88,8 @@ The steps involved is exactly same as described in [this page ](https://github.c
 
 For details on the parameters inside the "kolla_globals" section, please refer to [descriptions for each parameter in this file](https://github.com/Juniper/contrail-ansible/blob/master/kolla-ansible/etc/kolla/globals.yml.original)
 
+When provision is successful, the openstack environment variables can be found in /etc/kolla/admin_openrc file on the open stack node. This file needs to be sourced before open stack commands can be executed.
+
 # Known Issues
 [Bug 1711236](https://launchpad.net/bugs/1711236) - Workaround is to set "placement_api_image_full" and "openvswitch_db_image_full" to the appropriate docker image repository in the cluster JSON.
 [Bug 1705353](https://launchpad.net/bugs/1705353) - Workaround is to install the python-oslo.config package on the SM node from /opt/contrail/contrail-server-manager/packages directory.
