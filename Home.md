@@ -17,3 +17,5 @@ Welcome to the contrail-server-manager wiki!
 
 ## Xenial-Ocata
 * https://github.com/Juniper/contrail-server-manager/wiki/Provision-Contrail-4.0.1-(Ocata-Openstack-Containers)-on-a-single-node-all-in-one-cluster-using-Server-Manager
+
+* https://github.com/Juniper/contrail-server-manager/wiki/Provision-Contrail-4.0.1-(Ocata-Openstack-Containers)-on-a-single-node-all-in-one-cluster-using-Server-Manager-Lite
