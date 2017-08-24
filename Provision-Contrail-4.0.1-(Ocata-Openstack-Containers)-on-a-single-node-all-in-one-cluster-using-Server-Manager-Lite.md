@@ -70,6 +70,9 @@ provision_containers.sh tool tasks are -
 4. The docker containers get loaded and pushed to registry in the background
 4. Once this is done, issue contrail provision using server-manager client cli
 
+
+When provision is successful, the openstack environment variables can be found in /etc/kolla/admin_openrc file on the open stack node. This file needs to be sourced before open stack commands can be executed.
+
 The sample JSONS are provided below:
 
 For details on the parameters inside the "kolla_globals" section, please refer to [descriptions for each parameter in this file](https://github.com/Juniper/contrail-ansible/blob/master/kolla-ansible/etc/kolla/globals.yml.original)
