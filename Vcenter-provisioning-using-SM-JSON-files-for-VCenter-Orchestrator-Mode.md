@@ -151,7 +151,7 @@ Below is the server json
                         "vmdk": "/root/vmdk/vmdk.tar"
                     }, 
                     "datacenter": "kp_datacenter11", 
-                    "datastore": "/vmfs/volumes/datastore1", 
+                    "datastore": "datastore1", 
                     "name": "10.84.29.28", 
                     "password": "c0ntrail123", 
                     "username": "root", 
