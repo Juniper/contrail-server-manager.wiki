@@ -70,7 +70,7 @@ The steps involved is exactly same as described in [this page ](https://github.c
                         "openstack_release": "4.0.0",
                         "kolla_internal_vip_address": "192.168.1.23",
                         "enable_haproxy": "no",
-                        "docker_registry": "192.168.1.1:4000",
+                        "docker_registry": "192.168.1.1:5100",
                         "enable_nova": "yes",
                         "enable_nova_compute": "no",
                         "network_interface": "eth1",
