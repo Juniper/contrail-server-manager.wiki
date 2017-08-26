@@ -45,7 +45,7 @@ The steps involved is exactly same as described in [this page ](https://github.c
                             "auth_port": 35357
                         },
                         "neutron": {
-                            "shared_secret": "c0ntrail123"
+                            "shared_secret": ""
                         },
                         "ha": {
                             "internal_vip": "192.168.1.23",
@@ -62,7 +62,6 @@ The steps involved is exactly same as described in [this page ](https://github.c
                         }
                     },
                     "kolla_globals": {
-                        "metadata_secret": "c0ntrail123",
                         "keystone_admin_url": "{{ admin_protocol }}://{{ kolla_internal_fqdn }}:{{ keystone_admin_port }}",
                         "keystone_internal_url": "{{ internal_protocol }}://{{ kolla_internal_fqdn }}:{{ keystone_public_port }}",
                         "keystone_public_url": "{{ public_protocol }}://{{ kolla_external_fqdn }}:{{ keystone_public_port }}",
@@ -91,5 +90,5 @@ For details on the parameters inside the "kolla_globals" section, please refer t
 When provision is successful, the openstack environment variables can be found in /etc/kolla/admin_openrc file on the open stack node. This file needs to be sourced before open stack commands can be executed.
 
 # Known Issues
-[Bug 1711236](https://launchpad.net/bugs/1711236) - Workaround is to set "placement_api_image_full" and "openvswitch_db_image_full" to the appropriate docker image repository in the cluster JSON.
-[Bug 1705353](https://launchpad.net/bugs/1705353) - Workaround is to install the python-oslo.config package on the SM node from /opt/contrail/contrail-server-manager/packages directory.
+[Bug 1712937](https://launchpad.net/bugs/1712937)
+[Bug 1713260](https://launchpad.net/bugs/1713260)
