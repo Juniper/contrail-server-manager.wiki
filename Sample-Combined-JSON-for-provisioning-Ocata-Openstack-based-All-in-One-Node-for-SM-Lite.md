@@ -78,7 +78,7 @@
                             "auth_port": 35357
                         },
                         "neutron": {
-                            "shared_secret": "c0ntrail123"
+                            "shared_secret": ""
                         },
                         "ha": {
                             "internal_vip": "192.168.1.23",
@@ -110,7 +110,6 @@
                         "neutron_external_interface": "eth2",
                         "neutron_plugin_agent": "openvswitch",
                         "enable_neutron_opencontrail": "yes",
-                        "metadata_secret": "c0ntrail123",
                         "contrail_api_interface_address": "192.168.1.23"
                     }
                 }
