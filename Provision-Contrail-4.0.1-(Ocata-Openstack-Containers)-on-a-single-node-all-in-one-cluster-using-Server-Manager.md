@@ -90,5 +90,5 @@ For details on the parameters inside the "kolla_globals" section, please refer t
 When provision is successful, the openstack environment variables can be found in /etc/kolla/admin_openrc file on the open stack node. This file needs to be sourced before open stack commands can be executed.
 
 # Known Issues
-[Bug 1712937](https://launchpad.net/bugs/1712937)
-[Bug 1713260](https://launchpad.net/bugs/1713260)
+* [Bug 1712937](https://launchpad.net/bugs/1712937)
+*[Bug 1713260](https://launchpad.net/bugs/1713260)
