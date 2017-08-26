@@ -87,3 +87,5 @@ For details on the parameters inside the "kolla_globals" section, please refer t
 
 
 ### Known issues:
+* [Bug 1712937](https://launchpad.net/bugs/1712937)
+* [Bug 1713260](https://launchpad.net/bugs/1713260)
