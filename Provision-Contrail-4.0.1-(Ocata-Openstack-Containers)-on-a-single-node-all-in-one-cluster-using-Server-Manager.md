@@ -93,3 +93,4 @@ When provision is successful, the openstack environment variables can be found i
 # Known Issues
 * [Bug 1712937](https://launchpad.net/bugs/1712937)
 * [Bug 1713260](https://launchpad.net/bugs/1713260)
+* [Bug 1713399](https://launchpad.net/bugs/1713399)
