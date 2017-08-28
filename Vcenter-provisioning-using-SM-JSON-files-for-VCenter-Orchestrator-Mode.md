@@ -94,10 +94,10 @@ Below is the server json
                         "dhcp": true, 
                         "ip_address": "10.84.29.59", 
                         "mac_address": "00:50:56:a6:47:72", 
+                        "default_gateway": "10.84.29.254",
                         "name": "eth0"
                     }, 
-                    {
-                        "default_gateway": "10.84.5.254", 
+                    { 
                         "dhcp": false, 
                         "ip_address": "192.168.100.101/24", 
                         "mac_address": "00:50:56:a6:4d:38", 
@@ -128,11 +128,11 @@ Below is the server json
                     {
                         "dhcp": true, 
                         "ip_address": "10.84.29.54", 
-                        "mac_address": "00:50:56:05:ba:ba", 
+                        "mac_address": "00:50:56:05:ba:ba",
+                        "default_gateway": "10.84.5.254",
                         "name": "eth0"
                     }, 
                     {
-                        "default_gateway": "10.84.5.254", 
                         "dhcp": false, 
                         "ip_address": "192.168.100.28/24", 
                         "mac_address": "00:50:56:05:bb:bb", 
