@@ -76,7 +76,8 @@ The steps involved is exactly same as described in [this page ](https://github.c
                         "neutron_external_interface": "eth2",
                         "neutron_plugin_agent": "openvswitch",
                         "enable_neutron_opencontrail": "yes",
-                        "contrail_api_interface_address": "192.168.1.23"
+                        "contrail_api_interface_address": "192.168.1.23",
+                        "keystone_admin_user": "admin"
                     }
                 }
             }
