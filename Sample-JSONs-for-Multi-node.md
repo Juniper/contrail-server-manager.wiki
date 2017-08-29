@@ -1,7 +1,7 @@
 ## Sample Cluster JSON for 7 node contrail HA
 
 
-{
+    {
     "cluster" : [
         {
             "id": "seven_node_kolla",
