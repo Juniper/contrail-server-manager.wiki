@@ -1,6 +1,6 @@
 # Introduction
 
-This Wiki describes the process involved in bringing up an All-in-One Contrail Cluster based on Openstack Docker Containers (Ocata). This Wiki is based on [Build 17](http://cs-build.contrail.juniper.net:8080/job/CB-R4.0-ubuntu16-ocata/17/) (branch R4.0) of Server Manager. Please refer to the "Known Issues" section below for any manual workarounds required for this build.
+This Wiki describes the process involved in bringing up an All-in-One Contrail Cluster based on Openstack Docker Containers (Ocata). This Wiki is based on [Build 20](http://cs-build.contrail.juniper.net:8080/job/CB-R4.0-ubuntu16-ocata/20/) (branch R4.0) of Server Manager. Please refer to the "Known Issues" section below for any manual workarounds required for this build.
 
 ### Target Node Requirements for Ocata Containers
 * Ubuntu 16.04.2
