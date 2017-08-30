@@ -78,7 +78,7 @@
             }
         }
     ]
-}
+    }
 
 
 ## Sample Server JSON for 7 node Contrail HA
@@ -396,4 +396,4 @@
                      "contrail-compute" ]
         }
     ]
-}
+    }
