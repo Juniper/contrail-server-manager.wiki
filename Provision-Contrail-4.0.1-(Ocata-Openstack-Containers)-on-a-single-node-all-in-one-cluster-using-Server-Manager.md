@@ -90,6 +90,10 @@ For details on the parameters inside the "kolla_globals" section, please refer t
 
 When provision is successful, the openstack environment variables can be found in /etc/kolla/admin_openrc file on the open stack node. This file needs to be sourced before open stack commands can be executed.
 
+
+[Sample JSONs for a Multi-Node Contrail-HA cluster](https://github.com/Juniper/contrail-server-manager/wiki/Sample-JSONs-for-Multi-node)
+
+
 # Known Issues
 * [Bug 1713399](https://launchpad.net/bugs/1713399)
 * [Bug 1713559](https://launchpad.net/bugs/1713559)
