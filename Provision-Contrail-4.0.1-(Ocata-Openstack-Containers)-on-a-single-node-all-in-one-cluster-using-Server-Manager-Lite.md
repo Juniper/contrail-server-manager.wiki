@@ -82,9 +82,9 @@ For details on the parameters inside the "kolla_globals" section, please refer t
 
 [Sample JSONs for all in one node](https://github.com/Juniper/contrail-server-manager/wiki/Sample-Combined-JSON-for-provisioning-Ocata-Openstack-based-All-in-One-Node-for-SM-Lite)
 
- *Coming Soon:*
-
 [Sample JSONs for a Multi-Node Contrail-HA cluster](https://github.com/Juniper/contrail-server-manager/wiki/Sample-JSONs-for-Multi-node)
+
+ *Coming Soon:*
 
 [Sample JSONs for a Multi-Node Contrail-HA and OpenStack-HA cluster](https://github.com/Juniper/contrail-server-manager/wiki/Sample-JSONs-for-Multi-node)
 
