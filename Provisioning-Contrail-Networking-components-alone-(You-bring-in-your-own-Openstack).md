@@ -1,6 +1,6 @@
 This document talks about provisioning just the Contrail Networking docker container components and the customers are expected to bring in their own Openstack solution. We will cover both HA and non-HA provisioning of these networking components)
 
-# Non-HA (all in one node using smlite)
+# 1. Non-HA (all in one node using smlite)
 
 1. Provision the networking components using the following command
 
@@ -62,6 +62,33 @@ This document talks about provisioning just the Contrail Networking docker conta
             "path": "< Path to contrail-networking-docker tgz>",
             "parameters": {
                 "openstack_sku": "mitaka"
+            }
+        }
+    ]
+}
+```
+# 2. Non-HA (ServerManager in a separate node and networking components in a different node node)
+
+a. Add the cluster using the command
+  **`server-manager add cluster -f <path_to_cluster_json_file>`**
+# cluster.json
+```
+    
+    "cluster" : [
+        {
+            "id": "<id>",
+            "parameters" : {
+                "domain": "englab.juniper.net",
+                "provision": {
+                    "openstack":{
+                        "external_openstack_ip": "10.102.93.95",
+                        "keystone": {
+                             "ip": "10.102.93.95",
+                             "admin_user": "admin",
+                             "admin_password": "<password>"
+                         }
+                    }
+                }
             }
         }
     ]
