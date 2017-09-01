@@ -6,10 +6,10 @@ This document talks about provisioning just the Contrail Networking docker conta
 
  **`/opt/contrail/contrail-server-manager/provision_container.sh -j <combined.json>`**
 
-*combined.json will look this
+*combined.json
 
->   {
->   "cluster" : [
+   {
+  "cluster" : [
         {
             "id": "demo-cluster",
             "parameters" : {
