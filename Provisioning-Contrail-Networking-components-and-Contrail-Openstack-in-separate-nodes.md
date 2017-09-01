@@ -1,4 +1,4 @@
-The contrail-networking-docker package has been introduced where the the customers can have their own openstack solution and use the contrail-networking solution
+The contrail-networking-docker package has been introduced where the the customers can have their own openstack solution and use the contrail-networking solution.  In this case we are covering the case where customers want to install Contrail networking components separately and the Openstack is provisioned using Contrail Openstack
 
 The following are things that needs to be done for provisioning the contrail-networking docker image.
 
