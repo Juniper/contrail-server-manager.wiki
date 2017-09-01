@@ -8,10 +8,8 @@ This document talks about provisioning just the Contrail Networking docker conta
 
 2. The combined.json will look this
 
-    #combined.json
-
-    {
-    "cluster" : [
+>   {
+>   "cluster" : [
         {
             "id": "demo-cluster",
             "parameters" : {
