@@ -1,0 +1,1 @@
+This document talks about provisioning just the Contrail Networking docker container components and the customers are expected to bring in their own Openstack solution
