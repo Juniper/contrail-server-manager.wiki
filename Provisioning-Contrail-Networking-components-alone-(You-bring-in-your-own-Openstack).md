@@ -6,8 +6,9 @@ This document talks about provisioning just the Contrail Networking docker conta
 
  **`/opt/contrail/contrail-server-manager/provision_container.sh -j <combined.json>`**
 
-*combined.json
+# combined.json  
 
+```
    {
   "cluster" : [
         {
@@ -65,3 +66,4 @@ This document talks about provisioning just the Contrail Networking docker conta
         }
     ]
 }
+```
