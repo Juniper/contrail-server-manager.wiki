@@ -7,7 +7,7 @@ Below is image.json file to add contrail package for vcenter-compute mode provis
             "id": "contrail_vc_compute",
             "path": "/root/contrail-cloud-docker_4.0.1.0-39-mitaka_trusty.tgz",
             "type": "contrail-ubuntu-package",
-            "version": "4.0.1-39"                     
+            "version": "4.0.1.0-39"                     
         }
     ]
     }
