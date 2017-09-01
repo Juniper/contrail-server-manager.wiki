@@ -146,7 +146,7 @@ c. Add the networking docker image using the following command
 d. Provision the image using the command
 **`server-manager provision --cluster_id <cluster_id> <image_id_to_be_provisioned>`**
 
-# 3. HA (ServerManager runs in one of the nodes networking components are provisioned using smlite)
+# 3. HA (Provisioned using smlite)
 **`/opt/contrail/contrail-server-manager/provision_container.sh -j <combined.json>`**
 
 # combined.json  
