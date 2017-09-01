@@ -145,3 +145,116 @@ c. Add the networking docker image using the following command
 ```
 d. Provision the image using the command
 **`server-manager provision --cluster_id <cluster_id> <image_id_to_be_provisioned>`**
+
+# 3. HA (ServerManager runs in one of the nodes networking components are provisioned using smlite)
+**`/opt/contrail/contrail-server-manager/provision_container.sh -j <combined.json>`**
+
+# combined.json  
+```
+{
+    "cluster" : [
+        {
+            "id": "demo-cluster",
+            "parameters" : {
+                "domain": "englab.juniper.net",
+                "provision": {
+                    "contrail":{
+                      "ha": {
+                         "contrail_internal_vip": "<control_data_interface_of_the_haproxy_node. Not_reqd_for_a_single_interface_node>",
+                         "contrail_external_vip": "<mgmt_data_interface_of_the_haproxy_node>"
+                      }
+                    },
+                    "openstack":{
+                        "external_openstack_ip": "10.102.86.54",
+                        "keystone": {
+                             "ip": "10.102.86.54",
+                             "admin_password": "admin",
+                             "admin_user": "<password>"
+                         }
+                    }
+                }
+            }
+        }
+    ],
+    "server": [
+            {
+                "id": "<id_1>",
+                "mac_address": "52:54:00:0a:34:f7",
+                "ip_address": "<mgmt_ipaddress>",
+                "network" : {
+                      "interfaces": [
+                        {
+                            "ip_address": "10.102.86.42/25",
+                            "mac_address": "52:54:00:0a:34:f7",
+                            "default_gateway": "10.102.86.1",
+                            "name": "eth0"
+                        }
+                    ],
+                    "management_interface": "<mgmt_interface_name>",
+                    "provisioning": "kickstart"
+                },
+                "roles" : ["contrail-analytics", "contrail-analyticsdb", "contrail-controller"],
+                "cluster_id": "demo-cluster",
+                "subnet_mask": "255.255.255.128",
+                "password": "<password>",
+                "domain": "englab.juniper.net"
+            },
+            {
+                "id": "<id_2>",
+                "mac_address": "52:54:00:d7:2c:d2",
+                "ip_address": "<mgmt_ipaddress>",
+                "network" : {
+                      "interfaces": [
+                        {
+                            "ip_address": "10.102.86.49/25",
+                            "mac_address": "52:54:00:d7:2c:d2",
+                            "default_gateway": "10.102.86.1",
+                            "name": "eth0"
+                        }
+                    ],
+                    "management_interface": "eth0",
+                    "provisioning": "kickstart"
+                },
+                "roles" : ["contrail-analytics", "contrail-analyticsdb", "contrail-controller"],
+                "cluster_id": "demo-cluster",
+                "subnet_mask": "255.255.255.128",
+                "password": "<password>",
+                "domain": "englab.juniper.net"
+            },
+            {
+                "id": "<id_3>",
+                "mac_address": "52:54:00:1b:d9:6a",
+                "ip_address": "<ipaddress>",
+                "network" : {
+                      "interfaces": [
+                        {
+                            "ip_address": "10.102.86.65/25",
+                            "mac_address": "52:54:00:1b:d9:6a",
+                            "default_gateway": "10.102.86.1",
+                            "name": "eth0"
+                        }
+                    ],
+                    "management_interface": "<mgmt_interface_name>",
+                    "provisioning": "kickstart"
+                },
+                "roles" : ["contrail-analytics", "contrail-analyticsdb", "contrail-controller"],
+                "cluster_id": "demo-cluster",
+                "subnet_mask": "255.255.255.128",
+                "password": "<password>",
+                "domain": "englab.juniper.net"
+            }
+         ],
+         "image": [
+         {
+            "id": "<ID",
+            "category": "package",
+            "type": "contrail-ubuntu-package",
+            "version": "contrail-networking-docker-4-0-0-14",
+            "path": "<path_to_networking_docker_tgz_file>",
+            "parameters": {
+                "openstack_sku": "mitaka"
+            }
+         }
+     ]
+}
+```
