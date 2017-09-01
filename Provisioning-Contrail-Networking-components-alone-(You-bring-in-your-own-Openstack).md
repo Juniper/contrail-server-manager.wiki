@@ -258,7 +258,7 @@ d. Provision the image using the command
      ]
 }
 ```
-# 4. HA (Provisioned using ServerManager running a separate node)
+# 4. HA (Provisioned using ServerManager running a separate node and multiple instances of networking components in a separate node)
 a. Add the cluster using the command
   **`server-manager add cluster -f <path_to_cluster_json_file>`**
 # cluster.json
