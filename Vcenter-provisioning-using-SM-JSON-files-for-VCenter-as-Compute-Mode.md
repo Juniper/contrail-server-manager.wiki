@@ -99,7 +99,8 @@ Below is the sample server json. The contrail-vcenter-plugin and contrail-vcente
                         "mac_address": "52:54:DE:AD:BD:A1", 
                         "name": "eth1"
                     }
-                ], 
+                ],
+                "management_interface": "eth1"
             }, 
             "password": "c0ntrail123", 
             "roles": [
@@ -123,6 +124,7 @@ Below is the sample server json. The contrail-vcenter-plugin and contrail-vcente
                         "name": "eth1"
                     }
                 ]
+                "management_interface": "eth1"
             }, 
             "password": "c0ntrail123", 
             "roles": [
@@ -144,6 +146,7 @@ Below is the sample server json. The contrail-vcenter-plugin and contrail-vcente
                         "name": "eth1"
                     }
                 ]
+                "management_interface": "eth1"
             }, 
             "password": "c0ntrail123", 
             "roles": [
@@ -165,6 +168,7 @@ Below is the sample server json. The contrail-vcenter-plugin and contrail-vcente
                         "name": "eth1"
                     }
                 ]
+                "management_interface": "eth1"
             }, 
             "password": "c0ntrail123", 
             "roles": [
@@ -187,6 +191,7 @@ Below is the sample server json. The contrail-vcenter-plugin and contrail-vcente
                         "name": "eth1"
                     }
                 ]
+                "management_interface": "eth1"
             }, 
             "parameters": {
                 "esxi_parameters": {
