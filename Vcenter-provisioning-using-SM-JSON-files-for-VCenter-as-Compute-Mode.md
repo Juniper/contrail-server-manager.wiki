@@ -123,7 +123,7 @@ Below is the sample server json. The contrail-vcenter-plugin and contrail-vcente
                         "mac_address": "52:54:DE:AD:BD:A2", 
                         "name": "eth1"
                     }
-                ]
+                ],
                 "management_interface": "eth1"
             }, 
             "password": "c0ntrail123", 
@@ -145,7 +145,7 @@ Below is the sample server json. The contrail-vcenter-plugin and contrail-vcente
                         "mac_address": "52:54:DE:AD:BD:A3", 
                         "name": "eth1"
                     }
-                ]
+                ],
                 "management_interface": "eth1"
             }, 
             "password": "c0ntrail123", 
@@ -167,7 +167,7 @@ Below is the sample server json. The contrail-vcenter-plugin and contrail-vcente
                         "mac_address": "52:54:DE:AD:BD:A4", 
                         "name": "eth1"
                     }
-                ]
+                ],
                 "management_interface": "eth1"
             }, 
             "password": "c0ntrail123", 
@@ -190,7 +190,7 @@ Below is the sample server json. The contrail-vcenter-plugin and contrail-vcente
                         "mac_address": "00:50:56:AD:BD:A5", 
                         "name": "eth1"
                     }
-                ]
+                ],
                 "management_interface": "eth1"
             }, 
             "parameters": {
