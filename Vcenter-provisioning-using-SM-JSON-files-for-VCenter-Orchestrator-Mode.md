@@ -1,4 +1,5 @@
 Below is the image json for vcenter-orchestrator mode provisioning:
+
 NOTE: when using SM-lite for vcenter-only mode provisioning, "--sku ocata" option need to be specified for provision_containers.sh script.
  
     {
