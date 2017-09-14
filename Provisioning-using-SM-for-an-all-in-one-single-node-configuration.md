@@ -12,7 +12,7 @@ This WIKI describes provisioning all roles in one target node. A separate WIKI w
 
 Installing contrail server manager can be accomplished using standard SM installation process on a server running Ubuntu distribution of linux. 
 
-**Before you install the SM lite package please ensure that the sources.list is empty and present and /etc/apt/sources.list.d/ is not pointing to any external or local repos.**
+**Before you install the SM package please ensure that the sources.list is empty and present and /etc/apt/sources.list.d/ is not pointing to any external or local repos.**
 
 
 1. First install the Server Manager installer wrapper package which is of the form contrail-server-manager-installer_[version~sku].deb
