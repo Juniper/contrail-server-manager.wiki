@@ -77,7 +77,7 @@ After this, convert the file as below:
 
     python /opt/contrail/contrail_server_manager/testbed_parser.py -t <path to testbed.py> -c <path to contrail-package> --cluster-id <any_name_you_want>
 
-This will create a file combined.json in whichever folder you choose to run the script from.
+This will create a file combined.json in whichever folder you choose to run the script from. Now you can issue provision_containers using that json file:
 
     /opt/contrail/contrail_server_manager/provision_containers.sh -j <combined json path>
 
