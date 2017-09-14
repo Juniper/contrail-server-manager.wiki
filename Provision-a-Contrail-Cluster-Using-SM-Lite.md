@@ -55,16 +55,31 @@ _-ni option is used to reprovision an existing cluster, create a new cluster, or
 Option 1: Using JSONS
 
 a) If you are using R4.0 release package, then use the following command
-**`/opt/contrail/contrail_server_manager/provision_containers.sh -cj <cluster json path> -sj <server json path> -ij <image json path>`**
+
+    **`/opt/contrail/contrail_server_manager/provision_containers.sh -cj <cluster json path> -sj <server json path> -ij <image json path>`**
+
 
 b) If you are using post R4.0 release packages, then use the following command
-**`/opt/contrail/contrail_server_manager/provision_containers.sh -j <combined json path>`**
+    
+    **`/opt/contrail/contrail_server_manager/provision_containers.sh -j <combined json path>`**
 
 Option 2: Using testbed.py and contrail-cloud-docker tgz
 
 REMEMBER TO CHANGE ROLES as per [this file](https://github.com/Juniper/contrail-server-manager/wiki/Sample-All-In-One-Testbed.py-file-for-Provisioning-Containers-with-SM-Lite)
 
-**`/opt/contrail/contrail_server_manager/provision_containers.sh -t <testbed.py path> -c </github-build/mainline/<build_number>/ubuntu-14-04/mitaka/artifacts/contrail-cloud-docker_4.0.0.0-<build-number>-mitaka.tgz> --cluster-id <any_name_you_want>`**
+Testbed.py has been deprecated as an input to provision_containers script. Please use the below steps to convert testbed.py to combined JSON:
+
+    cd /opt/contrail/contrail_server_manager/packages
+    export DEBIAN_FRONTEND=noninteractive
+    dpkg -i python-paramiko_*.deb python-ecdsa_*.deb python-crypto_*.deb libgmp10_*.deb
+
+After this, convert the file as below:
+
+    python /opt/contrail/contrail_server_manager/testbed_parser.py -t <path to testbed.py> -c <path to contrail-package> --cluster-id <any_name_you_want>
+
+This will create a file combined.json in whichever folder you choose to run the script from.
+
+    **`/opt/contrail/contrail_server_manager/provision_containers.sh -j <combined json path>`**
 
 NOTE: SMlite's provisioning logs can be seen at /var/log/contrail-server-manager/debug.log
 
