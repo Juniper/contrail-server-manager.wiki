@@ -56,12 +56,12 @@ Option 1: Using JSONS
 
 a) If you are using R4.0 release package, then use the following command
 
-    **`/opt/contrail/contrail_server_manager/provision_containers.sh -cj <cluster json path> -sj <server json path> -ij <image json path>`**
+    /opt/contrail/contrail_server_manager/provision_containers.sh -cj <cluster json path> -sj <server json path> -ij <image json path>
 
 
 b) If you are using post R4.0 release packages, then use the following command
     
-    **`/opt/contrail/contrail_server_manager/provision_containers.sh -j <combined json path>`**
+    /opt/contrail/contrail_server_manager/provision_containers.sh -j <combined json path>
 
 Option 2: Using testbed.py and contrail-cloud-docker tgz
 
@@ -79,7 +79,7 @@ After this, convert the file as below:
 
 This will create a file combined.json in whichever folder you choose to run the script from.
 
-    **`/opt/contrail/contrail_server_manager/provision_containers.sh -j <combined json path>`**
+    /opt/contrail/contrail_server_manager/provision_containers.sh -j <combined json path>
 
 NOTE: SMlite's provisioning logs can be seen at /var/log/contrail-server-manager/debug.log
 
