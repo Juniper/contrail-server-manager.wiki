@@ -31,6 +31,8 @@ Verify that the VM has been setup correctly with the correct hostname/domain det
 
 **As of now, SM lite install is only supported on Ubuntu 14.04.5 and 16.04.2 **
 
+**If you are installing SM lite on a multi-interface system, please add -ip option to provision_containers.sh script and give the IP that you want the SM to listen on. This IP must be reachable from all nodes in the cluster.**
+
 ## SM installer
 Use regular contrail-server-manager-installer debian package. 
 Example package is contrail-server-manager-installer_2.22~juno_all.deb
