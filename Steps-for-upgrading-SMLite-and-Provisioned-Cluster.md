@@ -1,8 +1,19 @@
-cd /opt/contrail/contrail_server_manager
+1. Install new server-manager-installer
 
-./setup.sh --all --smlite --no-external-repos --hostip=10.87.141.120
+`dpkg -i contrail-server-manager-installer_4.0.1.0-59~newton_all.deb`
 
-{
+2. Goto Installer Directory
+
+`cd /opt/contrail/contrail_server_manager`
+
+3. Install SMlite with following options
+
+`./setup.sh --all --smlite --no-external-repos --hostip=<MGMT-IP-OF-Server-Manager>`
+
+4. Create image.json using following format.
+
+     
+    {
     "image": [
         {
             "category": "package",
@@ -14,7 +25,9 @@ cd /opt/contrail/contrail_server_manager
             "type": "contrail-ubuntu-package",
             "version": "4.0.1.0-59-newton_xenial"
         }
-    ]
-}
+        ]
+    }
 
-server-manager add image -f image.json
+5. Use following command to add new cloud image to SM database:
+
+`server-manager add image -f image.json`
