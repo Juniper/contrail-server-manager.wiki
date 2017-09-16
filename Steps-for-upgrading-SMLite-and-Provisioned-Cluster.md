@@ -12,21 +12,21 @@
 
 4. Create image.json using following format.
 
-     
+    
     {
     "image": [
         {
             "category": "package",
-            "id": "image_contrail_cloud_package_4_0_1_0_59_newton_xenial",
+            "id": "image_contrail_cloud_package_4_0_0_0_20_newton_xenial",
             "parameters": {
                 "contrail-container-package": true
             },
-            "path": "/root/contrail-cloud-docker_4.0.1.0-59-newton_xenial.tgz",
+            "path": "/root/contrail-cloud-docker_4.0.0.0-20-newton_xenial.tgz",
             "type": "contrail-ubuntu-package",
-            "version": "4.0.1.0-59-newton_xenial"
+            "version": "4.0.0.0-20-newton_xenial"
         }
-        ]
-    }
+    ]
+}
 
 5. Use following command to add new cloud image to SM database:
 
