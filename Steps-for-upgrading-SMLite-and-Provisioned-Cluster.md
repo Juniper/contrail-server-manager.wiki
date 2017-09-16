@@ -31,3 +31,11 @@
 5. Use following command to add new cloud image to SM database:
 
 `server-manager add image -f image.json`
+
+6. Get cluster name
+
+`server-manager display cluster`
+
+7. Issue Provision for the cluster with the new image-id
+
+`server-manager provision --cluster_id <cluster-id-from-above step> <image-id-from-step 4>`
