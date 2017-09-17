@@ -1,5 +1,5 @@
 ## Build Information
-This Wiki describes the process involved in bringing up an All-in-One Contrail Cluster based on Openstack Docker Containers (Ocata). This Wiki is based on [Build 20](http://cs-build.contrail.juniper.net:8080/job/CB-R4.0-ubuntu16-ocata/20/) (branch R4.0) of Server Manager. Please refer to the "Known Issues" section below for any manual workarounds required for this build.
+This Wiki describes the process involved in bringing up an All-in-One Contrail Cluster based on Openstack Docker Containers (Ocata). This Wiki is based on [Build 46](http://cs-build.contrail.juniper.net:8080/job/CB-R4.0-ubuntu16-ocata/46/) (branch R4.0) of Server Manager. Please refer to the "Known Issues" section below for any manual workarounds required for this build.
 
 ## Server Manager Lite Overview
 Server Manager Lite is a "no-frills" version of Server Manager. Except for reimage, rest of the functionality is same as Server Manager.
@@ -82,15 +82,11 @@ For details on the parameters inside the "kolla_globals" section, please refer t
 
 [Sample JSONs for all in one node](https://github.com/Juniper/contrail-server-manager/wiki/Sample-Combined-JSON-for-provisioning-Ocata-Openstack-based-All-in-One-Node-for-SM-Lite)
 
-[Sample JSONs for a Multi-Node Contrail-HA cluster](https://github.com/Juniper/contrail-server-manager/wiki/Sample-JSONs-for-Multi-node)
+[Sample JSONs for a Multi-Node Contrail-HA cluster - Use the cluster and image sections to craft your combined JSON file required for SMLite](https://github.com/Juniper/contrail-server-manager/wiki/Sample-JSONs-for-Multi-node)
 
- *Coming Soon:*
-
-[Sample JSONs for a Multi-Node Contrail-HA and OpenStack-HA cluster](https://github.com/Juniper/contrail-server-manager/wiki/Sample-JSONs-for-Multi-node)
+[Sample JSONs for a Multi-Node Contrail-HA and Openstack-HA cluster - Use the cluster and image sections to craft your combined JSON file required for SMLite](https://github.com/Juniper/contrail-server-manager/wiki/Sample-JSONs-for-9-Node-Contrail-HA-and-Openstack-HA)
 
 
 ### Known issues:
 
-* [Bug 1713399](https://launchpad.net/bugs/1713399)
-* [Bug 1713559](https://launchpad.net/bugs/1713559)
-* [Bug 1712856](https://launchpad.net/bugs/1712856)
+* [Bug 1716297](https://launchpad.net/bugs/1716297)
