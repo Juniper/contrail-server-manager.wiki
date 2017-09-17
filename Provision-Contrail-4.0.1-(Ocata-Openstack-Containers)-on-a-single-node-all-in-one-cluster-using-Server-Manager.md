@@ -43,12 +43,13 @@ The steps involved is exactly same as described in [this page ](https://github.c
     }
 
 
-For details on the parameters inside the "kolla_globals" section, please refer to [descriptions for each parameter in this file](https://github.com/Juniper/contrail-ansible/blob/master/kolla-ansible/etc/kolla/globals.yml.original)
+[For details on the Ocata specific parameters inside the "kolla_globals" section and for a comprehensive list of variables that can be tweaked as required, please refer to this file](https://github.com/Juniper/contrail-ansible/blob/master/kolla-ansible/etc/kolla/globals.yml.original)
 
-When provision is successful, the openstack environment variables can be found in /etc/kolla/admin_openrc file on the open stack node. This file needs to be sourced before open stack commands can be executed.
+When provision is successful, the openstack environment variables can be found in /etc/kolla/admin_openrc file on the open stack node. This file needs to be sourced before Openstack commands can be executed.
 
 
 [Sample JSONs for a Multi-Node Contrail-HA cluster](https://github.com/Juniper/contrail-server-manager/wiki/Sample-JSONs-for-Multi-node)
 
+[Sample JSONs for a Multi-Node Contrail-HA and Openstack-HA cluster](https://github.com/Juniper/contrail-server-manager/wiki/Sample-JSONs-for-9-Node-Contrail-HA-and-Openstack-HA)
 
 # Known Issues
