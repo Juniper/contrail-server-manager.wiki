@@ -19,55 +19,20 @@
                     },
                     "openstack":{
                         "openstack_manage_amqp": true,
-                        "region": "RegionOne",
-                        "multi_tenancy": true,
-                        "openstack_manage_amqp": true,
-                        "enable_ceilometer": false,
                         "keystone" : {
-                            "mysql_service_password": "c0ntrail123",
-                            "admin_user": "admin",
-                            "admin_token": "c0ntrail123",
-                            "ip": "192.168.10.100",
-                            "auth_port": 35357,
-                            "auth_protocol": "http",
-                            "version": "v2.0",
-                            "admin_password": "c0ntrail123",
-                            "admin_tenant": "admin"
+                            "ip": "192.168.10.100"
                         },
                         "ha": {
                             "internal_vip": "192.168.10.100",
                             "external_vip": "192.168.1.100"
                         }
                     },
-                    "contrail_4": {
-                        "rabbitmq_config": {
-                            "user": "openstack",
-                            "password": "c0ntrail123"
-                        },
-                        "global_config": {
-                            "external_rabbitmq_servers": "192.168.10.25"
-                        }
-                    },
                     "kolla_globals": {
-                        "enable_nova_compute": "yes",
-                        "keystone_admin_user": "admin",
-                        "keystone_admin_url": "{{ admin_protocol }}://{{ kolla_internal_fqdn }}:{{ keystone_admin_port }}",
-                        "keystone_internal_url": "{{ internal_protocol }}://{{ kolla_internal_fqdn }}:{{ keystone_public_port }}",
-                        "keystone_public_url": "{{ public_protocol }}://{{ kolla_external_fqdn }}:{{ keystone_public_port }}",
                         "kolla_base_distro": "ubuntu",
                         "openstack_release": "4.0.0",
-
-                        "kolla_internal_vip_address": "192.168.10.100",
                         "network_interface": "eth2",
-                        "kolla_external_vip_address": "192.168.1.100",
                         "kolla_external_vip_interface": "eth1",
-
-                        "haproxy_password": "c0ntrail123",
-                        "keepalived_password": "c0ntrail123",
-                        "neutron_external_interface": "eth0",
-                        "neutron_plugin_agent": "opencontrail",
-                        "enable_neutron_opencontrail": "yes",
-                        "contrail_api_interface_address": "192.168.10.24"
+                        "neutron_external_interface": "eth0"
                     }
                 }
            }
