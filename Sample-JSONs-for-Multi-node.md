@@ -19,9 +19,6 @@
                     },
                     "openstack":{
                         "openstack_manage_amqp": true,
-                        "keystone" : {
-                            "ip": "192.168.10.100"
-                        },
                         "ha": {
                             "internal_vip": "192.168.10.100",
                             "external_vip": "192.168.1.100"
