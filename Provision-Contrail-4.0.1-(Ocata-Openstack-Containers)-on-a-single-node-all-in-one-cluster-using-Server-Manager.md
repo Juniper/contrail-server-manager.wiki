@@ -11,7 +11,7 @@ This Wiki describes the process involved in bringing up an All-in-One Contrail C
 ### SM Node Requirements for Provisioning Ocata Containers
 * Ubuntu 16.04.2 or Ubuntu 14.04.5
  
-The steps involved is exactly same as described in [this page ](https://github.com/Juniper/contrail-server-manager/wiki/Provisioning-using-SM-for-an-all-in-one-single-node-configuration). The only change will be in the contents of the cluster JSON which now also holds parameters relevant to the Ocata Openstack provisioning in addition to the Contrail parameters. A minimal sample cluster JSON is given below for a single node All-in-One configuration:
+The steps involved is exactly same as described in [this page ](https://github.com/Juniper/contrail-server-manager/wiki/Provisioning-using-SM-for-an-all-in-one-single-node-configuration). The only change will be in the contents of the cluster JSON which now also holds parameters relevant to the Ocata Openstack provisioning in addition to the Contrail parameters. A **"minimal"** sample cluster JSON is given below for a single node All-in-One configuration:
 
 
 ### Contrail (Container) Cluster JSON
