@@ -22,9 +22,6 @@ The steps involved is exactly same as described in [this page ](https://github.c
             "id": "single_node_kolla",
             "parameters" : {
                 "provision": {
-                    "contrail": {
-                        "kernel_upgrade": false
-                    },
                     "openstack":{
                         "openstack_manage_amqp": true
                     },
@@ -33,8 +30,7 @@ The steps involved is exactly same as described in [this page ](https://github.c
                         "openstack_release": "4.0.0",
                         "enable_haproxy": "no",
                         "neutron_external_interface": "eth0",
-                        "network_interface": "eth2",
-                        "kolla_external_vip_interface": "eth1"
+                        "network_interface": "eth2"
                     }
                 }
             }
