@@ -22,23 +22,26 @@ You need to be in the 'root' user mode to perform the steps given below
      Redhat:  
          https://docs.docker.com/engine/installation/linux/rhel/  
 
-  2. contrail-networking-docker_4.0.0.0-3056.tgz contains contrail-docker-images_4.0.0.0-3056.tgz.   
-     Get the   controller, analytics and analyticsdb container packages by untar'ing the 
-    contrail-docker-images_4.0.0.0-3056.tgz
+  2. contrail-networking-docker_4.1.0.0-61_trusty.tgz contains contrail-docker-images_4.1.0.0-61.tgz.
 
-    tar -xzvf contrail-docker-images_4.0.0.0-3056.tgz
+     `tar -xzvf contrail-networking-docker_4.1.0.0-61_trusty.tgz`
+   
+     Get the   controller, analytics and analyticsdb container packages by untar'ing the 
+    contrail-docker-images_4.1.0.0-61.tgz
+
+    tar -xzvf contrail-docker-images_4.1.0.0-61.tgz
    
     You will get the below files after untar'ing
 
-    contrail-controller-u14.04-4.0.0.0-3056.tar.gz 
-    contrail-analytics-u14.04-4.0.0.0-3056.tar.gz 
-    contrail-analyticsdb-u14.04-4.0.0.0-3056.tar.gz
+    contrail-controller-ubuntu14.04-4.1.0.0-61.tar.gz 
+    contrail-analytics-ubuntu14.04-4.1.0.0-61.tar.gz 
+    contrail-analyticsdb-ubuntu14.04-4.1.0.0-61.tar.gz
 
   3. Load the docker image
     
-    docker load -i /root/contrail-controller-u14.04-4.0.0.0-3056.tar.gz
-    docker load -i /root/contrail-analytics-u14.04-4.0.0.0-3056.tar.gz 
-    docker load -i /root/contrail-analyticsdb-u14.04-4.0.0.0-3056.tar.gz  
+    docker load -i /root/contrail-controller-ubuntu14.04-4.1.0.0-61.tar.gz
+    docker load -i /root/contrail-analytics-ubuntu14.04-4.1.0.0-61.tar.gz 
+    docker load -i /root/contrail-analyticsdb-ubuntu14.04-4.1.0.0-61.tar.gz  
 
   4. Create the /etc/contrailctl directory and and configure the following files
 
