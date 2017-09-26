@@ -3,9 +3,9 @@
 
     "server": [
         {
-            "cluster_id": "single_node_kolla",
+            "cluster_id": "smlite-single-node-cluster",
             "domain": "sm-domain.com",
-            "id": "server3",
+            "id": "server1",
             "parameters" : {
                 "partition": "/dev/vda",
                 "provision": {
@@ -27,14 +27,14 @@
                     {
                         "name": "eth1",
                         "dhcp": false,
-                        "mac_address": "52:54:00:00:01:23",
-                        "ip_address": "192.168.1.23/24",
-                        "default_gateway": "192.168.121.1"
+                        "mac_address": "52:54:00:00:01:21",
+                        "ip_address": "192.168.1.21/24",
+                        "default_gateway": "192.168.1.1"
                     },
                     {
                         "name": "eth2",
-                        "mac_address": "52:54:00:00:10:23",
-                        "ip_address": "192.168.10.23/24"
+                        "mac_address": "52:54:00:00:10:21",
+                        "ip_address": "192.168.10.21/24"
                     }
                 ],
                 "management_interface": "eth1",
@@ -50,68 +50,21 @@
                      "contrail-compute" ]
         }
     ],
-       "cluster" : [
+    "cluster": [
         {
-            "id": "single_node_kolla",
-            "parameters" : {
-                "domain": "sm-domain.com",
-                "subnet_mask": "255.255.255.0",
-                "gateway": "192.168.121.1",
+            "id": "smlite-single-node-cluster",
+            "parameters": {
                 "provision": {
-                    "contrail": {
-                        "kernel_upgrade": false
-                    },
                     "openstack":{
-                        "region": "RegionOne",
-                        "multi_tenancy": true,
-                        "openstack_manage_amqp": true,
-                        "enable_ceilometer": false,
-                        "keystone" : {
-                            "ip": "192.168.1.23",
-                            "version": "v2.0",
-                            "admin_password": "c0ntrail123",
-                            "admin_token": "c0ntrail123",
-                            "admin_user": "admin",
-                            "admin_tenant": "admin",
-                            "auth_protocol": "http",
-                            "mysql_service_password": "c0ntrail123",
-                            "auth_port": 35357
-                        },
-                        "neutron": {
-                            "shared_secret": ""
-                        },
-                        "ha": {
-                            "internal_vip": "192.168.1.23",
-                            "external_vip": "192.168.1.23"
-                        }
-                    },
-                    "contrail_4": {
-                        "global_config": {
-                            "external_rabbitmq_servers": "192.168.1.23"
-                        },
-                        "rabbitmq_config": {
-                            "user": "openstack",
-                            "password": "c0ntrail123"
-                        }
+                        "openstack_manage_amqp": true
                     },
                     "kolla_globals": {
-                        "keystone_admin_url": "{{ admin_protocol }}://{{ kolla_internal_fqdn }}:{{ keystone_admin_port }}",
-                        "keystone_internal_url": "{{ internal_protocol }}://{{ kolla_internal_fqdn }}:{{ keystone_public_port }}",
-                        "keystone_public_url": "{{ public_protocol }}://{{ kolla_external_fqdn }}:{{ keystone_public_port }}",
+                        "enable_haproxy": "no",
                         "horizon_port": 8898,
                         "kolla_base_distro": "ubuntu",
-                        "openstack_release": "4.0.0",
-                        "kolla_internal_vip_address": "192.168.1.23",
-                        "enable_haproxy": "no",
-                        "docker_registry": "192.168.1.23:5100",
-                        "enable_nova": "yes",
-                        "enable_nova_compute": "no",
-                        "network_interface": "eth1",
-                        "neutron_external_interface": "eth2",
-                        "neutron_plugin_agent": "openvswitch",
-                        "enable_neutron_opencontrail": "yes",
-                        "contrail_api_interface_address": "192.168.1.23",
-                        "keystone_admin_user": "admin"
+                        "network_interface": "eth2",
+                        "neutron_external_interface": "eth0",
+                        "openstack_release": "4.0.0"
                     }
                 }
             }
@@ -120,10 +73,10 @@
     "image": [
         {
             "category": "package",
-            "id": "cb_13",
-            "path": "/sm-shared-folder/bin/contrail-cloud-docker_4.0.1.0-13-ocata_xenial.tgz",
+            "id": "contrail_4_0_1_45",
+            "path": "/sm-shared-folder/bin/contrail-cloud-docker_4.0.1.0-45-ocata_xenial.tgz",
             "type": "contrail-ubuntu-package",
-            "version": "cb_13"
+            "version": "4.0.1-45"
         }
     ]
     }
