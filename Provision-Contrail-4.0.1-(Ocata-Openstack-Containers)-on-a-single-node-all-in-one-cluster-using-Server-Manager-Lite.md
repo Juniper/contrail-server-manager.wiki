@@ -30,8 +30,7 @@ Verify that the VM has been setup correctly with the correct hostname/domain det
 ### SM Lite Node Requirements for Ocata Containers
 * Ubuntu 16.04.2
 * Two or more interfaces - neutron_server hijacks the interface that is given as neutron_external_interface.
-* /etc/apt/sources.list should contain the default upstream repositories for Ubuntu Xenial.
-  If the node was re-imaged using SM or if "preconfig.py" was run for any reason, please revert the sources.list file manually and do "apt-get update" before continuing.
+
 
 ## SM installer
 Use regular contrail-server-manager-installer debian package. 
