@@ -73,7 +73,7 @@ provision_containers.sh tool tasks are -
 4. Once this is done, issue contrail provision using server-manager client cli
 
 
-When provision is successful, the openstack environment variables can be found in /etc/kolla/admin_openrc file on the open stack node. This file needs to be sourced before open stack commands can be executed.
+When provision is successful, the openstack environment variables can be found in /etc/kolla/admin-openrc.sh file on the open stack node. This file needs to be sourced before open stack commands can be executed.
 
 The sample JSONS are provided below:
 
