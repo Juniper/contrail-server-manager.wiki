@@ -88,4 +88,7 @@ For details on the parameters inside the "kolla_globals" section, please refer t
 
 ### Known issues:
 
-* [Bug 1716297](https://launchpad.net/bugs/1716297) - Following is the workaround to get past this issue:
+* [Bug 1716297](https://launchpad.net/bugs/1716297) - This bug will only be seen when the SMLite node also hosts the "openstack" role. Following is the workaround to get past this issue:
+1. server-manager provision --cluster_id <cluster> <image_id> --tasks=openstack_destroy
+2. reboot the SMLite node
+3. server-manager provision --cluster_id <cluster> <image_id>
