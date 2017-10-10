@@ -88,4 +88,4 @@ For details on the parameters inside the "kolla_globals" section, please refer t
 
 ### Known issues:
 
-* [Bug 1716297](https://launchpad.net/bugs/1716297)
+* [Bug 1716297](https://launchpad.net/bugs/1716297) - Following is the workaround to get past this issue:
