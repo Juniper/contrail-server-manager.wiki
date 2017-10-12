@@ -4,7 +4,7 @@ This Wiki describes the process involved in bringing up an All-in-One Contrail C
 
 ### Target Node Requirements for Ocata Containers
 * Ubuntu 16.04.2
-* Two or more interfaces - neutron_server hijacks the interface that is given as neutron_external_interface.
+* python installed
 
 ### SM Node Requirements for Provisioning Ocata Containers
 * Ubuntu 16.04.2 or Ubuntu 14.04.5
@@ -27,7 +27,6 @@ The steps involved is exactly same as described in [this page ](https://github.c
                         "kolla_base_distro": "ubuntu",
                         "openstack_release": "4.0.0",
                         "enable_haproxy": "no",
-                        "neutron_external_interface": "eth0",
                         "network_interface": "eth2"
                     }
                 }
