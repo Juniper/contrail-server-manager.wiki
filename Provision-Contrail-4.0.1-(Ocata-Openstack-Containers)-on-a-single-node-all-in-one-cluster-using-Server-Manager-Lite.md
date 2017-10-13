@@ -1,5 +1,5 @@
 ## Build Information
-This Wiki describes the process involved in bringing up an All-in-One Contrail Cluster based on Openstack Docker Containers (Ocata). This Wiki is based on [Build 46](http://cs-build.contrail.juniper.net:8080/job/CB-R4.0-ubuntu16-ocata/46/) (branch R4.0) of Server Manager. Please refer to the "Known Issues" section below for any manual workarounds required for this build.
+This Wiki describes the process involved in bringing up an All-in-One Contrail Cluster based on Openstack Docker Containers (Ocata). This Wiki is based on Contrail 4.0.2.0 of Server Manager. Please refer to the "Known Issues" section below for any manual workarounds required for this build.
 
 ## Server Manager Lite Overview
 Server Manager Lite is a "no-frills" version of Server Manager. Except for reimage, rest of the functionality is same as Server Manager.
@@ -29,7 +29,7 @@ Verify that the VM has been setup correctly with the correct hostname/domain det
 
 ### SM Lite Node Requirements for Ocata Containers
 * Ubuntu 16.04.2
-* Two or more interfaces - neutron_server hijacks the interface that is given as neutron_external_interface.
+* Two or more interfaces when using Contrail 4.0.1.0 (neutron_server hijacks the interface that is given as neutron_external_interface). Contrail 4.0.2.0 can work with a single interface.
 
 
 ## SM installer
@@ -79,7 +79,7 @@ The sample JSONS are provided below:
 
 For details on the parameters inside the "kolla_globals" section, please refer to [descriptions for each parameter in this file](https://github.com/Juniper/contrail-ansible/blob/master/kolla-ansible/etc/kolla/globals.yml.original)
 
-[Sample JSONs for all in one single-interface node](https://github.com/Juniper/contrail-server-manager/wiki/Sample-Combined-JSON-for-provisioning-Ocata-Openstack-based-All-in-One-Node-for-SM-Lite)
+[Sample JSONs for all in one node](https://github.com/Juniper/contrail-server-manager/wiki/Sample-Combined-JSON-for-provisioning-Ocata-Openstack-based-All-in-One-Node-for-SM-Lite)
 
 [Sample JSONs for a Multi-Node Contrail-HA cluster - Use the cluster and image sections to craft your combined JSON file required for SMLite](https://github.com/Juniper/contrail-server-manager/wiki/Sample-JSONs-for-Multi-node)
 
