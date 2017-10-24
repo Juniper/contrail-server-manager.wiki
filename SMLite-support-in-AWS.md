@@ -1,0 +1,1 @@
+The following wiki documents the steps required to run and provision Contrail components using smlite in AWS
