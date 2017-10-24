@@ -19,3 +19,6 @@ Welcome to the contrail-server-manager wiki!
 * [Provision Contrail 4.0.1 (and above) Ocata using Server Manager](https://github.com/Juniper/contrail-server-manager/wiki/Provision-Contrail-4.0.1-(Ocata-Openstack-Containers)-on-a-single-node-all-in-one-cluster-using-Server-Manager)
 
 * [Provision Contrail 4.0.1 (and above) Ocata using Server Manager Lite](https://github.com/Juniper/contrail-server-manager/wiki/Provision-Contrail-4.0.1-(Ocata-Openstack-Containers)-on-a-single-node-all-in-one-cluster-using-Server-Manager-Lite)
+
+## SMLite support in AWS
+* [Provision using SMLite in AWS](https://github.com/Juniper/contrail-server-manager/wiki/SMLite-support-in-AWS)
