@@ -28,8 +28,7 @@
                         "kolla_base_distro": "ubuntu",
                         "openstack_release": "4.0.0",
                         "network_interface": "eth2",
-                        "kolla_external_vip_interface": "eth1",
-                        "neutron_external_interface": "eth0"
+                        "kolla_external_vip_interface": "eth1"
                     }
                 }
            }
