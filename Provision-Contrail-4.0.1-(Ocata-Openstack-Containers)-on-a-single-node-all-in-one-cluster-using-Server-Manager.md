@@ -9,7 +9,7 @@ This Wiki describes the process involved in bringing up an All-in-One Contrail C
 ### SM Node Requirements for Provisioning Ocata Containers
 * Ubuntu 16.04.2 or Ubuntu 14.04.5
  
-The steps involved is exactly same as described in [this page ](https://github.com/Juniper/contrail-server-manager/wiki/Provisioning-using-SM-for-an-all-in-one-single-node-configuration). The only change will be in the contents of the cluster JSON which now also holds parameters relevant to the Ocata Openstack provisioning in addition to the Contrail parameters. A **"minimal"** sample cluster JSON is given below for a single node All-in-One configuration:
+The steps involved is exactly same as described in [this page ](https://github.com/Juniper/contrail-server-manager/wiki/Provisioning-using-SM-for-an-all-in-one-single-node-configuration). The only change will be in the contents of the cluster JSON which now also holds parameters relevant to the Ocata Openstack provisioning in addition to the Contrail parameters. A **"minimal"** sample cluster JSON is given below for a single node All-in-One configuration with single interface (same interface for management as well as control-data):
 
 
 ### Contrail (Container) Cluster JSON
@@ -41,8 +41,16 @@ The steps involved is exactly same as described in [this page ](https://github.c
 When provision is successful, the openstack environment variables can be found in /etc/kolla/admin-openrc.sh file on the open stack node. This file needs to be sourced before Openstack commands can be executed.
 
 
-[Sample JSONs for a Multi-Node Contrail-HA cluster](https://github.com/Juniper/contrail-server-manager/wiki/Sample-JSONs-for-Multi-node)
+The sample JSONS are provided below:
 
-[Sample JSONs for a Multi-Node Contrail-HA and Openstack-HA cluster](https://github.com/Juniper/contrail-server-manager/wiki/Sample-JSONs-for-9-Node-Contrail-HA-and-Openstack-HA)
+For details on the parameters inside the "kolla_globals" section, please refer to [descriptions for each parameter in this file](https://github.com/Juniper/contrail-ansible/blob/master/kolla-ansible/etc/kolla/globals.yml.original)
+
+[Sample JSONs for all-in-one multi-interface node (Contrail 4.0.1.0)](https://github.com/Juniper/contrail-server-manager/wiki/Sample-Combined-JSON-for-provisioning-Ocata-Openstack-based-All-in-One-Node-for-SM-Lite)
+
+[Sample JSONs for all-in-one single-interface node (Contrail 4.0.2.0)](https://github.com/Juniper/contrail-server-manager/wiki/Sample-Combined-JSON-for-provisioning-Ocata-Openstack-based-All-in-One-Single-Interface-Node-for-SM-Lite-4.0.2.0)
+
+[Sample JSONs for a Multi-Node Contrail-HA cluster - Use the cluster and image sections to craft your combined JSON file required for SMLite](https://github.com/Juniper/contrail-server-manager/wiki/Sample-JSONs-for-Multi-node)
+
+[Sample JSONs for a Multi-Node Contrail-HA and Openstack-HA cluster - Use the cluster and image sections to craft your combined JSON file required for SMLite](https://github.com/Juniper/contrail-server-manager/wiki/Sample-JSONs-for-9-Node-Contrail-HA-and-Openstack-HA)
 
 # Known Issues
