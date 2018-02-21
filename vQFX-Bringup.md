@@ -6,12 +6,12 @@ root@5b11s5-node3:/var/lib/libvirt/images
  
 copy the RE image & cosim image   to  /var/lib/libvirt/images (your server)
  
- vqfx_sw_01-re.img
+ vqfx_sw_01-re.img,
  vqfx_cosim_01.img
  
 copy the  vm .xml files   to  /var/lib/libvirt/images (your server)
  
-  vqfx_sw_01-re.xml
+  vqfx_sw_01-re.xml,
   vqfx_cosim_01.xml
  
 
