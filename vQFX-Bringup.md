@@ -51,7 +51,7 @@ check whether cosim VM is up
 wait for  180 secs.  Login to RE and check for  fpc status
  
  
-# vQFX & control Node Bringup
+### vQFX & control Node Bringup
 
 For vQFX node,  please copy vqfx_sw_01-re.xml.ctrl from 5b11s5-node3.englab.juniper.net
 
@@ -82,3 +82,46 @@ ping control node eth1 ip addr from vQFX.
  
 
 ### 2 vQFX connected back to back
+
+  vqfx_sw_01-re(xe-0/0/0)  --->  vqfx_sw_02-re(xe-0/0/0)
+
+Follow the Single vQFX node bringup.
+
+In the same way, copy Junos RE & Cosim for 2nd node from 5b11s5-node server
+
+      brctl addbr  br_cosim_02
+
+      brctl addbr  br_priv_001
+ 
+      brctl stp br_cosim_02 on
+
+      brctl stp br_priv_002 on
+
+Instantiate 2nd vqfx node
+
+      virsh create vqfx_sw_02-re.xml
+
+      virsh create vqfx_cosim_02.xml
+
+Enable bridge interface
+
+      ifconfig br_cosim_02 up
+
+      ifconfig br_priv_002 up
+
+
+brctl show
+bridge name	bridge id		STP enabled	interfaces
+br_cosim_01		8000.fe54000a176a	yes		vnet1
+							vnet5
+br_cosim_02		8000.fe540026a724	yes		vnet11
+							vnet7
+br_priv_002		8000.fe5400238948	yes		vnet3
+							vnet9
+br_priv_dumy		8000.fe5400be738f	no		vnet2
+							vnet8
+virbr0		8000.525400de2fb0	yes		virbr0-nic
+							vnet0
+							vnet10
+							vnet4
+							vnet6
