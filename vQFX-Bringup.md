@@ -18,52 +18,38 @@ copy the  vm .xml files   to  /var/lib/libvirt/images (your server)
 Commands to be run from  KVM :
  
  
-#  create  private bridge for cosim & RE
+create  private bridge for cosim & RE
  
-brctl addbr  br_cosim_01
+      brctl addbr  br_cosim_01
  
-brctl stp br_cosim_01 on
+      brctl stp br_cosim_01 on
  
-brctl show
+      brctl show
  
-# spawm  RE  VM.
+spawm  RE  VM.
  
-cd /var/lib/libvirt/images
+      cd /var/lib/libvirt/images
  
-virsh create vqfx_sw_01-re.xml
+      virsh create vqfx_sw_01-re.xml
  
-#  check whether vqfx VM is up
+check whether vqfx VM is up
 
-
-
-
-
-virsh list
+      virsh list
  
-# spawn  cosim VM
+spawn  cosim VM
  
-virsh  create vqfx_cosim_01.xml
+      virsh  create vqfx_cosim_01.xml
  
-# need to  br_cosim_01 bridge up
+need to  br_cosim_01 bridge up
  
-ifconfig br_cosim_01 up
+      ifconfig br_cosim_01 up
  
-# check whether cosim VM is up
+check whether cosim VM is up
  
-virsh list
+       virsh list
  
-# wait for  180 secs.  Login to RE and check for  fpc status
+wait for  180 secs.  Login to RE and check for  fpc status
  
  
 
-
-
-
-### vQFX & Control Node Bringup
-
-
-
-
-
-### 2 vQFX connected on back to back
 
