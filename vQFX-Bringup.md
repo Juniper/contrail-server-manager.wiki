@@ -1,3 +1,5 @@
+
+
 ### Singe Node vQFX Bringup
 
 ssh root@5b11s5-node3.englab.juniper.net
@@ -91,7 +93,7 @@ In the same way, copy Junos RE & Cosim for 2nd node from 5b11s5-node server
 
       brctl addbr  br_cosim_02
 
-      brctl addbr  br_priv_001
+      brctl addbr  br_priv_002
  
       brctl stp br_cosim_02 on
 
@@ -109,18 +111,18 @@ Enable bridge interface
 
       ifconfig br_priv_002 up
 
-
-brctl show
-bridge name	bridge id		STP enabled	interfaces
-br_cosim_01		8000.fe54000a176a	yes		vnet1
+Output of brctl
+      brctl show
+      bridge name	bridge id		STP enabled	interfaces
+      br_cosim_01		8000.fe54000a176a	yes		vnet1
 							vnet5
-br_cosim_02		8000.fe540026a724	yes		vnet11
+      br_cosim_02		8000.fe540026a724	yes		vnet11
 							vnet7
-br_priv_002		8000.fe5400238948	yes		vnet3
+      br_priv_002		8000.fe5400238948	yes		vnet3
 							vnet9
-br_priv_dumy		8000.fe5400be738f	no		vnet2
+      br_priv_dumy		8000.fe5400be738f	no		vnet2
 							vnet8
-virbr0		8000.525400de2fb0	yes		virbr0-nic
+      virbr0		8000.525400de2fb0	yes		virbr0-nic
 							vnet0
 							vnet10
 							vnet4
