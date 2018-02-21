@@ -112,6 +112,7 @@ Enable bridge interface
       ifconfig br_priv_002 up
 
 Output of brctl
+
       brctl show
       bridge name	bridge id		STP enabled	interfaces
       br_cosim_01		8000.fe54000a176a	yes		vnet1
