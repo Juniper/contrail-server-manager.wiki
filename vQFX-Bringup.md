@@ -83,7 +83,7 @@ need to  br_cosim_01 & private up
 ping control node eth1 ip addr from vQFX.
  
 
-### 2 vQFX connected back to back
+### 2 vQFX nodesnconnected back to back
 
   vqfx_sw_01-re(xe-0/0/0)  --->  vqfx_sw_02-re(xe-0/0/0)
 
