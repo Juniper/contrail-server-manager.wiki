@@ -2,9 +2,9 @@
 
 ### Singe Node vQFX Bringup
 
-ssh root@5b11s5-node3.englab.juniper.net
+ssh root@5b11s3-node4.englab.juniper.net
  
-root@5b11s5-node3:/var/lib/libvirt/images
+root@5b11s3-node4:/var/lib/libvirt/images
  
 copy the RE image & cosim image   to  /var/lib/libvirt/images (your server)
  
@@ -89,7 +89,7 @@ ping control node eth1 ip addr from vQFX.
 
 Follow the Single vQFX node bringup.
 
-In the same way, copy Junos RE & Cosim for 2nd node from 5b11s5-node server
+In the same way, copy Junos RE & Cosim for 2nd node from 5b11s3-node4 server
 
       brctl addbr  br_cosim_02
 
